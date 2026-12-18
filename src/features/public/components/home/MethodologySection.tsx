@@ -1,95 +1,79 @@
-import { useState } from 'react';
-import { cn } from '@/lib/utils';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Award, BookOpenCheck, Users } from 'lucide-react';
+import { Reveal } from '@/components/shared/Motion';
 
-const STAGES = [
+const LEARNING_PILLARS = [
   {
-    index: '01',
-    title: 'Real studio briefs, not passive playlists',
-    body: 'Every week opens with a scoped product or engineering brief modeled on commercial team workflows.',
-    artifactLabel: 'Weekly Brief',
-    artifactTitle: 'Design System & Responsive Checkout Spec',
-    artifactDetail: 'Deliverable: Figma token library + interactive prototype due Friday 18:00 WAT.',
+    icon: BookOpenCheck,
+    eyebrow: 'Guided Practice',
+    title: 'Project-based curriculum',
+    description:
+      'Learn by shipping real interfaces, APIs, and brand systems through structured weekly modules instead of passive video playlists.',
+    linkLabel: 'Explore curriculum',
+    to: '/courses',
   },
   {
-    index: '02',
-    title: 'Structured mentor critiques',
-    body: 'Submit Figma files, pull requests, and case studies for line-by-line rubric feedback from practitioners.',
-    artifactLabel: 'Mentor Review',
-    artifactTitle: 'Rubric Score: 94/100 · Approved',
-    artifactDetail: 'Inline annotations on spacing hierarchy, accessibility contrast, and state edge cases.',
+    icon: Users,
+    eyebrow: 'Live Feedback',
+    title: 'Direct mentor critiques',
+    description:
+      'Every practical submission is reviewed against clear studio rubrics so you know exactly how to level up your craft.',
+    linkLabel: 'See MERP 500 cohorts',
+    to: '/merp500',
   },
   {
-    index: '03',
-    title: 'Portfolio-grade capstones',
-    body: 'Graduate with shipped work—live web applications, design systems, and documented product case studies.',
-    artifactLabel: 'Capstone Ship',
-    artifactTitle: 'Production Case Study & Live Demo',
-    artifactDetail: 'Reviewed by faculty before graduation clearance and certificate issuance.',
-  },
-  {
-    index: '04',
-    title: 'Cryptographically verified credentials',
-    body: 'Every graduate earns a tamper-proof certificate employers can verify instantaneously on /verify.',
-    artifactLabel: 'Credential Hash',
-    artifactTitle: 'Public Employer Verification',
-    artifactDetail: 'Unique hash linked to graduate identity, track completed, and issue timestamp.',
+    icon: Award,
+    eyebrow: 'Career Proof',
+    title: 'Employer-verifiable credentials',
+    description:
+      'Graduate with a tamper-proof certificate hash that hiring managers and clients can verify in seconds.',
+    linkLabel: 'Verify a certificate',
+    to: '/verify',
   },
 ];
 
 export function MethodologySection() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = STAGES[activeIdx];
-
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-6">
-        <div className="space-y-4">
-          <p className="text-caption uppercase tracking-widest text-fg-brand">Methodology</p>
-          <h2 className="font-display text-display-lg text-fg leading-[1.08]">
-            How a cohort turns theory into{' '}
-            <span className="font-serif italic font-normal text-fg-brand">shipped</span> work.
-          </h2>
-          <p className="text-body-lg text-fg-secondary leading-relaxed">
-            Select a stage to inspect how our weekly execution loop works inside the learner portal.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-line bg-surface p-5 space-y-2.5">
-          <div className="flex items-center justify-between text-caption">
-            <span className="font-mono text-fg-brand">STAGE {current.index}</span>
-            <span className="uppercase tracking-wider text-fg-tertiary">{current.artifactLabel}</span>
-          </div>
-          <p className="font-display text-h3 text-fg">{current.artifactTitle}</p>
-          <p className="text-body-md text-fg-secondary leading-relaxed">{current.artifactDetail}</p>
-        </div>
+    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 space-y-10">
+      <div className="max-w-[640px] space-y-2">
+        <p className="text-caption uppercase tracking-widest text-fg-brand">Why MERP Academy</p>
+        <h2 className="font-display text-h1 text-fg">
+          Structured for measurable skill growth
+        </h2>
       </div>
 
-      <div className="lg:col-span-7 divide-y divide-line border-t border-b border-line">
-        {STAGES.map((step, idx) => {
-          const isSelected = idx === activeIdx;
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {LEARNING_PILLARS.map((item, idx) => {
+          const Icon = item.icon;
           return (
-            <button
-              key={step.index}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={cn(
-                'w-full text-left py-7 px-3 sm:px-4 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start transition-colors',
-                isSelected ? 'bg-surface/70' : 'hover:bg-surface/40',
-              )}
-            >
-              <span
-                className={cn(
-                  'sm:col-span-2 font-mono text-label-md transition-colors',
-                  isSelected ? 'text-fg-brand font-semibold' : 'text-fg-tertiary',
-                )}
-              >
-                {step.index}
-              </span>
-              <div className="sm:col-span-10 space-y-1.5">
-                <h3 className="font-display text-h3 text-fg">{step.title}</h3>
-                <p className="text-body-md text-fg-secondary leading-relaxed">{step.body}</p>
+            <Reveal key={item.title} delay={idx * 80}>
+              <div className="h-full rounded-xl border border-line bg-canvas p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-line-strong transition-colors">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-lg bg-brand-subtle text-fg-brand flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-caption uppercase tracking-wider text-fg-tertiary">
+                      {item.eyebrow}
+                    </span>
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-h3 text-fg">{item.title}</h3>
+                    <p className="text-body-md text-fg-secondary leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  to={item.to}
+                  className="inline-flex items-center gap-1.5 text-label-md text-fg-brand hover:underline pt-3 border-t border-line-subtle"
+                >
+                  <span>{item.linkLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
-            </button>
+            </Reveal>
           );
         })}
       </div>
