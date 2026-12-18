@@ -6,6 +6,7 @@ import { MethodologySection } from '@/features/public/components/home/Methodolog
 import { Merp500BandSection } from '@/features/public/components/home/Merp500BandSection';
 import { AlumniSection } from '@/features/public/components/home/AlumniSection';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
+import { NewsletterSection } from '@/features/public/components/home/NewsletterSection';
 import { FinalCtaSection } from '@/features/public/components/home/FinalCtaSection';
 
 export default function HomePage() {
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Merp500BandSection />
       <AlumniSection />
       <FaqSection />
+      <NewsletterSection />
       <FinalCtaSection />
     </div>
   );

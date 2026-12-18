@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
 import { Avatar, Button, Logo, SkipLink, ThemeToggle } from '@/components/ui';
+import { PromoBanner } from '@/components/shared/PromoBanner';
+import { ACTIVE_PROMO } from '@/data/promotions';
 import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
 import { formatNGN } from '@/lib/format';
@@ -28,7 +30,23 @@ export default function PublicLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [promoVisible, setPromoVisible] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(`promo_dismissed_${ACTIVE_PROMO.id}`) !== '1';
+    } catch {
+      return true;
+    }
+  });
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const dismissPromo = () => {
+    setPromoVisible(false);
+    try {
+      window.sessionStorage.setItem(`promo_dismissed_${ACTIVE_PROMO.id}`, '1');
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const isHome = pathname === '/';
 
@@ -178,14 +196,16 @@ export default function PublicLayout() {
     <div className="min-h-screen flex flex-col bg-app text-fg overflow-x-clip">
       <SkipLink />
 
-      <header
-        className={cn(
-          'fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-          scrolled || coursesOpen || mobileOpen
-            ? 'bg-canvas/90 backdrop-blur-xl border-b border-line shadow-sm'
-            : 'bg-transparent border-b border-transparent',
-        )}
-      >
+      <div className="fixed top-0 inset-x-0 z-50">
+        <PromoBanner visible={promoVisible} onDismiss={dismissPromo} />
+        <header
+          className={cn(
+            'transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+            scrolled || coursesOpen || mobileOpen
+              ? 'bg-canvas-blur backdrop-blur-xl border-b border-line shadow-sm'
+              : 'bg-transparent border-b border-transparent',
+          )}
+        >
         <div
           className={cn(
             'relative max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -268,9 +288,10 @@ export default function PublicLayout() {
             </div>
           </div>
         )}
-      </header>
+        </header>
+      </div>
 
-      <main id="main-content" className={cn('flex-1', !isHome && 'pt-16 sm:pt-20')}>
+      <main id="main-content" className={cn('flex-1', !isHome && (promoVisible ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
         <Outlet />
       </main>
 

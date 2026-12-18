@@ -24,7 +24,7 @@ export function ToolsStripSection() {
   const repeated = [...STACK_ITEMS, ...STACK_ITEMS, ...STACK_ITEMS];
 
   return (
-    <section className="border-b border-line bg-surface/70 overflow-hidden">
+    <section className="border-b border-line bg-surface overflow-hidden">
       <div
         className="merp-marquee-wrap py-5 overflow-hidden"
         style={{

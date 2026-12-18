@@ -42,7 +42,7 @@ export function Merp500BandSection() {
 
         <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative">
           {SPRINT_WEEKS.map((item) => (
-            <div key={item.week} className="rounded-xl border border-white/12 bg-white/[0.04] p-4 space-y-1.5">
+            <div key={item.week} className="rounded-xl border border-white/15 bg-white/[0.05] p-4 space-y-1.5">
               <span className="font-mono text-caption text-[#DCC921]">{item.week}</span>
               <p className="font-display text-title-lg text-white">{item.title}</p>
               <p className="text-caption text-white/70 leading-relaxed">{item.detail}</p>

@@ -25,7 +25,7 @@ export function CourseCard({ course }: { course: Course }) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         {course.category && (
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-canvas/90 backdrop-blur-sm border border-line text-caption font-medium text-fg">
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-canvas-blur backdrop-blur-sm border border-line text-caption font-medium text-fg">
             {course.category}
           </span>
         )}

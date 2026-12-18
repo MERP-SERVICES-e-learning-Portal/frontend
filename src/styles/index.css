@@ -68,6 +68,25 @@
   will-change: transform;
 }
 
+@keyframes merp-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 36px); }
+  50% { transform: translate3d(0, -6px, 36px); }
+}
+
+.merp-float-slow {
+  animation: merp-float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes merp-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.merp-progress-bar {
+  transform-origin: left;
+  animation: merp-progress 5000ms linear forwards;
+}
+
 .merp-marquee-track {
   display: flex;
   width: max-content;

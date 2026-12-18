@@ -87,7 +87,7 @@ export default function AssessmentsPage() {
       )}
 
       {activeAssessment && (
-        <Card className="space-y-4 border-brand/30">
+        <Card className="space-y-4 border-line-strong">
           <h3 className="text-h3 text-fg">Submit: {activeAssessment.assessment.title}</h3>
           <TextInput
             label="Project / Repository / Figma URL"
