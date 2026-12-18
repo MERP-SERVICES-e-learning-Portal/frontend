@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui';
-import { Parallax, Reveal } from '@/components/shared/Motion';
+import { Reveal } from '@/components/shared/Motion';
 
 const SPRINT_WEEKS = [
   { week: 'Week 01', title: 'Foundations & Architecture', detail: 'Core mental models, tooling setup, and initial studio brief.' },
@@ -13,10 +13,7 @@ export function Merp500BandSection() {
   return (
     <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24">
       <Reveal>
-        <div className="rounded-2xl bg-[#24101F] text-white p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative overflow-hidden">
-          <Parallax speed={-0.1} className="absolute -right-24 -top-24 pointer-events-none">
-            <div className="w-96 h-96 rounded-full bg-[#671355]/55 blur-3xl" />
-          </Parallax>
+        <div className="rounded-2xl bg-[#24101F] text-white p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
         <div className="lg:col-span-6 space-y-5 relative">
           <p className="text-caption uppercase tracking-widest text-[#DCC921]">

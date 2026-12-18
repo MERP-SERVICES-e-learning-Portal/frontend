@@ -162,7 +162,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   className="relative"
                   style={{ perspective: '1200px' }}
                 >
-                  {/* Back Depth Layer */}
                   <div
                     aria-hidden="true"
                     style={{
@@ -171,7 +170,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                     className="hidden sm:block absolute inset-0 rounded-2xl bg-brand-subtle border border-line transition-transform duration-300"
                   />
 
-                  {/* Main 3D Stage */}
                   <div
                     style={{
                       transformStyle: 'preserve-3d',
@@ -183,7 +181,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                     }}
                     className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
                   >
-                    {/* Crossfading Ken Burns layers */}
                     {featured.map((course, idx) => (
                       <div
                         key={course.id}
@@ -202,7 +199,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       </div>
                     ))}
 
-                    {/* Specular 3D Light Sheen */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-20 opacity-45 mix-blend-soft-light"
@@ -213,7 +209,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
 
                     <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
 
-                    {/* Top Module Badge */}
                     <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-30">
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-caption">
                         <BookOpen className="w-3.5 h-3.5 text-[#DCC921]" />
@@ -221,7 +216,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       </div>
                     </div>
 
-                    {/* Floating 3D Outcome Chip */}
                     <div
                       key={`outcome-${activeIdx}`}
                       className="hidden sm:flex absolute right-4 top-16 z-30 items-center gap-2 px-3.5 py-2 rounded-xl bg-canvas-blur backdrop-blur-md border border-line shadow-float text-caption text-fg merp-float-slow"
@@ -230,7 +224,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       <span className="font-medium">{currentDiscipline.outcome}</span>
                     </div>
 
-                    {/* Bottom Synced Overlay */}
                     <div className="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
                       <div key={`card-${activeIdx}`} className="space-y-1 merp-word-in">
                         <p className="text-[11px] sm:text-caption uppercase tracking-widest text-white/75">
@@ -251,7 +244,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   </div>
                 </div>
 
-                {/* Synced Track Selector Pills with Live Progress Bar */}
                 <div className="flex items-center justify-center sm:justify-start gap-2 overflow-x-auto no-scrollbar">
                   {featured.map((item, idx) => {
                     const isActive = idx === activeIdx;
