@@ -65,7 +65,7 @@ export function Dialog({ open, onClose, title, onBack, children, footer, size = 
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6" role="presentation">
       <div className="absolute inset-0 bg-scrim animate-fade-in" onClick={onClose} aria-hidden />
       <div ref={panel} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} data-ds="Dialog"
-        className={cn('relative flex max-h-[92dvh] w-full flex-col rounded-t-xl bg-raised shadow-overlay animate-pop-in sm:rounded-xl',
+        className={cn('relative flex max-h-[92dvh] w-full flex-col rounded-t-xl border border-line bg-raised shadow-md animate-pop-in sm:rounded-xl',
           size === 'sm' ? 'sm:max-w-[420px]' : size === 'lg' ? 'sm:max-w-[720px]' : 'sm:max-w-[520px]')}>
         <div className="flex items-center gap-3 px-6 pb-2 pt-5">
           {onBack ? <IconButton icon={ArrowLeft} label="Back" size="small" onClick={onBack} /> : <span className="w-8" />}

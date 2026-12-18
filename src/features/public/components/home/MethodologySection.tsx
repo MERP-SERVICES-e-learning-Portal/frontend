@@ -20,7 +20,7 @@ export function MethodologySection() {
             Ship real interfaces, APIs, and brand systems through weekly studio modules, direct mentor critiques, and employer-verifiable credentials that prove your craft.
           </p>
           {/* Mobile: Feature image sits before the CTA buttons */}
-          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
             <img
               src="/images/studio-outcome.jpg"
               alt="Graduate presenting a completed digital portfolio in the studio"
@@ -63,7 +63,7 @@ export function MethodologySection() {
 
               <div className="col-span-6">
                 <Parallax speed={0.05}>
-                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
                     <img
                       src="/images/studio-outcome.jpg"
                       alt="Graduate presenting a completed digital portfolio in the studio"

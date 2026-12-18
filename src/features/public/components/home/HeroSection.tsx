@@ -137,11 +137,6 @@ export function HeroSection({
 
   return (
     <section className="relative border-b border-line bg-canvas overflow-hidden lg:min-h-[90vh] flex items-center">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand-subtle opacity-60 blur-3xl"
-      />
-
       <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
         {/* Left: Synced Editorial Copy + Course Search */}
         <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
@@ -229,7 +224,7 @@ export function HeroSection({
                           ? 'transform 650ms cubic-bezier(0.22,1,0.36,1)'
                           : 'transform 120ms ease-out',
                     }}
-                    className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
+                    className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-sm will-change-transform"
                   >
                     {slideItems.map((slide, idx) => (
                       <div
@@ -255,7 +250,7 @@ export function HeroSection({
                       }}
                     />
 
-                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
+                    <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
 
                     <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-30">
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-caption">
@@ -266,7 +261,7 @@ export function HeroSection({
 
                     <div
                       key={`outcome-${activeIdx}`}
-                      className="hidden sm:flex absolute right-4 top-16 z-30 items-center gap-2 px-3.5 py-2 rounded-xl bg-canvas-blur backdrop-blur-md border border-line shadow-float text-caption text-fg merp-float-slow"
+                      className="hidden sm:flex absolute right-4 top-16 z-30 items-center gap-2 px-3.5 py-2 rounded-xl bg-canvas-blur backdrop-blur-md border border-line shadow-sm text-caption text-fg merp-float-slow"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-fg-brand shrink-0" />
                       <span className="font-medium">{currentDiscipline.outcome}</span>

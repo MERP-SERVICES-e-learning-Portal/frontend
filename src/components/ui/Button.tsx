@@ -42,11 +42,12 @@ type CommonProps = {
   className?: string;
 };
 
-export type ButtonProps = CommonProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style'> & { to?: undefined };
-type LinkButtonProps = CommonProps & { to: string; replace?: boolean; onClick?: () => void; 'aria-label'?: string };
+export type ButtonProps = CommonProps & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style'> & { to?: undefined; href?: undefined };
+type LinkButtonProps = CommonProps & { to: string; replace?: boolean; onClick?: () => void; 'aria-label'?: string; href?: undefined };
+type AnchorButtonProps = CommonProps & { href: string; target?: string; rel?: string; onClick?: () => void; 'aria-label'?: string; to?: undefined };
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkButtonProps>(function Button(props, ref) {
-  const { variant = 'primary', size = 'medium', icon: Icon, iconRight: IconRight, loading, fullWidth, children, className, ...rest } = props as ButtonProps & { to?: string };
+export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkButtonProps | AnchorButtonProps>(function Button(props, ref) {
+  const { variant = 'primary', size = 'medium', icon: Icon, iconRight: IconRight, loading, fullWidth, children, className, ...rest } = props as ButtonProps & { to?: string; href?: string };
   const [sweepKey, setSweepKey] = useState(0);
   const cls = cn(base, styles[variant], sizes[size], fullWidth && 'w-full', className);
   const isLightSweep = variant === 'primary' || variant === 'highlight';
@@ -95,6 +96,24 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkButtonProp
       </span>
     </>
   );
+  if ('href' in props && props.href) {
+    const { href, target, rel, onClick } = props as AnchorButtonProps;
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        onClick={() => {
+          triggerSweep();
+          onClick?.();
+        }}
+        className={cls}
+        aria-label={props['aria-label']}
+      >
+        {content}
+      </a>
+    );
+  }
   if ('to' in props && props.to) {
     const { to, replace, onClick } = props as LinkButtonProps;
     return (

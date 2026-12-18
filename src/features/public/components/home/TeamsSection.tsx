@@ -12,7 +12,7 @@ export function TeamsSection() {
             <div className="grid grid-cols-12 gap-5 items-center">
               <div className="col-span-6">
                 <Parallax speed={0.05}>
-                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
                     <img
                       src="/images/studio-outcome.jpg"
                       alt="Product team presenting a completed digital portfolio"
@@ -60,7 +60,7 @@ export function TeamsSection() {
           </p>
 
           {/* Mobile: Feature image sits inside the copy flow above the CTA buttons */}
-          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
             <img
               src="/images/studio-outcome.jpg"
               alt="Product team presenting a completed digital portfolio"

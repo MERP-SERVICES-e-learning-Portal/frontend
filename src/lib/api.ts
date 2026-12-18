@@ -161,6 +161,10 @@ export interface SiteConfigData {
     role: string;
     track: string;
     quote: string;
+    avatarUrl?: string;
+    rating?: number;
+    cohort?: string;
+    featured?: boolean;
   }>;
   faqs: Array<{
     question: string;
@@ -180,6 +184,31 @@ export interface SiteConfigData {
     category: string;
     description: string;
   }>;
+  about?: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    description: string;
+    audienceEyebrow: string;
+    audienceTitle: string;
+    audienceAccent: string;
+    audienceDescription: string;
+  };
+  contact?: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    description: string;
+    admissionsEmail: string;
+    teamsEmail: string;
+    studioHours: string;
+    slaNote: string;
+    topics: Array<{
+      id: string;
+      label: string;
+      placeholder: string;
+    }>;
+  };
   version?: number;
   updatedAt?: string;
 }
@@ -281,6 +310,16 @@ export const coursesApi = {
       `/courses/lessons/${encodeURIComponent(lessonId)}/playback`,
     );
   },
+
+  askTutor(
+    courseId: string,
+    question: string,
+  ): Promise<{ answer: string; citations?: Array<{ lessonId?: string; content?: string }> }> {
+    return apiRequest(`/courses/${encodeURIComponent(courseId)}/tutor/ask`, {
+      method: 'POST',
+      body: JSON.stringify({ question }),
+    });
+  },
 };
 
 export const siteCmsApi = {
@@ -308,6 +347,22 @@ export const siteCmsApi = {
     email: string;
   }): Promise<{ id: string; courseTitle: string; status: string }> {
     return apiRequest('/public/courses/waitlist', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+  },
+
+  submitFeedback(payload: {
+    name: string;
+    role?: string;
+    track?: string;
+    rating?: number;
+    quote: string;
+    avatarUrl?: string;
+    source?: string;
+  }): Promise<{ id: string; status: string; createdAt: string }> {
+    return apiRequest('/public/feedback', {
       method: 'POST',
       skipAuth: true,
       body: JSON.stringify(payload),
@@ -379,15 +434,93 @@ export const assessmentsApi = {
 };
 
 export const commerceApi = {
-  checkout(payload: { courseId: string; couponCode?: string }): Promise<{
-    authorizationUrl?: string;
+  checkout(payload: {
+    courseId: string;
+    couponCode?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{
+    authorizationUrl?: string | null;
     providerRef?: string;
+    provider?: string;
     id?: string;
   }> {
     return apiRequest('/commerce/checkout', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
+  },
+
+  verifyOrder(orderId: string): Promise<{
+    id: string;
+    status: string;
+    courseId: string;
+  }> {
+    return apiRequest(`/commerce/orders/${encodeURIComponent(orderId)}/verify`);
+  },
+
+  getPlans(): Promise<{
+    plans: Array<{
+      planType: string;
+      label: string;
+      ngnKobo: number;
+      usdCents: number;
+      durationDays: number;
+    }>;
+    b2bSeatPricing: { ngnKobo: number; usdCents: number; minSeats: number; maxSeats: number };
+  }> {
+    return apiRequest('/commerce/plans', { skipAuth: true });
+  },
+
+  checkoutSubscription(payload: {
+    planType: 'MONTHLY_ALL_ACCESS' | 'ANNUAL_ALL_ACCESS' | 'MERP_500_COHORT';
+    currency?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{ id: string; authorizationUrl?: string | null; reference?: string }> {
+    return apiRequest('/commerce/subscriptions/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  checkoutTeamLicense(payload: {
+    companyName: string;
+    totalSeats: number;
+    courseId?: string;
+    currency?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{ id: string; authorizationUrl?: string | null; reference?: string }> {
+    return apiRequest('/commerce/team-licenses/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  listMyTeamLicenses(): Promise<
+    Array<{
+      id: string;
+      companyName: string;
+      totalSeats: number;
+      usedSeats: number;
+      status: string;
+      course?: { id: string; title: string } | null;
+      invites: Array<{ id: string; email: string; token: string; status: string }>;
+    }>
+  > {
+    return apiRequest('/commerce/team-licenses/my');
+  },
+
+  inviteTeamSeat(licenseId: string, email: string) {
+    return apiRequest(`/commerce/team-licenses/${encodeURIComponent(licenseId)}/invite`, {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  getMyReferral(): Promise<{ code: string; creditCents: number; totalReferrals: number }> {
+    return apiRequest('/commerce/referral/my');
   },
 
   async orders(): Promise<CommerceOrder[]> {
@@ -447,6 +580,8 @@ export const supportApi = {
     topic: string;
     message: string;
     source?: string;
+    phone?: string;
+    organization?: string;
   }): Promise<SupportSession> {
     return apiRequest<SupportSession>('/public/support/sessions', {
       method: 'POST',

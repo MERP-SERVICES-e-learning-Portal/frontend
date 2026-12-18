@@ -46,15 +46,29 @@ export interface InspectModalOptions {
   actionLabel?: string;
 }
 
+export interface CommunicateModalOptions {
+  eyebrow?: string;
+  title: string;
+  message: string;
+  tone?: ModalTone;
+  badge?: string;
+  details?: ModalDetailItem[];
+  note?: string;
+  primaryAction?: { label: string; href?: string; onClick?: () => void };
+  secondaryLabel?: string;
+}
+
 type ActiveModal =
   | { kind: 'confirm'; options: ConfirmModalOptions; resolve: (value: boolean) => void }
   | { kind: 'response'; options: ResponseModalOptions; resolve: () => void }
-  | { kind: 'inspect'; options: InspectModalOptions; resolve: () => void };
+  | { kind: 'inspect'; options: InspectModalOptions; resolve: () => void }
+  | { kind: 'communicate'; options: CommunicateModalOptions; resolve: () => void };
 
 interface ModalContextValue {
   confirm: (options: ConfirmModalOptions) => Promise<boolean>;
   response: (options: ResponseModalOptions) => Promise<void>;
   inspect: (options: InspectModalOptions) => Promise<void>;
+  communicate: (options: CommunicateModalOptions) => Promise<void>;
 }
 
 const ModalCtx = createContext<ModalContextValue | null>(null);
@@ -110,6 +124,12 @@ export function ModalProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const communicate = useCallback((options: CommunicateModalOptions) => {
+    return new Promise<void>((resolve) => {
+      setQueue((prev) => [...prev, { kind: 'communicate', options, resolve }]);
+    });
+  }, []);
+
   const handleClose = () => {
     if (!active) return;
     if (active.kind === 'confirm') {
@@ -133,7 +153,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <ModalCtx.Provider value={{ confirm, response, inspect }}>
+    <ModalCtx.Provider value={{ confirm, response, inspect, communicate }}>
       {children}
 
       {active?.kind === 'confirm' && (
@@ -316,6 +336,80 @@ export function ModalProvider({ children }: { children: ReactNode }) {
               </div>
             )}
           </div>
+        </Dialog>
+      )}
+
+      {active?.kind === 'communicate' && (
+        <Dialog
+          open
+          onClose={handleClose}
+          title={active.options.title}
+          size="md"
+          footer={
+            <>
+              <Button variant="ghost" onClick={handleClose}>
+                {active.options.secondaryLabel || 'Close'}
+              </Button>
+              {active.options.primaryAction && (
+                active.options.primaryAction.href ? (
+                  <Button
+                    href={active.options.primaryAction.href}
+                    variant="primary"
+                    iconRight={ExternalLink}
+                    onClick={handleClose}
+                  >
+                    {active.options.primaryAction.label}
+                  </Button>
+                ) : (
+                  <Button
+                    variant="primary"
+                    onClick={() => {
+                      active.options.primaryAction?.onClick?.();
+                      handleClose();
+                    }}
+                  >
+                    {active.options.primaryAction.label}
+                  </Button>
+                )
+              )}
+            </>
+          }
+        >
+          {(() => {
+            const tone = active.options.tone ?? 'info';
+            const meta = TONE_META[tone];
+            const Icon = meta.icon;
+            return (
+              <div className="space-y-4">
+                <div className="flex items-start gap-3.5">
+                  <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', meta.bg, meta.fg)}>
+                    <Icon size={20} aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {active.options.eyebrow && (
+                        <span className="text-caption uppercase tracking-widest text-fg-brand font-semibold">
+                          {active.options.eyebrow}
+                        </span>
+                      )}
+                      {active.options.badge && (
+                        <Badge tone={meta.badgeTone}>{active.options.badge}</Badge>
+                      )}
+                    </div>
+                    <p className="text-body-md text-fg leading-relaxed">{active.options.message}</p>
+                  </div>
+                </div>
+                {active.options.details && active.options.details.length > 0 && (
+                  <DetailGrid details={active.options.details} />
+                )}
+                {active.options.note && (
+                  <div className="rounded-lg border border-line bg-surface px-3.5 py-2.5 text-caption text-fg-secondary leading-relaxed">
+                    {active.options.note}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </Dialog>
       )}
     </ModalCtx.Provider>

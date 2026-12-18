@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
@@ -10,19 +10,16 @@ import {
   PlayCircle,
   ShieldCheck,
 } from 'lucide-react';
-import { Badge, Button, Card, EmptyState, PageSkeleton, useToast } from '@/components/ui';
+import { Badge, Button, Card, EmptyState, PageSkeleton } from '@/components/ui';
 import {
   CourseWaitlistModal,
   type WaitlistTarget,
 } from '@/features/public/components/CourseWaitlistModal';
-import { commerceApi, coursesApi, studentApi } from '@/lib/api';
-import { useAuth } from '@/store/AuthContext';
+import { coursesApi } from '@/lib/api';
+import { getLmsUrl } from '@/lib/lmsUrl';
 
 export default function CourseDetailPage() {
   const { courseId = '' } = useParams();
-  const navigate = useNavigate();
-  const { user } = useAuth();
-  const toast = useToast();
   const [enrolling, setEnrolling] = useState(false);
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
   const [waitlistTarget, setWaitlistTarget] = useState<WaitlistTarget | null>(null);
@@ -33,55 +30,16 @@ export default function CourseDetailPage() {
     enabled: Boolean(courseId),
   });
 
-  const handleStartFree = async () => {
+  const handleStartFree = () => {
     if (!course) return;
-    if (!user) {
-      toast('Create a free learner account to start your first 2 modules.', 'neutral');
-      navigate('/register', { state: { from: `/courses/${course.id}` } });
-      return;
-    }
-
     setEnrolling(true);
-    try {
-      if (course.priceCents === 0) {
-        await studentApi.enrollInCourse(course.id);
-        toast(`Enrolled in ${course.title}.`, 'success');
-      } else {
-        toast(`Opening free 2-module preview for ${course.title}.`, 'neutral');
-      }
-      navigate(`/app/courses/${course.id}`);
-    } catch (err) {
-      toast(err instanceof Error ? err.message : 'Unable to start course preview.', 'danger');
-    } finally {
-      setEnrolling(false);
-    }
+    window.location.assign(getLmsUrl(`/?course=${encodeURIComponent(course.id)}`));
   };
 
-  const handleUpgradeFull = async () => {
+  const handleUpgradeFull = () => {
     if (!course) return;
-    if (!user) {
-      toast('Sign in to upgrade to the full cohort.', 'neutral');
-      navigate('/login', { state: { from: `/courses/${course.id}` } });
-      return;
-    }
-
     setEnrolling(true);
-    try {
-      if (course.priceCents > 0) {
-        const checkout = await commerceApi.checkout({ courseId: course.id });
-        if (checkout.authorizationUrl) {
-          window.location.href = checkout.authorizationUrl;
-          return;
-        }
-      }
-      await studentApi.enrollInCourse(course.id);
-      toast(`Welcome to ${course.title}.`, 'success');
-      navigate(`/app/courses/${course.id}`);
-    } catch (err) {
-      toast(err instanceof Error ? err.message : 'Upgrade could not be completed.', 'danger');
-    } finally {
-      setEnrolling(false);
-    }
+    window.location.assign(getLmsUrl(`/?course=${encodeURIComponent(course.id)}`));
   };
 
   if (isLoading) {
@@ -253,7 +211,7 @@ export default function CourseDetailPage() {
                     loading={enrolling}
                     onClick={handleStartFree}
                   >
-                    {user ? 'Start Free Preview' : 'Register Free to Start'}
+                    Start Learning in LMS Portal
                   </Button>
                   <Button
                     variant="secondary"
