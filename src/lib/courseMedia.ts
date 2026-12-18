@@ -4,18 +4,24 @@ import { uploadToPresignedUrl } from '@/lib/http';
 const COVER_CACHE_KEY = 'merp_course_covers_v1';
 
 const SAFE_DATA_IMAGE_RE = /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
+const HTML_META_TEST_RE = /[<>"'`]/;
+const HTML_META_STRIP_RE = /[<>"'`]/g;
 
-/** Validates image URLs against safe schemes (https, http, blob, relative /, or raster data URI). */
+/** Validates image URLs against safe schemes and strips HTML meta-characters. */
 export function safeImageSrc(raw?: string | null): string | undefined {
   if (!raw) return undefined;
   const trimmed = raw.trim();
-  if (!trimmed) return undefined;
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
-  if (SAFE_DATA_IMAGE_RE.test(trimmed)) return trimmed;
+  if (!trimmed || HTML_META_TEST_RE.test(trimmed)) return undefined;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed.replace(HTML_META_STRIP_RE, '');
+  }
+  if (SAFE_DATA_IMAGE_RE.test(trimmed)) {
+    return trimmed.replace(HTML_META_STRIP_RE, '');
+  }
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'blob:') {
-      return parsed.href;
+      return parsed.href.replace(HTML_META_STRIP_RE, '');
     }
   } catch {
     return undefined;
