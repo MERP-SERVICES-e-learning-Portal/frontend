@@ -1,7 +1,23 @@
 import { Link } from 'react-router-dom';
-import { LegalPageLayout, type LegalSection } from '@/components/shared/LegalPageLayout';
+import {
+  LegalPageLayout,
+  type LegalChangelogEntry,
+  type LegalSection,
+} from '@/components/shared/LegalPageLayout';
 
 const EFFECTIVE_DATE = 'December 1, 2026';
+
+const TERMS_HIGHLIGHTS = [
+  'You retain 100% ownership of the original portfolios, Figma files, and code repositories you build during cohorts.',
+  'Accounts are single-learner licenses—credential sharing or submitting someone else’s work is prohibited.',
+  'Selected tracks include 2 free preview modules; paid cohort seats are processed securely via Paystack.',
+  'Completed tracks award tamper-proof certificates verifiable by employers at /verify.',
+];
+
+const TERMS_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v2.2', date: 'Dec 1, 2026', summary: 'Added DMCA/IP notice procedure, Force Majeure, Export Controls, and B2B seat governance clauses.' },
+  { version: 'v2.0', date: 'Sep 15, 2026', summary: 'Updated Paystack billing terms, 2-module free preview rules, and MERP 500 sprint terms.' },
+];
 
 const TERMS_SECTIONS: LegalSection[] = [
   {
@@ -10,12 +26,13 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          These Terms of Use (&ldquo;Terms&rdquo;) constitute a legally binding contract between you (&ldquo;Learner,&rdquo; &ldquo;User,&rdquo; or &ldquo;you&rdquo;) and <strong className="text-fg">MERP Design Academy Ltd.</strong> (&ldquo;MERP Academy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). They govern your access to and use of our public website, learner portal (<code className="text-fg">/app</code>), career tracks, MERP 500 sprint cohorts, mentor critiques, assessments, and credential verification registry (collectively, the &ldquo;Services&rdquo;).
+          These Terms of Use (&ldquo;Terms&rdquo;) constitute a legally binding contract between you (&ldquo;Learner,&rdquo; &ldquo;User,&rdquo; or &ldquo;you&rdquo;) and <strong className="text-fg">MERP Design Academy Ltd.</strong> (&ldquo;MERP Academy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). They govern your access to and use of our public website, learner portal (<code className="text-fg">/app</code>), career tracks, MERP 500 sprint cohorts, live mentor critiques, assessments, and credential verification registry (collectively, the &ldquo;Services&rdquo;).
         </p>
         <p>
-          By creating an account, enrolling in a free module, submitting coursework, or completing payment via Paystack or enterprise invoice, you acknowledge that you have read, understood, and agreed to be bound by these Terms, our{' '}
+          <strong className="text-fg">1.1 Incorporation by Reference:</strong> By creating an account, enrolling in a free module, submitting coursework, or completing payment via Paystack or enterprise invoice, you acknowledge that you have read, understood, and agreed to be bound by these Terms, our{' '}
           <Link to="/privacy" className="text-fg-brand hover:underline font-medium">Privacy Policy</Link>,{' '}
-          <Link to="/refunds" className="text-fg-brand hover:underline font-medium">Refund &amp; Cancellation Policy</Link>, and{' '}
+          <Link to="/refunds" className="text-fg-brand hover:underline font-medium">Refund &amp; Cancellation Policy</Link>,{' '}
+          <Link to="/cookies" className="text-fg-brand hover:underline font-medium">Cookie Policy</Link>, and{' '}
           <Link to="/honor-code" className="text-fg-brand hover:underline font-medium">Academic Honor Code</Link>.
         </p>
       </>
@@ -27,13 +44,13 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          <strong className="text-fg">(a) Age &amp; Capacity:</strong> You must be at least 16 years old (or the age of digital consent in your jurisdiction) and possess the legal capacity to enter into this agreement. Learners under 18 may enroll only with verifiable parent or legal guardian consent.
+          <strong className="text-fg">2.1 Age &amp; Legal Capacity:</strong> You must be at least 16 years old (or the age of digital consent in your jurisdiction) and possess the legal capacity to enter into this agreement. Learners under 18 may enroll only with verifiable parent or legal guardian consent.
         </p>
         <p>
-          <strong className="text-fg">(b) Accurate Identity:</strong> You agree to provide accurate, current registration information—including your full legal name as it should appear on official completion certificates—and to keep your email address and password confidential.
+          <strong className="text-fg">2.2 Accurate Identity:</strong> You agree to provide accurate, current registration information—including your full legal name as it should appear on official completion certificates—and to keep your email address and password confidential. You are responsible for all activity occurring under your account.
         </p>
         <p>
-          <strong className="text-fg">(c) Individual Seat Rule:</strong> Each account is licensed strictly to one natural person. Sharing credentials, rotating seats among team members, or allowing third parties to complete assessments on your behalf is strictly prohibited and constitutes grounds for immediate termination without refund.
+          <strong className="text-fg">2.3 Individual Seat License:</strong> Each account is licensed strictly to one natural person. Sharing credentials, rotating seats among multiple individuals, or allowing third parties to complete assessments on your behalf is strictly prohibited and constitutes grounds for immediate suspension without refund.
         </p>
       </>
     ),
@@ -44,16 +61,16 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          <strong className="text-fg">(a) Free Preview Access:</strong> Selected career tracks provide complimentary access to the first two foundational modules so prospective learners can evaluate curriculum quality and studio workflow prior to payment. Free previews do not include live mentor rubric grading or verified completion certificates.
+          <strong className="text-fg">3.1 Free Preview Access:</strong> Selected career tracks provide complimentary access to the first two foundational modules so prospective learners can evaluate curriculum depth and studio workflow prior to payment. Free previews do not include live mentor rubric grading or verified completion certificates.
         </p>
         <p>
-          <strong className="text-fg">(b) Tuition &amp; Payment Processing:</strong> Full cohort enrollment, MERP 500 sprint seats, and mentor critique access require payment of the stated tuition in Nigerian Naira (NGN) or another supported currency displayed at checkout. Payments are processed securely through <strong className="text-fg">Paystack</strong> or an authorized corporate invoice.
+          <strong className="text-fg">3.2 Tuition &amp; Payment Processing:</strong> Full cohort enrollment, MERP 500 sprint seats, and mentor critique access require payment of the stated tuition in Nigerian Naira (NGN) or another supported currency displayed at checkout. Payments are processed securely through <strong className="text-fg">Paystack</strong> or an authorized corporate invoice.
         </p>
         <p>
-          <strong className="text-fg">(c) Taxes &amp; Receipts:</strong> Applicable value-added taxes or bank transaction fees are disclosed prior to payment confirmation. Official payment receipts are accessible inside your learner portal under <code className="text-fg">Orders</code>.
+          <strong className="text-fg">3.3 Taxes, Fees &amp; Receipts:</strong> Applicable value-added taxes or payment-channel fees are disclosed prior to payment confirmation. Official payment receipts and transaction references are accessible inside your learner portal under <code className="text-fg">Orders</code>.
         </p>
         <p>
-          <strong className="text-fg">(d) Pricing Changes:</strong> MERP Academy reserves the right to adjust cohort tuition, scholarship allocations, and promotional discounts at any time; however, changes will never apply retroactively to already-confirmed paid enrollments.
+          <strong className="text-fg">3.4 Pricing Modifications:</strong> MERP Academy reserves the right to adjust cohort tuition, scholarship allocations, and promotional discounts prospectively; however, price changes never apply retroactively to already-confirmed paid enrollments.
         </p>
       </>
     ),
@@ -64,13 +81,13 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          <strong className="text-fg">(a) Academy Materials:</strong> All lesson videos, studio briefs, design tokens, Figma templates, starter repositories, grading rubrics, trademarks, and platform source code are owned by or licensed to MERP Design Academy Ltd. and protected by copyright and intellectual property laws.
+          <strong className="text-fg">4.1 Academy Materials:</strong> All lesson videos, studio briefs, design tokens, Figma templates, starter repositories, grading rubrics, trademarks, and platform source code are owned by or licensed to MERP Design Academy Ltd. and protected by Nigerian and international copyright laws.
         </p>
         <p>
-          <strong className="text-fg">(b) License Scope:</strong> Subject to your compliance with these Terms, we grant you a limited, revocable, non-exclusive, non-transferable, non-sublicensable license to access and view curriculum materials solely for your personal, non-commercial educational advancement.
+          <strong className="text-fg">4.2 License Grant:</strong> Subject to your compliance with these Terms, we grant you a limited, revocable, non-exclusive, non-transferable, non-sublicensable license to access and view curriculum materials solely for your personal, non-commercial educational advancement.
         </p>
         <p>
-          <strong className="text-fg">(c) Prohibited Reproduction:</strong> You may not record, scrape, redistribute, resell, upload to public file-sharing repositories, or use MERP Academy curriculum materials to train competing educational products or commercial AI models without our express written consent.
+          <strong className="text-fg">4.3 Prohibited Reproduction:</strong> You may not screen-record, scrape, redistribute, resell, upload to public file-sharing repositories, or use MERP Academy curriculum materials to train competing educational products or commercial AI models without our express written consent.
         </p>
       </>
     ),
@@ -81,12 +98,22 @@ const TERMS_SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          <strong className="text-fg">(a) You Own Your Craft:</strong> You retain full ownership and copyright over original UI/UX case studies, brand identity systems, software repositories, and capstone projects you author during a cohort.
+          <strong className="text-fg">5.1 You Own Your Craft:</strong> You retain full ownership and copyright over original UI/UX case studies, brand identity systems, software repositories, and capstone projects you author during a cohort.
         </p>
         <p>
-          <strong className="text-fg">(b) Review &amp; Showcase License:</strong> By submitting assignments for critique, you grant MERP Academy a worldwide, royalty-free license to host, inspect, grade, and archive your submission for assessment verification. We will only feature your work publicly in alumni showcases or promotional materials with your attribution and permission.
+          <strong className="text-fg">5.2 Review &amp; Showcase License:</strong> By submitting assignments for critique, you grant MERP Academy a worldwide, royalty-free license to host, inspect, grade, and archive your submission for assessment verification. We will only feature your work publicly in alumni showcases or promotional materials with your attribution and permission.
         </p>
       </>
+    ),
+  },
+  {
+    id: 'dmca-takedown',
+    title: 'Copyright Complaints & Takedown Procedure',
+    content: (
+      <p>
+        If you believe content hosted on our Services infringes your copyright or trademark, submit a written notice via our{' '}
+        <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact portal</Link> identifying: (a) the copyrighted work claimed to have been infringed, (b) the exact URL or material to be removed, (c) your contact details, and (d) a good-faith statement under penalty of perjury that the disputed use is unauthorized. We terminate accounts of repeat infringers where appropriate.
+      </p>
     ),
   },
   {
@@ -109,41 +136,35 @@ const TERMS_SECTIONS: LegalSection[] = [
         </p>
         <p>
           Each certificate carries a unique cryptographic verification hash publicly checkable at{' '}
-          <Link to="/verify" className="text-fg-brand hover:underline font-medium">merpacademy.com/verify</Link>. MERP Academy is not an accredited degree-granting university; our credentials certify practical craft competency verified by practicing industry mentors. We reserve the right to suspend or revoke any credential found to have been earned through academic dishonesty.
+          <Link to="/verify" className="text-fg-brand hover:underline font-medium">merpacademy.com/verify</Link>. MERP Academy is an industry skills academy and not an accredited degree-granting university; our credentials certify practical craft competency verified by practicing mentors. We reserve the right to suspend or revoke any credential earned through academic dishonesty.
         </p>
       </>
     ),
   },
   {
     id: 'acceptable-use',
-    title: 'Acceptable Use & Studio Community Conduct',
+    title: 'Acceptable Use, Security & Export Controls',
     content: (
       <ul className="list-disc pl-5 space-y-2">
-        <li>Treat mentors, staff, and fellow learners with professional respect during live critiques, cohort channels, and support interactions.</li>
-        <li>Do not upload malicious code, attempt unauthorized API probing, bypass access controls, or interfere with platform availability.</li>
-        <li>Do not use cohort directories or community spaces for unsolicited commercial spam, harassment, or discriminatory conduct.</li>
+        <li><strong className="text-fg">Professional Conduct:</strong> Treat mentors, staff, and fellow learners with respect during live critiques, cohort channels, and support interactions.</li>
+        <li><strong className="text-fg">Platform Integrity:</strong> Do not upload malicious code, probe APIs without authorization, bypass access controls, or automate scraping of course content.</li>
+        <li><strong className="text-fg">Export &amp; Sanctions Compliance:</strong> You represent that you are not located in, or a resident of, any jurisdiction subject to comprehensive trade sanctions prohibiting access to digital education or Paystack payment rails.</li>
       </ul>
     ),
   },
   {
-    id: 'third-party',
-    title: 'Third-Party Tools & External Links',
-    content: (
-      <p>
-        Tracks may integrate or link to third-party industry tools such as Figma, GitHub, Paystack, Adobe Creative Cloud, and cloud hosting platforms. Your use of third-party services is governed by their respective terms and privacy policies, and MERP Academy is not responsible for third-party outages or policy changes.
-      </p>
-    ),
-  },
-  {
     id: 'disclaimers-liability',
-    title: 'Disclaimers & Limitation of Liability',
+    title: 'Disclaimers, Force Majeure & Limitation of Liability',
     content: (
       <>
         <p>
-          THE SERVICES ARE PROVIDED ON AN &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+          <strong className="text-fg">10.1 As-Is Educational Services:</strong> THE SERVICES ARE PROVIDED ON AN &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. While our curriculum is engineered for commercial readiness, MERP Academy does not guarantee specific job placement, client acquisition, or compensation outcomes.
         </p>
         <p>
-          While our curriculum is engineered for commercial readiness, MERP Academy does not guarantee specific job placement, client acquisition, or salary outcomes. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, MERP ACADEMY SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, AND OUR TOTAL AGGREGATE LIABILITY FOR ANY CLAIM ARISING OUT OF THESE TERMS SHALL NOT EXCEED THE TUITION ACTUALLY PAID BY YOU IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO LIABILITY.
+          <strong className="text-fg">10.2 Force Majeure:</strong> MERP Academy is not liable for delays or cohort rescheduling caused by events beyond our reasonable control, including telecommunications outages, cloud infrastructure disruptions, natural disasters, or regulatory actions.
+        </p>
+        <p>
+          <strong className="text-fg">10.3 Liability Cap:</strong> TO THE FULLEST EXTENT PERMITTED BY LAW, MERP ACADEMY SHALL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, AND OUR TOTAL AGGREGATE LIABILITY FOR ANY CLAIM SHALL NOT EXCEED THE TUITION ACTUALLY PAID BY YOU IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO LIABILITY.
         </p>
       </>
     ),
@@ -164,22 +185,31 @@ const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     id: 'governing-law',
-    title: 'Governing Law, Dispute Resolution & Amendments',
+    title: 'Governing Law, Dispute Resolution & General Provisions',
     content: (
       <>
         <p>
-          <strong className="text-fg">(a) Governing Law:</strong> These Terms are governed by and construed in accordance with the laws of the Federal Republic of Nigeria, without regard to conflict-of-law rules.
+          <strong className="text-fg">12.1 Governing Law &amp; Venue:</strong> These Terms are governed by the laws of the Federal Republic of Nigeria, without regard to conflict-of-law rules. Before initiating formal proceedings, you agree to contact our Legal &amp; Admissions team via the{' '}
+          <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact portal</Link> and allow thirty (30) days for good-faith resolution. Unresolved disputes shall be submitted to the competent courts of Lagos State, Nigeria, unless mandatory consumer laws in your jurisdiction require otherwise.
         </p>
         <p>
-          <strong className="text-fg">(b) Good-Faith Resolution:</strong> Before initiating formal proceedings, you agree to contact our Legal &amp; Admissions team via the{' '}
-          <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact portal</Link> and allow thirty (30) days for good-faith resolution. Unresolved disputes shall be submitted to the competent courts of Lagos State, Nigeria, unless mandatory consumer protection laws in your jurisdiction require otherwise.
-        </p>
-        <p>
-          <strong className="text-fg">(c) Updates:</strong> We may revise these Terms periodically. Material changes will be notified via email or an in-portal banner prior to taking effect. Continued use after the effective date constitutes acceptance.
+          <strong className="text-fg">12.2 Severability, Waiver &amp; Entire Agreement:</strong> If any provision of these Terms is held unenforceable, the remaining provisions remain in full force. Failure to enforce a right does not constitute a waiver. These Terms, together with the policies incorporated by reference, constitute the entire agreement between you and MERP Design Academy Ltd.
         </p>
       </>
     ),
   },
+];
+
+const PRIVACY_HIGHLIGHTS = [
+  'We never sell or rent learner data to advertisers or third-party data brokers.',
+  'Card numbers and CVVs are handled directly by Paystack (PCI-DSS Level 1) and never stored on MERP servers.',
+  'Employers only see your name, track, issue date, and hash validity when verifying a certificate.',
+  'You can request access, export, correction, or deletion of your personal data at any time.',
+];
+
+const PRIVACY_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v2.2', date: 'Dec 1, 2026', summary: 'Added 72-hour breach notification protocol, automated decision-making disclosure, and cross-border transfer safeguards.' },
+  { version: 'v2.0', date: 'Sep 15, 2026', summary: 'Aligned retention schedule and learner rights with the Nigeria Data Protection Act (NDPA) and GDPR.' },
 ];
 
 const PRIVACY_SECTIONS: LegalSection[] = [
@@ -188,7 +218,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: 'Data Controller Identity & Scope',
     content: (
       <p>
-        <strong className="text-fg">MERP Design Academy Ltd.</strong> (&ldquo;MERP Academy,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) is the data controller responsible for personal data processed across our website, learner portal, admissions forms, support chat, and certificate verification system. This Privacy Policy aligns with the Nigeria Data Protection Act (NDPA) and international privacy standards including the EU/UK GDPR where applicable.
+        <strong className="text-fg">MERP Design Academy Ltd.</strong> (&ldquo;MERP Academy,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) is the data controller responsible for personal data processed across our website, learner portal, admissions forms, support chat, and certificate verification system. This Privacy Policy aligns with the <strong className="text-fg">Nigeria Data Protection Act (NDPA)</strong> and international privacy standards including the EU/UK GDPR where applicable.
       </p>
     ),
   },
@@ -230,7 +260,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           <strong className="text-fg">Legal Obligation:</strong> Retaining financial/tax transaction records and responding to lawful regulatory or judicial requests.
         </li>
         <li>
-          <strong className="text-fg">Consent:</strong> Sending optional cohort announcements, scholarship alerts, and newsletter dispatches (you may unsubscribe at any time).
+          <strong className="text-fg">Consent:</strong> Sending optional cohort announcements, scholarship alerts, and newsletter dispatches (you may withdraw consent at any time).
         </li>
       </ul>
     ),
@@ -247,11 +277,11 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     id: 'subprocessors',
-    title: 'Service Providers, Sub-Processors & Transfers',
+    title: 'Service Providers, Sub-Processors & Cross-Border Transfers',
     content: (
       <>
         <p>
-          We never sell or rent learner personal data to advertisers or data brokers. We disclose data only to vetted sub-processors bound by written data-processing and confidentiality agreements:
+          We never sell or rent learner personal data. We disclose data only to vetted sub-processors bound by written data-processing and confidentiality agreements:
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li><strong className="text-fg">Paystack:</strong> Tuition checkout, payment verification, and refund execution.</li>
@@ -259,7 +289,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           <li><strong className="text-fg">Transactional Email &amp; Live Support:</strong> Enrollment confirmations, password resets, and admissions support routing.</li>
         </ul>
         <p>
-          Where infrastructure providers process data across borders, we ensure appropriate safeguards such as standard contractual clauses or equivalent statutory protections.
+          Where infrastructure providers process data outside Nigeria or the EEA, we rely on Standard Contractual Clauses (SCCs), adequacy determinations, or equivalent statutory transfer safeguards under the NDPA.
         </p>
       </>
     ),
@@ -304,29 +334,38 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     ),
   },
   {
-    id: 'security',
-    title: 'Information Security Architecture',
+    id: 'automated-decisions',
+    title: 'Automated Decision-Making & Human Review',
     content: (
       <p>
-        We implement technical and organizational safeguards including HTTPS/TLS encryption in transit, in-memory JWT access-token handling, salted password hashing, strict role-based access controls for administrative staff, and automated CI security checks. While no internet system is 100% immune to risk, we continuously audit our stack and notify affected learners promptly in the event of a confirmed security incident as required by law.
+        MERP Academy does not make solely automated decisions that produce legal or similarly significant effects on learners. While quizzes may be auto-scored for instant feedback, all capstone evaluations, studio rubric critiques, and Honor Code investigations are reviewed by human mentors or academic staff.
+      </p>
+    ),
+  },
+  {
+    id: 'security-breach',
+    title: 'Information Security & 72-Hour Breach Protocol',
+    content: (
+      <p>
+        We enforce HTTPS/TLS encryption in transit, in-memory JWT access-token handling, salted password hashing, strict role-based access controls, and automated CI security checks. In the event of a confirmed personal data breach posing a risk to learner rights, we notify relevant data protection authorities within <strong className="text-fg">72 hours</strong> and inform affected learners promptly with remediation guidance.
       </p>
     ),
   },
   {
     id: 'your-rights',
-    title: 'Your Statutory Privacy Rights',
+    title: 'Your Statutory Privacy Rights & DPO Contact',
     content: (
       <>
-        <p>Depending on your jurisdiction, you have the right to:</p>
+        <p>Under the NDPA and comparable global laws, you have the right to:</p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li><strong className="text-fg">Access &amp; Portability:</strong> Request a copy of the personal data we hold about you in a structured, machine-readable format.</li>
           <li><strong className="text-fg">Rectification:</strong> Correct inaccurate profile details or request a legal name update on your account.</li>
           <li><strong className="text-fg">Erasure (&ldquo;Right to be Forgotten&rdquo;):</strong> Request deletion of your account and personal records, subject to statutory financial retention obligations.</li>
-          <li><strong className="text-fg">Restriction &amp; Objection:</strong> Object to direct marketing or request temporary restriction of processing while a dispute is reviewed.</li>
+          <li><strong className="text-fg">Restriction, Objection &amp; Complaint:</strong> Object to direct marketing, request restriction of processing, or lodge a complaint with your local data protection authority (such as the Nigeria Data Protection Commission).</li>
         </ul>
         <p>
-          To exercise any right, submit a verified request via our{' '}
-          <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact page</Link>. We respond to verified privacy requests within 30 days.
+          To exercise any right, submit a verified request to our Data Protection Lead via our{' '}
+          <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact page</Link>. We respond within 30 days.
         </p>
       </>
     ),
@@ -340,6 +379,17 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       </p>
     ),
   },
+];
+
+const REFUND_HIGHLIGHTS = [
+  'Preview the first 2 modules of eligible tracks completely free before paying tuition.',
+  'Full 100% refund within 7 calendar days of payment if you have not accessed Module 3 or submitted a capstone.',
+  'MERP cancels or reschedules an intake? Choose a 100% refund or free transfer to the next cohort.',
+  'Approved refunds are returned via Paystack within 5–10 business days depending on your bank.',
+];
+
+const REFUND_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v1.5', date: 'Dec 1, 2026', summary: 'Added scholarship pro-rata rules, bank chargeback policy, and MERP-initiated cancellation protections.' },
 ];
 
 const REFUND_SECTIONS: LegalSection[] = [
@@ -361,7 +411,7 @@ const REFUND_SECTIONS: LegalSection[] = [
           <thead>
             <tr className="bg-subtle border-b border-line text-fg font-semibold">
               <th className="py-3 px-4">Scenario</th>
-              <th className="py-3 px-4">Window</th>
+              <th className="py-3 px-4">Eligibility Window</th>
               <th className="py-3 px-4">Resolution</th>
             </tr>
           </thead>
@@ -382,6 +432,11 @@ const REFUND_SECTIONS: LegalSection[] = [
               <td className="py-3 px-4">Not eligible for cash refund; 1x cohort deferral available</td>
             </tr>
             <tr>
+              <td className="py-3 px-4 font-medium text-fg">MERP Reschedules / Cancels Cohort</td>
+              <td className="py-3 px-4">Upon notice</td>
+              <td className="py-3 px-4">Learner choice of 100% refund or next-cohort transfer</td>
+            </tr>
+            <tr>
               <td className="py-3 px-4 font-medium text-fg">Duplicate or Erroneous Charge</td>
               <td className="py-3 px-4">Anytime with Paystack reference</td>
               <td className="py-3 px-4">Immediate full reversal of duplicate charge</td>
@@ -389,6 +444,15 @@ const REFUND_SECTIONS: LegalSection[] = [
           </tbody>
         </table>
       </div>
+    ),
+  },
+  {
+    id: 'scholarships-promos',
+    title: 'Scholarship & Promotional Discount Adjustments',
+    content: (
+      <p>
+        Where an enrollment used a MERP 500 tuition scholarship or promotional code, any eligible refund is calculated strictly on the <strong className="text-fg">net amount actually paid</strong> after the discount—scholarship credits have no standalone cash value and cannot be withdrawn or transferred separately.
+      </p>
     ),
   },
   {
@@ -404,41 +468,42 @@ const REFUND_SECTIONS: LegalSection[] = [
   },
   {
     id: 'deferrals-transfers',
-    title: 'Cohort Deferrals & Track Transfers',
+    title: 'Cohort Deferrals, Track Transfers & Hardship Exceptions',
     content: (
       <p>
-        Life happens. If medical, family, or work emergencies prevent you from finishing an active cohort after the 7-day refund window closes, you may request a <strong className="text-fg">one-time complimentary deferral</strong> to the next scheduled cohort intake or transfer remaining tuition credit toward another track of equal or lesser value.
+        If documented medical, bereavement, or emergency circumstances prevent you from finishing an active cohort after the 7-day refund window closes, you may request a <strong className="text-fg">one-time complimentary deferral</strong> to the next scheduled cohort intake or transfer remaining tuition credit toward another track of equal or lesser value.
       </p>
     ),
   },
   {
-    id: 'enterprise-refunds',
-    title: 'Enterprise & Sponsored Seats',
+    id: 'chargebacks',
+    title: 'Chargebacks & Payment Disputes',
     content: (
       <p>
-        Corporate bulk seat purchases and custom team cohorts are governed by the cancellation notice terms specified in the organization&apos;s signed Order Form or invoice agreement. Unused seats may generally be reassigned to another employee prior to cohort Week 2.
+        Please contact Admissions before initiating a bank or card chargeback so we can resolve billing errors quickly. Filing an unjustified chargeback for delivered cohort access results in immediate suspension of portal access and revocation of associated credentials pending resolution with Paystack and the issuing bank.
       </p>
     ),
   },
   {
     id: 'processing-timelines',
-    title: 'Paystack Refund Processing & Timelines',
+    title: 'Paystack Processing Timelines & How to Request',
     content: (
       <p>
-        All approved refunds are issued back to the original card, bank transfer, or payment channel via Paystack—we do not issue cash refunds or send funds to unrelated third-party accounts. Once approved by Admissions, Paystack initiates the reversal within 24 hours; Nigerian and international issuing banks typically reflect funds within <strong className="text-fg">5–10 business days</strong>.
+        Approved refunds are returned exclusively to the original Paystack payment method within 24 hours of approval, and issuing banks typically post funds within <strong className="text-fg">5–10 business days</strong>. Submit your registered email, track name, and Paystack transaction reference via our{' '}
+        <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact &amp; Admissions</Link> page.
       </p>
     ),
   },
-  {
-    id: 'how-to-request',
-    title: 'How to Submit a Refund or Deferral Request',
-    content: (
-      <p>
-        Include your registered email address, track name, and Paystack transaction reference (found in your <code className="text-fg">Orders</code> history) via our{' '}
-        <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact &amp; Admissions</Link> page. Our team reviews every request within 2 business days.
-      </p>
-    ),
-  },
+];
+
+const COOKIE_HIGHLIGHTS = [
+  'We use minimal storage strictly for login security, light/dark theme preference, and checkout continuity.',
+  'We do not deploy third-party behavioral ad trackers or sell browsing histories.',
+  'You can clear or block non-essential browser storage at any time in your browser settings.',
+];
+
+const COOKIE_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v1.3', date: 'Dec 1, 2026', summary: 'Added Global Privacy Control (GPC) / Do Not Track disclosure and browser opt-out guide.' },
 ];
 
 const COOKIE_SECTIONS: LegalSection[] = [
@@ -447,7 +512,7 @@ const COOKIE_SECTIONS: LegalSection[] = [
     title: 'Purpose & Scope of Browser Storage',
     content: (
       <p>
-        Like leading online learning platforms, MERP Design Academy uses browser cookies, <code className="text-fg">localStorage</code>, and <code className="text-fg">sessionStorage</code> to authenticate learners, remember accessibility and theme choices, preserve promotional offer states, and monitor platform reliability. This policy explains what technologies we use and how you control them.
+        MERP Design Academy uses browser cookies, <code className="text-fg">localStorage</code>, and <code className="text-fg">sessionStorage</code> to authenticate learners, remember accessibility and theme choices, preserve promotional offer states, and monitor platform reliability. This policy explains what technologies we use and how you control them.
       </p>
     ),
   },
@@ -505,11 +570,11 @@ const COOKIE_SECTIONS: LegalSection[] = [
     ),
   },
   {
-    id: 'analytics-telemetry',
-    title: 'Performance & Diagnostic Telemetry',
+    id: 'analytics-dnt',
+    title: 'Performance Telemetry & Global Privacy Control (GPC)',
     content: (
       <p>
-        We record lightweight, aggregate route-view and interaction metrics to identify broken links, measure page load speeds, and improve curriculum navigation. We do not deploy third-party cross-site advertising trackers or sell browsing profiles.
+        We record lightweight, aggregate route-view metrics to identify broken links and improve page responsiveness. We do not deploy third-party cross-site advertising trackers, and we respect browser-level <strong className="text-fg">Global Privacy Control (GPC)</strong> and Do Not Track signals by refraining from non-essential cross-site tracking.
       </p>
     ),
   },
@@ -527,10 +592,21 @@ const COOKIE_SECTIONS: LegalSection[] = [
     title: 'Managing & Clearing Browser Storage',
     content: (
       <p>
-        Most web browsers allow you to inspect, block, or delete cookies and site storage via <strong className="text-fg">Settings &rarr; Privacy &amp; Security</strong>. Blocking essential cookies will prevent you from staying signed in to <code className="text-fg">/app</code> or completing Paystack checkout.
+        You can inspect, block, or delete cookies and site storage in Chrome, Safari, Firefox, or Edge via <strong className="text-fg">Settings &rarr; Privacy &amp; Security</strong>. Note that blocking strictly necessary cookies will prevent you from staying signed in to <code className="text-fg">/app</code> or completing Paystack checkout.
       </p>
     ),
   },
+];
+
+const HONOR_HIGHLIGHTS = [
+  'Submit only your own original design files, codebases, and case studies.',
+  'Disclose third-party UI kits, open-source packages, and AI-assisted snippets clearly.',
+  'Every suspected violation includes due process and a 14-day formal appeal window.',
+  'Confirmed dishonesty may result in certificate revocation from our public /verify registry.',
+];
+
+const HONOR_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v1.4', date: 'Dec 1, 2026', summary: 'Added 14-day formal appeals procedure and employer verification integrity rules.' },
 ];
 
 const HONOR_CODE_SECTIONS: LegalSection[] = [
@@ -578,19 +654,20 @@ const HONOR_CODE_SECTIONS: LegalSection[] = [
   },
   {
     id: 'mentor-rubrics',
-    title: 'Mentor Review & Rubric Integrity',
+    title: 'Mentor Review & Credential Verification Integrity',
     content: (
       <p>
-        Learners must not attempt to pressure, bribe, or deceive mentors regarding grading outcomes, attendance records, or deadline extensions. All rubric evaluations are documented inside the learner portal for transparency and auditability.
+        Learners must not attempt to pressure, bribe, or deceive mentors regarding grading outcomes or deadlines, nor alter, forge, or misrepresent a MERP Academy PDF certificate or verification URL. All rubric evaluations are logged inside the learner portal for auditability.
       </p>
     ),
   },
   {
     id: 'investigations',
-    title: 'Reporting Violations & Due Process',
+    title: 'Investigations, Due Process & 14-Day Appeals',
     content: (
       <p>
-        Suspected honor code breaches are reviewed by the Academic Standards Committee. Before imposing permanent sanctions, we notify the learner of the specific concern and provide an opportunity to submit a written explanation or walk through their original working files.
+        Suspected honor code breaches are reviewed by the Academic Standards Committee. Before imposing permanent sanctions, we notify the learner of the specific concern and invite a written explanation or live walkthrough of working files. Learners may appeal any Committee decision in writing within <strong className="text-fg">14 calendar days</strong> via our{' '}
+        <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact portal</Link>.
       </p>
     ),
   },
@@ -604,6 +681,17 @@ const HONOR_CODE_SECTIONS: LegalSection[] = [
       </p>
     ),
   },
+];
+
+const ACCESSIBILITY_HIGHLIGHTS = [
+  'Engineered toward WCAG 2.1 Level AA conformance across public catalog and learner portal routes.',
+  'Full keyboard operability, skip links, semantic landmarks, and High/Dark contrast tokens.',
+  'Continuous automated accessibility checks plus manual keyboard and screen-reader testing.',
+  'Engineering team acknowledges accessibility reports within 2 business days.',
+];
+
+const ACCESSIBILITY_CHANGELOG: LegalChangelogEntry[] = [
+  { version: 'v1.2', date: 'Dec 1, 2026', summary: 'Added continuous CI testing methodology, WCAG 2.1 AA conformance table, and 2-business-day SLA.' },
 ];
 
 const ACCESSIBILITY_SECTIONS: LegalSection[] = [
@@ -651,11 +739,20 @@ const ACCESSIBILITY_SECTIONS: LegalSection[] = [
     ),
   },
   {
+    id: 'testing-methodology',
+    title: 'Continuous Audit & Testing Methodology',
+    content: (
+      <p>
+        Accessibility is validated continuously through our engineering workflow: automated lint and semantic checks during builds, manual keyboard-only tab-order walkthroughs on new UI components, 200% browser-zoom layout verification, and spot-testing with macOS VoiceOver and mobile TalkBack.
+      </p>
+    ),
+  },
+  {
     id: 'compatibility',
     title: 'Assistive Technology & Browser Compatibility',
     content: (
       <p>
-        Our platform is engineered to work cleanly with modern evergreen browsers (Chrome, Safari, Firefox, Edge) on desktop, tablet, and mobile devices, alongside native screen readers including macOS/iOS VoiceOver, Windows NVDA, and Android TalkBack, as well as browser zoom up to 200% without horizontal content loss.
+        Our platform is engineered to work cleanly with modern evergreen browsers (Chrome, Safari, Firefox, Edge) on desktop, tablet, and mobile devices, alongside native screen readers including macOS/iOS VoiceOver, Windows NVDA, and Android TalkBack.
       </p>
     ),
   },
@@ -669,26 +766,17 @@ const ACCESSIBILITY_SECTIONS: LegalSection[] = [
     ),
   },
   {
-    id: 'limitations',
-    title: 'Known Limitations & Remediation Roadmap',
+    id: 'limitations-accommodations',
+    title: 'Third-Party Limitations & Learner Accommodations',
     content: (
       <p>
-        Certain third-party embedded tools (such as external Figma prototypes or payment frames) may have accessibility limitations outside our direct codebase control. Where an external tool presents a barrier, our engineering and mentor teams provide alternative assessment formats upon request.
-      </p>
-    ),
-  },
-  {
-    id: 'accommodations',
-    title: 'Reasonable Accommodations for Cohorts',
-    content: (
-      <p>
-        Learners who require extended assessment windows, captioning support during live studio critiques, or alternative submission formats can request accommodations prior to cohort kickoff through Admissions.
+        Certain third-party embedded tools (such as external Figma prototypes or payment frames) may have accessibility limitations outside our direct codebase control. Learners who require extended assessment windows, captioning support during live studio critiques, or alternative submission formats can request accommodations prior to cohort kickoff through Admissions.
       </p>
     ),
   },
   {
     id: 'feedback-sla',
-    title: 'Accessibility Feedback & Response SLA',
+    title: 'Accessibility Feedback & Escalation SLA',
     content: (
       <p>
         If you encounter an accessibility barrier on any page, please contact us via the{' '}
@@ -703,10 +791,13 @@ export function TermsPage() {
     <LegalPageLayout
       title="Terms of"
       accent="Use"
-      description="Comprehensive legal agreement governing learner accounts, tuition, intellectual property, B2B seats, and verifiable credentials."
+      description="Comprehensive commercial agreement governing learner accounts, tuition, intellectual property, B2B seats, and verifiable credentials."
       effectiveDate={EFFECTIVE_DATE}
-      version="v2.1"
+      version="v2.2"
+      readTime="8 min read"
+      highlights={TERMS_HIGHLIGHTS}
       sections={TERMS_SECTIONS}
+      changelog={TERMS_CHANGELOG}
     />
   );
 }
@@ -718,8 +809,11 @@ export function PrivacyPage() {
       accent="Policy"
       description="Detailed disclosure of how MERP Design Academy collects, secures, retains, and protects learner, payment, and verification data."
       effectiveDate={EFFECTIVE_DATE}
-      version="v2.1"
+      version="v2.2"
+      readTime="7 min read"
+      highlights={PRIVACY_HIGHLIGHTS}
       sections={PRIVACY_SECTIONS}
+      changelog={PRIVACY_CHANGELOG}
     />
   );
 }
@@ -731,8 +825,11 @@ export function RefundPolicyPage() {
       accent="Cancellation"
       description="Clear eligibility matrix for our 7-day cohort refund guarantee, free module previews, deferrals, and Paystack processing timelines."
       effectiveDate={EFFECTIVE_DATE}
-      version="v1.4"
+      version="v1.5"
+      readTime="4 min read"
+      highlights={REFUND_HIGHLIGHTS}
       sections={REFUND_SECTIONS}
+      changelog={REFUND_CHANGELOG}
     />
   );
 }
@@ -744,8 +841,11 @@ export function CookiePolicyPage() {
       accent="Policy"
       description="Full inventory of cookies and browser storage used for authentication, preferences, support continuity, and diagnostics."
       effectiveDate={EFFECTIVE_DATE}
-      version="v1.2"
+      version="v1.3"
+      readTime="4 min read"
+      highlights={COOKIE_HIGHLIGHTS}
       sections={COOKIE_SECTIONS}
+      changelog={COOKIE_CHANGELOG}
     />
   );
 }
@@ -755,10 +855,13 @@ export function HonorCodePage() {
     <LegalPageLayout
       title="Academic"
       accent="Honor Code"
-      description="Institutional standards for original work, AI/asset attribution, mentor rubric integrity, and credential governance."
+      description="Institutional standards for original work, AI/asset attribution, mentor rubric integrity, due process, and credential governance."
       effectiveDate={EFFECTIVE_DATE}
-      version="v1.3"
+      version="v1.4"
+      readTime="5 min read"
+      highlights={HONOR_HIGHLIGHTS}
       sections={HONOR_CODE_SECTIONS}
+      changelog={HONOR_CHANGELOG}
     />
   );
 }
@@ -768,10 +871,13 @@ export function AccessibilityPage() {
     <LegalPageLayout
       title="Accessibility"
       accent="Statement"
-      description="Our engineering commitment, WCAG 2.1 Level AA conformance matrix, assistive tech support, and learner accommodations."
+      description="Our engineering commitment, WCAG 2.1 Level AA conformance matrix, continuous testing, assistive tech support, and accommodations."
       effectiveDate={EFFECTIVE_DATE}
-      version="v1.1"
+      version="v1.2"
+      readTime="4 min read"
+      highlights={ACCESSIBILITY_HIGHLIGHTS}
       sections={ACCESSIBILITY_SECTIONS}
+      changelog={ACCESSIBILITY_CHANGELOG}
     />
   );
 }
