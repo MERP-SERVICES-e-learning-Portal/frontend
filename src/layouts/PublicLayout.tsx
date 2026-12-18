@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react';
 import { Avatar, Button, Logo, SkipLink, ThemeToggle } from '@/components/ui';
@@ -16,39 +16,57 @@ const NAV_LINKS = [
 export default function PublicLayout() {
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-app text-fg">
       <SkipLink />
 
-      <header className="sticky top-0 z-40 border-b border-line-subtle bg-canvas/85 backdrop-blur-xl">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-6">
-          <div className="flex items-center gap-10">
-            <Logo to="/" />
-            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-              {NAV_LINKS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    cn(
-                      'text-label-md transition-colors py-1 relative',
-                      isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
-                    )
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="absolute left-0 right-0 -bottom-[21px] h-[2px] bg-brand rounded-full" />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
+      <header
+        className={cn(
+          'sticky top-0 z-40 transition-all duration-300',
+          scrolled
+            ? 'bg-canvas/85 backdrop-blur-xl border-b border-line shadow-sm'
+            : 'bg-canvas/95 border-b border-line-subtle',
+        )}
+      >
+        <div
+          className={cn(
+            'max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 transition-all duration-300',
+            scrolled ? 'h-16' : 'h-[74px]',
+          )}
+        >
+          <Logo to="/" />
+
+          {/* Centered Pill Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-1 rounded-full border border-line bg-surface/90 p-1 shadow-sm"
+          >
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'px-3.5 py-1.5 rounded-full text-label-sm transition-all duration-200',
+                    isActive
+                      ? 'bg-canvas text-fg font-semibold shadow-sm'
+                      : 'text-fg-secondary hover:text-fg',
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
             <ThemeToggle variant="icon" />

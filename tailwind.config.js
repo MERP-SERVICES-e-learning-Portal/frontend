@@ -102,6 +102,10 @@ export default {
         'slide-down': { from: { opacity: '0', transform: 'translateY(-8px)' }, to: { opacity: '1', transform: 'none' } },
         'drawer-in': { from: { opacity: '0', transform: 'translateX(100%)' }, to: { opacity: '1', transform: 'none' } },
         shimmer: { '100%': { transform: 'translateX(100%)' } },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 160ms ease-out',
@@ -110,6 +114,7 @@ export default {
         'slide-down': 'slide-down 200ms cubic-bezier(0.2, 0.9, 0.3, 1)',
         'drawer-in': 'drawer-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1)',
         shimmer: 'shimmer 1.4s infinite',
+        marquee: 'marquee 28s linear infinite',
       },
     },
   },
