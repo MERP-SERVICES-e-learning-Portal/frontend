@@ -49,7 +49,7 @@ export interface Course {
   currency: string;
   durationLabel?: string;
   thumbnailUrl?: string | null;
-  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status: 'DRAFT' | 'COMING_SOON' | 'PUBLISHED' | 'ARCHIVED';
   modules?: CourseModule[];
   outcomes?: string[];
   instructorName?: string;
@@ -174,6 +174,12 @@ export interface SiteConfigData {
     showAlumniSection: boolean;
     showFaqSection: boolean;
   };
+  categories?: Array<{
+    slug: string;
+    name: string;
+    category: string;
+    description: string;
+  }>;
   version?: number;
   updatedAt?: string;
 }
@@ -281,6 +287,20 @@ export const siteCmsApi = {
     source?: string;
   }): Promise<{ id: string; email: string; status: string }> {
     return apiRequest('/public/newsletter', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+  },
+
+  registerWaitlist(payload: {
+    courseId?: string;
+    courseTitle: string;
+    category?: string;
+    name: string;
+    email: string;
+  }): Promise<{ id: string; courseTitle: string; status: string }> {
+    return apiRequest('/public/courses/waitlist', {
       method: 'POST',
       skipAuth: true,
       body: JSON.stringify(payload),

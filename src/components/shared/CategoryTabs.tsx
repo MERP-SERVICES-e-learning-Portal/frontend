@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { Course } from '@/lib/api';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { cn } from '@/lib/utils';
 
 export function CategoryTabs({
@@ -11,16 +12,27 @@ export function CategoryTabs({
   selected: string;
   onSelect: (category: string) => void;
 }) {
+  const { data: siteConfig } = useSiteConfig();
+
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
+
+    // Ensure every configured discipline category appears even before courses are uploaded
+    (siteConfig?.categories ?? []).forEach((item) => {
+      if (item.category && !counts.has(item.category)) {
+        counts.set(item.category, 0);
+      }
+    });
+
     courses.forEach((c) => {
       if (c.category) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
     });
+
     return [
-      { key: 'All', label: 'Popular', count: courses.length },
+      { key: 'All', label: 'All Tracks', count: courses.length },
       ...Array.from(counts.entries()).map(([key, count]) => ({ key, label: key, count })),
     ];
-  }, [courses]);
+  }, [courses, siteConfig?.categories]);
 
   return (
     <div className="border-b border-line flex items-center gap-6 overflow-x-auto no-scrollbar">

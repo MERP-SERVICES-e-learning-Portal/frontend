@@ -11,6 +11,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, PageSkeleton, useToast } from '@/components/ui';
+import {
+  CourseWaitlistModal,
+  type WaitlistTarget,
+} from '@/features/public/components/CourseWaitlistModal';
 import { commerceApi, coursesApi, studentApi } from '@/lib/api';
 import { useAuth } from '@/store/AuthContext';
 
@@ -21,6 +25,7 @@ export default function CourseDetailPage() {
   const toast = useToast();
   const [enrolling, setEnrolling] = useState(false);
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
+  const [waitlistTarget, setWaitlistTarget] = useState<WaitlistTarget | null>(null);
 
   const { data: course, isLoading } = useQuery({
     queryKey: ['course-detail', courseId],
@@ -218,24 +223,43 @@ export default function CourseDetailPage() {
             </div>
 
             <div className="space-y-2.5">
-              <Button
-                variant="primary"
-                size="large"
-                className="w-full"
-                loading={enrolling}
-                onClick={handleStartFree}
-              >
-                {user ? 'Start Free Preview' : 'Register Free to Start'}
-              </Button>
-              <Button
-                variant="secondary"
-                size="medium"
-                className="w-full"
-                disabled={enrolling}
-                onClick={handleUpgradeFull}
-              >
-                Upgrade to Full Cohort
-              </Button>
+              {course.status === 'COMING_SOON' ? (
+                <Button
+                  variant="primary"
+                  size="large"
+                  className="w-full"
+                  onClick={() =>
+                    setWaitlistTarget({
+                      courseId: course.id,
+                      courseTitle: course.title,
+                      category: course.category,
+                    })
+                  }
+                >
+                  Notify Me When Available
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    variant="primary"
+                    size="large"
+                    className="w-full"
+                    loading={enrolling}
+                    onClick={handleStartFree}
+                  >
+                    {user ? 'Start Free Preview' : 'Register Free to Start'}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="medium"
+                    className="w-full"
+                    disabled={enrolling}
+                    onClick={handleUpgradeFull}
+                  >
+                    Upgrade to Full Cohort
+                  </Button>
+                </>
+              )}
             </div>
 
             <ul className="space-y-2.5 pt-3 border-t border-line-subtle text-body-md text-fg-secondary">
@@ -255,6 +279,7 @@ export default function CourseDetailPage() {
           </Card>
         </aside>
       </div>
+      <CourseWaitlistModal target={waitlistTarget} onClose={() => setWaitlistTarget(null)} />
     </div>
   );
 }
