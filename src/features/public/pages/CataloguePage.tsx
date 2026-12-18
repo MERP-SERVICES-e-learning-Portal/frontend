@@ -1,28 +1,18 @@
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import { EmptyState, PageHeader, SearchField } from '@/components/ui';
-import { coursesApi } from '@/lib/api';
 import { FALLBACK_COURSES } from '@/data/catalog';
+import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
 import { CourseCard } from '@/features/public/components/CourseCard';
 import { cn } from '@/lib/utils';
 
 export default function CataloguePage() {
-  const [search, setSearch] = useState('');
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const { data: courses = FALLBACK_COURSES } = useQuery({
-    queryKey: ['courses-catalog'],
-    queryFn: async () => {
-      try {
-        const res = await coursesApi.list({ status: 'PUBLISHED' });
-        return res.length > 0 ? res : FALLBACK_COURSES;
-      } catch {
-        return FALLBACK_COURSES;
-      }
-    },
-    initialData: FALLBACK_COURSES,
-  });
+  const { data: courses = FALLBACK_COURSES } = usePublishedCourses();
 
   const categories = useMemo(() => {
     const set = new Set<string>(['All']);
@@ -74,7 +64,7 @@ export default function CataloguePage() {
 
         <SearchField
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(val) => setSearch(val)}
           placeholder="Search courses..."
           className="w-full md:w-72"
         />

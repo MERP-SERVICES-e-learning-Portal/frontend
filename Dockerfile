@@ -1,4 +1,4 @@
-# Multi-stage, non-root production Dockerfile for MERP Academy Admin Portal
+# Multi-stage, non-root production Dockerfile for MERP Academy Web Portal
 FROM node:22-alpine AS builder
 WORKDIR /app
 

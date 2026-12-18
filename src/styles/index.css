@@ -36,6 +36,77 @@
   .bg-grid-pattern { background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px); background-size: 28px 28px; }
 }
 
+@keyframes merp-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes merp-word-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.merp-word-in {
+  animation: merp-word-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes merp-ken-burns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+}
+
+.merp-ken-burns {
+  animation: merp-ken-burns 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes merp-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 36px); }
+  50% { transform: translate3d(0, -6px, 36px); }
+}
+
+.merp-float-slow {
+  animation: merp-float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes merp-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.merp-progress-bar {
+  transform-origin: left;
+  animation: merp-progress 5000ms linear forwards;
+}
+
+@keyframes merp-support-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.merp-support-bounce {
+  animation: merp-support-bounce 2.6s ease-in-out infinite;
+}
+
+.merp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: merp-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.merp-marquee-wrap:hover .merp-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (hover: none) {
   .hover-only:hover { background: inherit; }
 }

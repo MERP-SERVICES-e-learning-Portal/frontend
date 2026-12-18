@@ -26,11 +26,11 @@ import { useAuth } from '@/store/AuthContext';
 export default function StudentLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const { show } = useToast();
+  const toast = useToast();
 
   const handleLogout = async () => {
     await logout();
-    show({ tone: 'info', title: 'Signed out', description: 'You have been signed out safely.' });
+    toast('Signed out safely.', 'neutral');
     navigate('/login');
   };
 
@@ -89,7 +89,7 @@ export default function StudentLayout() {
               items={[
                 { label: 'Profile & Verification', icon: UserCheck, onSelect: () => navigate('/app/profile') },
                 { label: 'Orders & Billing', icon: Receipt, onSelect: () => navigate('/app/orders') },
-                { label: 'Sign out', icon: LogOut, tone: 'danger', onSelect: handleLogout },
+                { label: 'Sign out', icon: LogOut, danger: true, onSelect: handleLogout },
               ]}
             />
           </div>

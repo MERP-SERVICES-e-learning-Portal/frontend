@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export default function CoursePlayerPage() {
   const { courseId = '' } = useParams();
   const queryClient = useQueryClient();
-  const { show } = useToast();
+  const toast = useToast();
   const [selectedLesson, setSelectedLesson] = useState<CourseLesson | null>(null);
 
   const { data: course, isLoading: loadingCourse } = useQuery({
@@ -45,10 +45,10 @@ export default function CoursePlayerPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['my-enrollments'] });
       void queryClient.invalidateQueries({ queryKey: ['student-dashboard'] });
-      show({ tone: 'success', title: 'Lesson completed', description: 'Your course progress has been updated.' });
+      toast('Your course progress has been updated.', 'success');
     },
     onError: (err) => {
-      show({ tone: 'danger', title: 'Could not save progress', description: err instanceof Error ? err.message : 'Try again.' });
+      toast(err instanceof Error ? err.message : 'Could not save progress.', 'danger');
     },
   });
 
@@ -67,7 +67,7 @@ export default function CoursePlayerPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Button to="/app/courses" variant="ghost" size="sm" leadingIcon={ArrowLeft}>
+          <Button to="/app/courses" variant="ghost" size="small" icon={ArrowLeft}>
             My Courses
           </Button>
           <h1 className="text-h2 text-fg">{course.title}</h1>
@@ -109,7 +109,7 @@ export default function CoursePlayerPage() {
                 <div className="flex justify-end pt-2">
                   <Button
                     variant="primary"
-                    leadingIcon={CheckCircle2}
+                    icon={CheckCircle2}
                     loading={completeMutation.isPending}
                     disabled={!enrollment}
                     onClick={() => completeMutation.mutate(activeLesson.id)}

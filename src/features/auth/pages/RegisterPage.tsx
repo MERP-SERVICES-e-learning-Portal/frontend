@@ -7,7 +7,7 @@ import { useAuth } from '@/store/AuthContext';
 export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const { show } = useToast();
+  const toast = useToast();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -21,7 +21,7 @@ export default function RegisterPage() {
     setSubmitting(true);
     try {
       await register({ fullName: fullName.trim(), email: email.trim(), password });
-      show({ tone: 'success', title: 'Account created', description: 'Welcome to MERP Academy.' });
+      toast('Welcome to MERP Academy.', 'success');
       navigate('/app', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to create account.');

@@ -5,7 +5,7 @@ import { Badge, Button, Card, EmptyState, PageHeader, PageSkeleton, TextArea, Te
 import { assessmentsApi, studentApi, type Assessment } from '@/lib/api';
 
 export default function AssessmentsPage() {
-  const { show } = useToast();
+  const toast = useToast();
   const [activeAssessment, setActiveAssessment] = useState<{ assessment: Assessment; enrollmentId: string } | null>(null);
   const [submissionUrl, setSubmissionUrl] = useState('');
   const [contentText, setContentText] = useState('');
@@ -31,13 +31,13 @@ export default function AssessmentsPage() {
       });
     },
     onSuccess: () => {
-      show({ tone: 'success', title: 'Assessment submitted', description: 'Your submission is queued for review.' });
+      toast('Your submission is queued for review.', 'success');
       setActiveAssessment(null);
       setSubmissionUrl('');
       setContentText('');
     },
     onError: (err) => {
-      show({ tone: 'danger', title: 'Submission failed', description: err instanceof Error ? err.message : 'Try again.' });
+      toast(err instanceof Error ? err.message : 'Submission failed.', 'danger');
     },
   });
 
@@ -70,7 +70,7 @@ export default function AssessmentsPage() {
               <div className="pt-2">
                 <Button
                   variant="secondary"
-                  size="sm"
+                  size="small"
                   onClick={() =>
                     setActiveAssessment({
                       assessment: item,
@@ -87,7 +87,7 @@ export default function AssessmentsPage() {
       )}
 
       {activeAssessment && (
-        <Card className="space-y-4 border-brand/30">
+        <Card className="space-y-4 border-line-strong">
           <h3 className="text-h3 text-fg">Submit: {activeAssessment.assessment.title}</h3>
           <TextInput
             label="Project / Repository / Figma URL"

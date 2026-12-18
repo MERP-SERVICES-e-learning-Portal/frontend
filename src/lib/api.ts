@@ -106,7 +106,7 @@ export const authApi = {
   async login(email: string, password: string): Promise<AuthSessionResponse> {
     const data = await apiRequest<AuthSessionResponse>('/auth/login', {
       method: 'POST',
-      auth: false,
+      skipAuth: true,
       body: JSON.stringify({ email, password }),
     });
     tokenStore.setTokens(data.accessToken, data.refreshToken);
@@ -121,7 +121,7 @@ export const authApi = {
   }): Promise<AuthSessionResponse> {
     const data = await apiRequest<AuthSessionResponse>('/auth/register', {
       method: 'POST',
-      auth: false,
+      skipAuth: true,
       body: JSON.stringify({
         ...payload,
         organizationSlug: payload.organizationSlug ?? 'merp-academy',
@@ -164,15 +164,15 @@ export const coursesApi = {
     if (params?.category) query.set('category', params.category);
     if (params?.status) query.set('status', params.status);
     const qs = query.toString();
-    return apiRequest<Course[]>(`/courses${qs ? `?${qs}` : ''}`, { auth: false });
+    return apiRequest<Course[]>(`/courses${qs ? `?${qs}` : ''}`, { skipAuth: true });
   },
 
   search(q: string): Promise<Course[]> {
-    return apiRequest<Course[]>(`/courses/search?q=${encodeURIComponent(q)}`, { auth: false });
+    return apiRequest<Course[]>(`/courses/search?q=${encodeURIComponent(q)}`, { skipAuth: true });
   },
 
   getById(courseId: string): Promise<Course> {
-    return apiRequest<Course>(`/courses/${encodeURIComponent(courseId)}`, { auth: false });
+    return apiRequest<Course>(`/courses/${encodeURIComponent(courseId)}`, { skipAuth: true });
   },
 
   getLessonPlayback(lessonId: string): Promise<{ url: string; mimeType?: string }> {
@@ -257,7 +257,7 @@ export const certificatesApi = {
   verify(hash: string): Promise<CertificateVerificationResult> {
     return apiRequest<CertificateVerificationResult>(
       `/certificates/verify/${encodeURIComponent(hash)}`,
-      { auth: false },
+      { skipAuth: true },
     );
   },
 };
