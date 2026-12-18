@@ -161,6 +161,10 @@ export interface SiteConfigData {
     role: string;
     track: string;
     quote: string;
+    avatarUrl?: string;
+    rating?: number;
+    cohort?: string;
+    featured?: boolean;
   }>;
   faqs: Array<{
     question: string;
@@ -180,6 +184,31 @@ export interface SiteConfigData {
     category: string;
     description: string;
   }>;
+  about?: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    description: string;
+    audienceEyebrow: string;
+    audienceTitle: string;
+    audienceAccent: string;
+    audienceDescription: string;
+  };
+  contact?: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    description: string;
+    admissionsEmail: string;
+    teamsEmail: string;
+    studioHours: string;
+    slaNote: string;
+    topics: Array<{
+      id: string;
+      label: string;
+      placeholder: string;
+    }>;
+  };
   version?: number;
   updatedAt?: string;
 }
@@ -313,6 +342,22 @@ export const siteCmsApi = {
       body: JSON.stringify(payload),
     });
   },
+
+  submitFeedback(payload: {
+    name: string;
+    role?: string;
+    track?: string;
+    rating?: number;
+    quote: string;
+    avatarUrl?: string;
+    source?: string;
+  }): Promise<{ id: string; status: string; createdAt: string }> {
+    return apiRequest('/public/feedback', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+  },
 };
 
 export const studentApi = {
@@ -379,15 +424,29 @@ export const assessmentsApi = {
 };
 
 export const commerceApi = {
-  checkout(payload: { courseId: string; couponCode?: string }): Promise<{
-    authorizationUrl?: string;
+  checkout(payload: {
+    courseId: string;
+    couponCode?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{
+    authorizationUrl?: string | null;
     providerRef?: string;
+    provider?: string;
     id?: string;
   }> {
     return apiRequest('/commerce/checkout', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
+  },
+
+  verifyOrder(orderId: string): Promise<{
+    id: string;
+    status: string;
+    courseId: string;
+  }> {
+    return apiRequest(`/commerce/orders/${encodeURIComponent(orderId)}/verify`);
   },
 
   async orders(): Promise<CommerceOrder[]> {
@@ -447,6 +506,8 @@ export const supportApi = {
     topic: string;
     message: string;
     source?: string;
+    phone?: string;
+    organization?: string;
   }): Promise<SupportSession> {
     return apiRequest<SupportSession>('/public/support/sessions', {
       method: 'POST',

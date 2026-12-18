@@ -11,8 +11,10 @@ import {
   MessageSquare,
   Send,
 } from 'lucide-react';
-import { Parallax, Reveal } from '@/components/shared/Motion';
+import { Reveal } from '@/components/shared/Motion';
+import { SplitHero } from '@/components/shared/SplitHero';
 import { Button, TextArea, TextInput, useToast } from '@/components/ui';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { supportApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
@@ -77,6 +79,34 @@ type SubmittedTicket = {
 
 export default function ContactPage() {
   const toast = useToast();
+  const { data: siteConfig } = useSiteConfig();
+  const contactCms = siteConfig?.contact;
+  const inquiryTopics = contactCms?.topics?.length ? contactCms.topics : INQUIRY_TOPICS;
+  const admissionsEmail = contactCms?.admissionsEmail || 'admissions@merpacademy.com';
+  const teamsEmail = contactCms?.teamsEmail || 'teams@merpacademy.com';
+  const studioHours = contactCms?.studioHours || 'Mon – Sat · 9:00 – 18:00 WAT';
+  const slaNote =
+    contactCms?.slaNote ||
+    'Every inquiry receives a tracked ticket with replies typically under 4 business hours.';
+
+  const directChannels = [
+    {
+      ...DIRECT_CHANNELS[0],
+      title: admissionsEmail,
+      href: `mailto:${admissionsEmail}`,
+    },
+    {
+      ...DIRECT_CHANNELS[1],
+      title: teamsEmail,
+      href: `mailto:${teamsEmail}`,
+    },
+    {
+      ...DIRECT_CHANNELS[2],
+      title: studioHours,
+      description: slaNote,
+    },
+  ];
+
   const [topic, setTopic] = useState<string>(INQUIRY_TOPICS[0].id);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -87,7 +117,7 @@ export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedTicket | null>(null);
 
-  const activeTopic = INQUIRY_TOPICS.find((item) => item.id === topic) ?? INQUIRY_TOPICS[0];
+  const activeTopic = inquiryTopics.find((item) => item.id === topic) ?? inquiryTopics[0];
 
   const scrollToForm = () => {
     const el = document.getElementById('contact-form');
@@ -120,20 +150,14 @@ export default function ContactPage() {
     setErrors({});
     setSubmitting(true);
 
-    const metaParts = [
-      phone.trim() ? `Phone/WhatsApp: ${phone.trim()}` : null,
-      organization.trim() ? `Organization/Role: ${organization.trim()}` : null,
-    ].filter(Boolean);
-
-    const fullMessage =
-      metaParts.length > 0 ? `${trimmedMessage}\n\n---\n${metaParts.join(' | ')}` : trimmedMessage;
-
     try {
       const created = await supportApi.createSession({
         name: trimmedName,
         email: trimmedEmail,
+        phone: phone.trim() || undefined,
+        organization: organization.trim() || undefined,
         topic,
-        message: fullMessage,
+        message: trimmedMessage,
         source: 'CONTACT_FORM',
       });
       setSubmitted({
@@ -157,86 +181,43 @@ export default function ContactPage() {
 
   return (
     <div>
-      {/* Hero — Matches Landing & About Us full-bleed hero architecture */}
-      <section className="relative border-b border-line bg-canvas overflow-hidden lg:min-h-[85vh] flex items-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand-subtle opacity-60 blur-3xl"
-        />
-
-        <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
-            <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
-              Contact &amp; Admissions
-            </p>
-            <h1 className="font-display font-bold text-[32px] leading-[1.1] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
-              Let’s talk about your{' '}
-              <span className="font-serif italic font-normal text-fg-brand">next chapter</span>.
-            </h1>
-            <p className="text-body-md sm:text-body-lg text-fg-secondary max-w-[540px] leading-[1.65] sm:leading-[1.75]">
-              Whether you are choosing the right learning track, applying for a MERP 500 cohort, or training a product team, our admissions advisors respond with clear, practical guidance.
-            </p>
-
-            {/* Mobile inline visual before CTA buttons */}
-            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay">
-              <img
-                src="/images/studio-mentorship.jpg"
-                alt="MERP Academy admissions advisor and learner in the studio"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="pt-1 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
-              <Button
-                type="button"
-                onClick={scrollToForm}
-                variant="primary"
-                size="large"
-                iconRight={ArrowRight}
-                className="w-full sm:w-auto"
-              >
-                Send an Inquiry
-              </Button>
-              <Button
-                to="/courses"
-                variant="secondary"
-                size="large"
-                icon={Compass}
-                className="w-full sm:w-auto"
-              >
-                Explore Courses
-              </Button>
-            </div>
-          </Reveal>
-
-          <Parallax speed={-0.08} className="hidden lg:block lg:col-span-6">
-            <Reveal delay={120}>
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 translate-x-2.5 translate-y-3 rounded-2xl bg-brand-subtle border border-line"
-                />
-                <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay">
-                  <img
-                    src="/images/studio-mentorship.jpg"
-                    alt="MERP Academy admissions advisor and learner in the studio"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
-                    <p className="text-caption uppercase tracking-widest text-white/75">
-                      Direct Advisory · Mon–Sat
-                    </p>
-                    <p className="font-display font-bold text-h2 text-white">
-                      Personal guidance from practicing studio leads.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </Parallax>
-        </div>
-      </section>
+      {/* Hero — Reusable SplitHero matching Landing & About Us full-bleed hero architecture */}
+      <SplitHero
+        eyebrow={contactCms?.eyebrow ?? 'Contact & Admissions'}
+        titlePrefix={contactCms?.headlinePrefix ?? 'Let’s talk about your'}
+        titleAccent={contactCms?.headlineAccent ?? 'next chapter'}
+        description={
+          contactCms?.description ??
+          'Whether you are choosing the right learning track, applying for a MERP 500 cohort, or training a product team, our admissions advisors respond with clear, practical guidance.'
+        }
+        imageSrc="/images/studio-mentorship.jpg"
+        imageAlt="MERP Academy admissions advisor and learner in the studio"
+        captionEyebrow="Direct Advisory · Mon–Sat"
+        captionTitle="Personal guidance from practicing studio leads."
+        actions={
+          <>
+            <Button
+              type="button"
+              onClick={scrollToForm}
+              variant="primary"
+              size="large"
+              iconRight={ArrowRight}
+              className="w-full sm:w-auto"
+            >
+              Send an Inquiry
+            </Button>
+            <Button
+              to="/courses"
+              variant="secondary"
+              size="large"
+              icon={Compass}
+              className="w-full sm:w-auto"
+            >
+              Explore Courses
+            </Button>
+          </>
+        }
+      />
 
       {/* Main Contact Desk — Direct Channels + Interactive Inquiry Form */}
       <section id="contact-form" className="bg-surface border-b border-line py-14 sm:py-24 lg:py-28 scroll-mt-20">
@@ -257,7 +238,7 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-3.5">
-              {DIRECT_CHANNELS.map((channel) => {
+              {directChannels.map((channel) => {
                 const Icon = channel.icon;
                 return (
                   <div
@@ -376,7 +357,7 @@ export default function ContactPage() {
                   <div className="space-y-2">
                     <span className="block text-label-md text-fg">How can we help?</span>
                     <div className="flex flex-wrap gap-2">
-                      {INQUIRY_TOPICS.map((item) => {
+                      {inquiryTopics.map((item) => {
                         const selected = item.id === topic;
                         return (
                           <button

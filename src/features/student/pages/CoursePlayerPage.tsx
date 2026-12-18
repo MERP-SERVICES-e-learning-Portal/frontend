@@ -34,7 +34,10 @@ export default function CoursePlayerPage() {
 
   const handleUpgrade = async () => {
     try {
-      const checkout = await commerceApi.checkout({ courseId });
+      const checkout = await commerceApi.checkout({
+        courseId,
+        callbackUrl: `${window.location.origin}/app/checkout/callback`,
+      });
       if (checkout.authorizationUrl) {
         window.location.href = checkout.authorizationUrl;
         return;

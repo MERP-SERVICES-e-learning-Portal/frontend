@@ -32,6 +32,7 @@ import CoursePlayerPage from '@/features/student/pages/CoursePlayerPage';
 import AssessmentsPage from '@/features/student/pages/AssessmentsPage';
 import OrdersPage from '@/features/student/pages/OrdersPage';
 import ProfilePage from '@/features/student/pages/ProfilePage';
+import CheckoutCallbackPage from '@/features/student/pages/CheckoutCallbackPage';
 
 const PublicFormPage = lazy(() => import('@/features/admin/PublicFormPage'));
 const AdminDashboardPage = lazy(() => import('@/features/admin/DashboardPage'));
@@ -123,6 +124,7 @@ export const router = createBrowserRouter([
           { path: 'courses/:courseId', element: <CoursePlayerPage /> },
           { path: 'assessments', element: <AssessmentsPage /> },
           { path: 'orders', element: <OrdersPage /> },
+          { path: 'checkout/callback', element: <CheckoutCallbackPage /> },
           { path: 'profile', element: <ProfilePage /> },
         ],
       },

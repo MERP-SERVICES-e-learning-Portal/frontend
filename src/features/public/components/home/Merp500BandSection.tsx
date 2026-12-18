@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { Reveal } from '@/components/shared/Motion';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { cn } from '@/lib/utils';
 
 const SPRINT_WEEKS = [
@@ -35,17 +36,20 @@ const SPRINT_WEEKS = [
   },
 ];
 
-export function Merp500BandSection() {
+export function Merp500BandSection({ onCtaClick }: { onCtaClick?: () => void } = {}) {
+  const { data: siteConfig } = useSiteConfig();
+  const cms = siteConfig?.merp500;
+  const sprintWeeks = cms?.sprintWeeks?.length ? cms.sprintWeeks : SPRINT_WEEKS;
   const [activeWeek, setActiveWeek] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
-      setActiveWeek((i) => (i + 1) % SPRINT_WEEKS.length);
+      setActiveWeek((i) => (i + 1) % sprintWeeks.length);
     }, 8000);
     return () => window.clearInterval(timer);
-  }, [paused, activeWeek]);
+  }, [paused, activeWeek, sprintWeeks.length]);
 
   const roadmapCard = (
     <Reveal delay={100}>
@@ -59,7 +63,7 @@ export function Merp500BandSection() {
             Sprint Roadmap
           </span>
           <div className="flex items-center gap-1.5">
-            {SPRINT_WEEKS.map((w, idx) => (
+            {sprintWeeks.map((w, idx) => (
               <button
                 key={w.id}
                 type="button"
@@ -75,7 +79,7 @@ export function Merp500BandSection() {
         </div>
 
         <div className="divide-y divide-white/10">
-          {SPRINT_WEEKS.map((item, idx) => {
+          {sprintWeeks.map((item, idx) => {
             const isActive = idx === activeWeek;
             return (
               <button
@@ -143,23 +147,39 @@ export function Merp500BandSection() {
         {/* Left: Editorial Narrative (+ Mobile Sprint Roadmap before buttons) */}
         <Reveal className="lg:col-span-5 space-y-6">
           <p className="text-caption uppercase tracking-[0.22em] text-[#DCC921] font-semibold">
-            MERP 500 Initiative
+            {cms?.eyebrow ?? 'MERP 500 Initiative'}
           </p>
           <h2 className="font-display font-bold text-display-lg sm:text-[44px] sm:leading-[1.08] tracking-[-0.025em] text-white">
-            Training 500 builders through{' '}
-            <span className="font-serif italic font-normal text-[#FFCCF4]">4-week</span>{' '}
-            intensive sprints.
+            {cms?.headlinePrefix ?? 'Training 500 builders through'}{' '}
+            <span className="font-serif italic font-normal text-[#FFCCF4]">
+              {cms?.headlineAccent ?? '4-week'}
+            </span>{' '}
+            {cms?.headlineSuffix ?? 'intensive sprints.'}
           </h2>
           <p className="text-body-lg text-white/75 leading-[1.75]">
-            An accelerated cohort built to take committed learners from fundamentals to portfolio-ready execution alongside practicing mentors.
+            {cms?.description ??
+              'An accelerated cohort built to take committed learners from fundamentals to portfolio-ready execution alongside practicing mentors.'}
           </p>
 
           <div className="lg:hidden">{roadmapCard}</div>
 
           <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
-            <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Join MERP 500
-            </Button>
+            {onCtaClick ? (
+              <Button
+                type="button"
+                onClick={onCtaClick}
+                variant="highlight"
+                size="large"
+                iconRight={ArrowRight}
+                className="w-full sm:w-auto"
+              >
+                {cms?.ctaLabel ?? 'Apply for MERP 500'}
+              </Button>
+            ) : (
+              <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+                {cms?.ctaLabel ?? 'Join MERP 500'}
+              </Button>
+            )}
             <Button
               to="/courses"
               variant="ghost"

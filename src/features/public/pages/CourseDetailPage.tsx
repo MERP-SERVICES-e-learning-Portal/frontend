@@ -68,7 +68,10 @@ export default function CourseDetailPage() {
     setEnrolling(true);
     try {
       if (course.priceCents > 0) {
-        const checkout = await commerceApi.checkout({ courseId: course.id });
+        const checkout = await commerceApi.checkout({
+          courseId: course.id,
+          callbackUrl: `${window.location.origin}/app/checkout/callback`,
+        });
         if (checkout.authorizationUrl) {
           window.location.href = checkout.authorizationUrl;
           return;

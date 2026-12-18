@@ -71,11 +71,20 @@ export function AlumniSection() {
                   </div>
 
                   <figcaption className="flex items-center gap-3.5 pt-4 border-t border-line-subtle">
-                    <Avatar name={item.name} size={42} accent="brand" />
+                    {item.avatarUrl ? (
+                      <img
+                        src={item.avatarUrl}
+                        alt={item.name}
+                        className="w-[42px] h-[42px] rounded-full object-cover border border-line shrink-0"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <Avatar name={item.name} size={42} accent="brand" />
+                    )}
                     <div className="min-w-0">
                       <p className="text-title-md font-semibold text-fg truncate">{item.name}</p>
                       <p className="text-caption text-fg-secondary truncate">
-                        {item.role} · {item.track}
+                        {item.role} · {item.track}{item.cohort ? ` · ${item.cohort}` : ''}
                       </p>
                     </div>
                   </figcaption>

@@ -75,7 +75,8 @@ export default function PublicLayout() {
     (siteConfig?.sections?.showPromoBanner ?? true) &&
     (siteConfig?.promo?.enabled ?? false);
 
-  const hasFullBleedHero = pathname === '/' || pathname === '/about' || pathname === '/contact';
+  const hasFullBleedHero =
+    pathname === '/' || pathname === '/about' || pathname === '/contact' || pathname === '/merp500';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
