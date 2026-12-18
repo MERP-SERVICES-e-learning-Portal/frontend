@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import { EmptyState, PageHeader, SearchField } from '@/components/ui';
 import { FALLBACK_COURSES } from '@/data/catalog';
@@ -7,7 +8,8 @@ import { CourseCard } from '@/features/public/components/CourseCard';
 import { cn } from '@/lib/utils';
 
 export default function CataloguePage() {
-  const [search, setSearch] = useState('');
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const { data: courses = FALLBACK_COURSES } = usePublishedCourses();
