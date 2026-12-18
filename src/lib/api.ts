@@ -49,7 +49,7 @@ export interface Course {
   currency: string;
   durationLabel?: string;
   thumbnailUrl?: string | null;
-  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  status: 'DRAFT' | 'COMING_SOON' | 'PUBLISHED' | 'ARCHIVED';
   modules?: CourseModule[];
   outcomes?: string[];
   instructorName?: string;
@@ -174,6 +174,12 @@ export interface SiteConfigData {
     showAlumniSection: boolean;
     showFaqSection: boolean;
   };
+  categories?: Array<{
+    slug: string;
+    name: string;
+    category: string;
+    description: string;
+  }>;
   version?: number;
   updatedAt?: string;
 }
@@ -263,8 +269,15 @@ export const coursesApi = {
     });
   },
 
-  getLessonPlayback(lessonId: string): Promise<{ url: string; mimeType?: string }> {
-    return apiRequest<{ url: string; mimeType?: string }>(
+  getLessonPlayback(
+    lessonId: string,
+  ): Promise<{
+    url: string | null;
+    hlsManifestUrl?: string | null;
+    vttUrl?: string | null;
+    status?: string;
+  }> {
+    return apiRequest(
       `/courses/lessons/${encodeURIComponent(lessonId)}/playback`,
     );
   },
@@ -281,6 +294,20 @@ export const siteCmsApi = {
     source?: string;
   }): Promise<{ id: string; email: string; status: string }> {
     return apiRequest('/public/newsletter', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+  },
+
+  registerWaitlist(payload: {
+    courseId?: string;
+    courseTitle: string;
+    category?: string;
+    name: string;
+    email: string;
+  }): Promise<{ id: string; courseTitle: string; status: string }> {
+    return apiRequest('/public/courses/waitlist', {
       method: 'POST',
       skipAuth: true,
       body: JSON.stringify(payload),
@@ -324,19 +351,28 @@ export const studentApi = {
 
 export const assessmentsApi = {
   listByCourse(courseId: string): Promise<Assessment[]> {
-    return apiRequest<Assessment[]>(`/assessments/courses/${encodeURIComponent(courseId)}`);
+    return apiRequest<Assessment[]>(
+      `/assessments/courses/${encodeURIComponent(courseId)}/student`,
+    );
   },
 
   submit(
     assessmentId: string,
     enrollmentId: string,
-    payload: { contentText?: string; submissionUrl?: string },
-  ): Promise<{ id: string; status: string }> {
-    return apiRequest<{ id: string; status: string }>(
+    payload: {
+      answers?: Record<string, string>;
+      contentText?: string;
+      submissionUrl?: string;
+    },
+  ): Promise<{ id?: string; status?: string }> {
+    const answers: Record<string, string> = payload.answers ? { ...payload.answers } : {};
+    if (payload.submissionUrl) answers.submissionUrl = payload.submissionUrl;
+    if (payload.contentText) answers.contentText = payload.contentText;
+    return apiRequest<{ id?: string; status?: string }>(
       `/assessments/${encodeURIComponent(assessmentId)}/enrollments/${encodeURIComponent(enrollmentId)}/submit`,
       {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ answers }),
       },
     );
   },

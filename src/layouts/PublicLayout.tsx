@@ -7,22 +7,15 @@ import { SupportChatWidget } from '@/components/shared/SupportChatWidget';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { isPortalRole } from '@/lib/rbac';
 import { siteCmsApi } from '@/lib/api';
-import { formatMoneyCents } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-const NAV_LINKS = [
-  { to: '/merp500', label: 'MERP 500' },
-  { to: '/verify', label: 'Verify' },
-  { to: '/about', label: 'About' },
-];
-
 const MOBILE_LINKS = [
-  { to: '/courses', label: 'All Programs' },
-  { to: '/merp500', label: 'MERP 500' },
-  { to: '/verify', label: 'Verify Certificate' },
-  { to: '/about', label: 'About MERP' },
-  { to: '/contact', label: 'Contact & Admissions' },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/courses', label: 'Courses' },
+  { to: '/contact', label: 'Contact Us' },
 ];
 
 export default function PublicLayout() {
@@ -82,7 +75,7 @@ export default function PublicLayout() {
     (siteConfig?.sections?.showPromoBanner ?? true) &&
     (siteConfig?.promo?.enabled ?? false);
 
-  const isHome = pathname === '/';
+  const hasFullBleedHero = pathname === '/' || pathname === '/about';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -114,7 +107,7 @@ export default function PublicLayout() {
     };
   }, [coursesOpen]);
 
-  const programsDropdown = (
+  const coursesDropdown = (
     <div ref={dropdownRef} className="relative">
       <button
         type="button"
@@ -127,7 +120,7 @@ export default function PublicLayout() {
             : 'text-fg-secondary hover:text-fg',
         )}
       >
-        <span>Programs</span>
+        <span>Courses</span>
         <ChevronDown
           className={cn(
             'w-3.5 h-3.5 transition-transform duration-200',
@@ -137,81 +130,102 @@ export default function PublicLayout() {
       </button>
 
       {coursesOpen && (
-        <div className="absolute left-0 top-full mt-3 w-[420px] max-w-[90vw] rounded-xl border border-line bg-canvas shadow-overlay p-4 space-y-3 animate-pop-in">
-          <div className="flex items-center justify-between px-2 pb-2 border-b border-line-subtle">
-            <span className="text-caption uppercase tracking-widest text-fg-tertiary">
-              Career Tracks
-            </span>
+        <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[720px] max-w-[92vw] rounded-2xl border border-line bg-canvas shadow-overlay p-5 space-y-4 animate-pop-in">
+          <div className="flex items-center justify-between px-1 pb-3 border-b border-line-subtle">
+            <div>
+              <p className="text-caption uppercase tracking-widest text-fg-brand font-semibold">
+                MERP Curriculum
+              </p>
+              <p className="text-body-sm text-fg-secondary">
+                Choose a discipline or specialty track to explore live cohorts and upcoming launches.
+              </p>
+            </div>
             <Link
               to="/courses"
-              className="text-label-sm text-fg-brand hover:underline inline-flex items-center gap-1"
+              className="text-label-sm text-fg-brand hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              View catalogue <ArrowUpRight className="w-3.5 h-3.5" />
+              All courses <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-1">
-            {courses.slice(0, 4).map((course) => (
-              <Link
-                key={course.id}
-                to={`/courses/${course.id}`}
-                className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg hover:bg-subtle transition-colors"
-              >
-                <div className="min-w-0">
-                  <p className="text-label-md text-fg truncate">{course.title}</p>
-                  <p className="text-caption text-fg-tertiary">
-                    {course.category ?? 'Track'} · {course.durationLabel ?? '12 weeks'}
-                  </p>
-                </div>
-                <span className="text-label-sm text-fg-secondary shrink-0">
-                  {course.priceCents > 0 ? formatMoneyCents(course.priceCents, course.currency) : 'Free'}
-                </span>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            {(siteConfig?.categories ?? []).map((item) => {
+              const liveMatch = courses.find(
+                (c) =>
+                  c.status === 'PUBLISHED' &&
+                  (c.slug === item.slug || c.title.toLowerCase() === item.name.toLowerCase()),
+              );
+              const to = liveMatch
+                ? `/courses/${encodeURIComponent(liveMatch.slug || liveMatch.id)}`
+                : `/courses?category=${encodeURIComponent(item.category)}&q=${encodeURIComponent(item.name)}`;
+              return (
+                <Link
+                  key={item.slug}
+                  to={to}
+                  className="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors"
+                >
+                  <span className="text-label-md text-fg group-hover:text-fg-brand transition-colors truncate">
+                    {item.name}
+                  </span>
+                  {liveMatch ? (
+                    <span className="w-1.5 h-1.5 rounded-full bg-fg-success shrink-0" title="Available now" />
+                  ) : (
+                    <span className="text-[10px] uppercase tracking-wider text-fg-tertiary shrink-0">
+                      Soon
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="pt-3 border-t border-line-subtle flex flex-wrap items-center justify-between gap-3 px-1 text-caption text-fg-tertiary">
+            <span>Start any published track free for 2 modules.</span>
+            <div className="flex items-center gap-4">
+              <Link to="/merp500" className="text-fg-secondary hover:text-fg-brand transition-colors">
+                MERP 500 Sprints
               </Link>
-            ))}
+              <Link to="/contact" className="text-fg-secondary hover:text-fg-brand transition-colors">
+                Team Training
+              </Link>
+            </div>
           </div>
         </div>
       )}
     </div>
   );
 
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    cn(
+      'text-label-md whitespace-nowrap transition-colors py-1',
+      isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
+    );
+
   const navItems = (
-    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
-      {programsDropdown}
-      {NAV_LINKS.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          className={({ isActive }) =>
-            cn(
-              'text-label-md whitespace-nowrap transition-colors py-1',
-              isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
-            )
-          }
-        >
-          {item.label}
-        </NavLink>
-      ))}
+    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+      <NavLink to="/" end className={navLinkClass}>
+        Home
+      </NavLink>
+      <NavLink to="/about" className={navLinkClass}>
+        About
+      </NavLink>
+      {coursesDropdown}
+      <NavLink to="/contact" className={navLinkClass}>
+        Contact Us
+      </NavLink>
     </nav>
   );
 
+  const portalPath = user && isPortalRole(user.role) ? '/admin' : '/app';
+  const portalLabel = user && isPortalRole(user.role) ? 'Admin Portal' : 'Learner Portal';
+
   const rightActions = (
     <div className="hidden lg:flex items-center justify-end gap-3 shrink-0">
-      <NavLink
-        to="/contact"
-        className={({ isActive }) =>
-          cn(
-            'text-label-md whitespace-nowrap px-2 py-1 transition-colors',
-            isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
-          )
-        }
-      >
-        Contact
-      </NavLink>
-      <span className="h-4 w-px bg-line" aria-hidden="true" />
       <ThemeToggle variant="icon" />
       {user ? (
-        <Button to="/app" variant="primary" size="small" iconRight={ArrowUpRight}>
+        <Button to={portalPath} variant="primary" size="small" iconRight={ArrowUpRight}>
           <Avatar name={user.fullName} size={18} accent="yellow" />
-          <span>Learner Portal</span>
+          <span>{portalLabel}</span>
         </Button>
       ) : (
         <div className="flex items-center gap-2">
@@ -325,7 +339,7 @@ export default function PublicLayout() {
         </header>
       </div>
 
-      <main id="main-content" className={cn('flex-1', !isHome && (showPromoBar ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
+      <main id="main-content" className={cn('flex-1', !hasFullBleedHero && (showPromoBar ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
         <Outlet />
       </main>
 
@@ -386,21 +400,12 @@ export default function PublicLayout() {
               </form>
             </div>
 
-            <div className="lg:col-span-2 space-y-3.5">
+            <div className="lg:col-span-2 lg:col-start-6 space-y-3.5">
               <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Programs</p>
               <ul className="space-y-2.5 text-body-md text-white/75">
-                <li><Link to="/courses" className="hover:text-white transition-colors">All Tracks</Link></li>
+                <li><Link to="/courses" className="hover:text-white transition-colors">All Courses</Link></li>
                 <li><Link to="/merp500" className="hover:text-white transition-colors">MERP 500</Link></li>
                 <li><Link to="/verify" className="hover:text-white transition-colors">Verify Certificate</Link></li>
-              </ul>
-            </div>
-
-            <div className="lg:col-span-2 space-y-3.5">
-              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Tracks</p>
-              <ul className="space-y-2.5 text-body-md text-white/75">
-                <li><Link to="/courses/ui-ux-design" className="hover:text-white transition-colors">UI/UX Design</Link></li>
-                <li><Link to="/courses/frontend-web-development" className="hover:text-white transition-colors">Frontend</Link></li>
-                <li><Link to="/courses/graphics-design" className="hover:text-white transition-colors">Brand Design</Link></li>
               </ul>
             </div>
 
@@ -414,7 +419,7 @@ export default function PublicLayout() {
               </ul>
             </div>
 
-            <div className="lg:col-span-2 space-y-3.5">
+            <div className="lg:col-span-3 space-y-3.5">
               <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Legal &amp; Trust</p>
               <ul className="space-y-2.5 text-body-md text-white/75">
                 <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Use</Link></li>

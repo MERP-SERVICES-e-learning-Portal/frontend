@@ -5,6 +5,11 @@ import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { Parallax, Reveal } from '@/components/shared/Motion';
 import type { Course } from '@/lib/api';
 import { CourseCard } from '@/features/public/components/CourseCard';
+import {
+  CourseWaitlistModal,
+  type WaitlistTarget,
+} from '@/features/public/components/CourseWaitlistModal';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 
 export function TracksSection({
   courses,
@@ -14,14 +19,45 @@ export function TracksSection({
   isLoading?: boolean;
 }) {
   const [category, setCategory] = useState('All');
+  const [waitlistTarget, setWaitlistTarget] = useState<WaitlistTarget | null>(null);
+  const { data: siteConfig } = useSiteConfig();
+
+  const allCatalogItems = useMemo<Course[]>(() => {
+    const items: Course[] = [...courses];
+    const existingKeys = new Set(
+      courses.flatMap((c) => [c.slug.toLowerCase(), c.title.toLowerCase()]),
+    );
+    (siteConfig?.categories ?? []).forEach((track) => {
+      if (
+        !existingKeys.has(track.slug.toLowerCase()) &&
+        !existingKeys.has(track.name.toLowerCase())
+      ) {
+        items.push({
+          id: `upcoming-${track.slug}`,
+          slug: track.slug,
+          title: track.name,
+          subtitle: track.description,
+          category: track.category,
+          priceCents: 0,
+          currency: 'NGN',
+          status: 'COMING_SOON',
+        });
+      }
+    });
+    return items;
+  }, [courses, siteConfig?.categories]);
 
   const visibleCourses = useMemo(() => {
-    const filtered = category === 'All' ? courses : courses.filter((c) => c.category === category);
-    const ranked = [...filtered].sort(
-      (a, b) => (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0),
-    );
+    const filtered =
+      category === 'All'
+        ? allCatalogItems
+        : allCatalogItems.filter((c) => c.category === category);
+    const ranked = [...filtered].sort((a, b) => {
+      if (a.status !== b.status) return a.status === 'PUBLISHED' ? -1 : 1;
+      return (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0);
+    });
     return ranked.slice(0, 3);
-  }, [courses, category]);
+  }, [allCatalogItems, category]);
 
   return (
     <>
@@ -119,7 +155,7 @@ export function TracksSection({
             )}
           </div>
 
-          <CategoryTabs courses={courses} selected={category} onSelect={setCategory} />
+          <CategoryTabs courses={allCatalogItems} selected={category} onSelect={setCategory} />
 
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -162,13 +198,23 @@ export function TracksSection({
                   style={{ animationDelay: `${idx * 70}ms` }}
                   className="merp-card-in"
                 >
-                  <CourseCard course={course} />
+                  <CourseCard
+                    course={course}
+                    onNotify={(c) =>
+                      setWaitlistTarget({
+                        courseId: c.id.startsWith('upcoming-') ? undefined : c.id,
+                        courseTitle: c.title,
+                        category: c.category,
+                      })
+                    }
+                  />
                 </div>
               ))}
             </div>
           )}
         </div>
       </section>
+      <CourseWaitlistModal target={waitlistTarget} onClose={() => setWaitlistTarget(null)} />
     </>
   );
 }

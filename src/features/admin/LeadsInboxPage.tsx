@@ -42,14 +42,25 @@ interface SubscriberItem {
   createdAt: string;
 }
 
+interface WaitlistItem {
+  id: string;
+  courseTitle: string;
+  category?: string | null;
+  name: string;
+  email: string;
+  status: string;
+  createdAt: string;
+}
+
 export default function LeadsInboxPage() {
   const toast = useToast();
   const qc = useQueryClient();
-  const [tab, setTab] = useState<'tickets' | 'subscribers'>('tickets');
+  const [tab, setTab] = useState<'tickets' | 'subscribers' | 'waitlist'>('tickets');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [replyText, setReplyText] = useState('');
   const [sending, setSending] = useState(false);
   const [subSearch, setSubSearch] = useState('');
+  const [waitlistSearch, setWaitlistSearch] = useState('');
 
   const { data: ticketsRes, isLoading: loadingTickets } = useQuery({
     queryKey: ['admin-support-tickets'],
@@ -79,6 +90,16 @@ export default function LeadsInboxPage() {
   });
 
   const subscribers = subscribersRes?.items ?? [];
+
+  const { data: waitlistRes, isLoading: loadingWaitlist } = useQuery({
+    queryKey: ['admin-course-waitlist', waitlistSearch],
+    queryFn: () =>
+      apiRequest<PaginatedResponse<WaitlistItem>>(
+        `/admin/leads/waitlist?limit=100${waitlistSearch ? `&q=${encodeURIComponent(waitlistSearch)}` : ''}`,
+      ),
+  });
+
+  const waitlistItems = waitlistRes?.items ?? [];
 
   const handleReply = async (e: FormEvent) => {
     e.preventDefault();
@@ -130,19 +151,35 @@ export default function LeadsInboxPage() {
     );
   };
 
+  const exportWaitlist = () => {
+    exportCsv(
+      'merp-course-waitlist.csv',
+      [
+        { header: 'Course', value: (w) => w.courseTitle },
+        { header: 'Category', value: (w) => w.category ?? '' },
+        { header: 'Name', value: (w) => w.name },
+        { header: 'Email', value: (w) => w.email },
+        { header: 'Status', value: (w) => w.status },
+        { header: 'Registered At', value: (w) => w.createdAt },
+      ],
+      waitlistItems,
+    );
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Frontend Data Pipeline"
         title="Leads, Admissions & Support Inbox"
-        description="Manage live chat inquiries, Contact/B2B admissions requests, and captured newsletter subscribers."
+        description="Manage live chat inquiries, Contact/B2B admissions requests, course waitlist demand, and captured newsletter subscribers."
       />
 
       <Tabs
         value={tab}
-        onChange={(v) => setTab(v as 'tickets' | 'subscribers')}
+        onChange={(v) => setTab(v as 'tickets' | 'subscribers' | 'waitlist')}
         options={[
           { value: 'tickets', label: `Support & Admissions (${tickets.length})` },
+          { value: 'waitlist', label: `Course Waitlist (${waitlistRes?.total ?? waitlistItems.length})` },
           { value: 'subscribers', label: `Newsletter Subscribers (${subscribersRes?.total ?? subscribers.length})` },
         ]}
       />
@@ -249,6 +286,57 @@ export default function LeadsInboxPage() {
             )}
           </div>
         )
+      )}
+
+      {tab === 'waitlist' && (
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <SearchField
+              value={waitlistSearch}
+              onChange={setWaitlistSearch}
+              placeholder="Search waitlist by course, name, or email..."
+              className="w-full sm:w-80"
+            />
+            <Button variant="secondary" size="small" icon={Download} onClick={exportWaitlist}>
+              Export CSV
+            </Button>
+          </div>
+
+          {loadingWaitlist ? (
+            <PageSkeleton />
+          ) : waitlistItems.length === 0 ? (
+            <EmptyState
+              icon={Inbox}
+              title="No course waitlist registrations yet"
+              description="Learners who click Notify Me on upcoming courses will appear here."
+            />
+          ) : (
+            <Card padded={false} className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-body-sm">
+                <thead>
+                  <tr className="bg-surface border-b border-line text-fg-secondary">
+                    <th className="py-3 px-4 font-medium">Course</th>
+                    <th className="py-3 px-4 font-medium">Category</th>
+                    <th className="py-3 px-4 font-medium">Learner</th>
+                    <th className="py-3 px-4 font-medium">Email</th>
+                    <th className="py-3 px-4 font-medium">Registered</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line-subtle">
+                  {waitlistItems.map((item) => (
+                    <tr key={item.id} className="hover:bg-surface/60">
+                      <td className="py-3 px-4 font-medium text-fg">{item.courseTitle}</td>
+                      <td className="py-3 px-4 text-fg-secondary">{item.category ?? '—'}</td>
+                      <td className="py-3 px-4 text-fg">{item.name}</td>
+                      <td className="py-3 px-4 text-fg-secondary">{item.email}</td>
+                      <td className="py-3 px-4 text-fg-tertiary">{formatDateTime(item.createdAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Card>
+          )}
+        </div>
       )}
 
       {tab === 'subscribers' && (

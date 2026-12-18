@@ -17,7 +17,7 @@ import {
 import type { Course, PaginatedResponse, SiteConfigData } from '@/lib/api';
 import { apiRequest } from '@/lib/http';
 
-type StudioTab = 'promo' | 'hero' | 'content' | 'sections';
+type StudioTab = 'promo' | 'hero' | 'content' | 'categories' | 'sections';
 
 export default function WebStudioPage() {
   const toast = useToast();
@@ -55,6 +55,7 @@ export default function WebStudioPage() {
           testimonials: draft.testimonials,
           faqs: draft.faqs,
           sections: draft.sections,
+          categories: draft.categories ?? [],
         }),
       });
       setDraft(updated);
@@ -98,6 +99,7 @@ export default function WebStudioPage() {
           { value: 'promo', label: 'Promo Banner' },
           { value: 'hero', label: 'Hero & Search' },
           { value: 'content', label: 'Stories & FAQs' },
+          { value: 'categories', label: 'Categories & Tracks' },
           { value: 'sections', label: 'Section Visibility' },
         ]}
       />
@@ -382,6 +384,92 @@ export default function WebStudioPage() {
               </Card>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === 'categories' && (
+        <div className="space-y-4 max-w-[920px]">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-title-lg font-semibold text-fg">Header Mega-Menu &amp; Catalogue Tracks</h2>
+              <p className="text-body-sm text-fg-secondary">
+                Tracks listed here appear in the Courses dropdown and Category tabs—showing &ldquo;Coming Soon&rdquo; until you publish a matching course.
+              </p>
+            </div>
+            <Button
+              variant="secondary"
+              size="small"
+              icon={Plus}
+              onClick={() =>
+                setDraft({
+                  ...draft,
+                  categories: [
+                    ...(draft.categories ?? []),
+                    { slug: 'new-track', name: 'New Track', category: 'Engineering', description: '' },
+                  ],
+                })
+              }
+            >
+              Add Track
+            </Button>
+          </div>
+          {(draft.categories ?? []).map((cat, idx) => (
+            <Card key={idx} className="p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <Badge tone="neutral">Track #{idx + 1}</Badge>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      categories: (draft.categories ?? []).filter((_, i) => i !== idx),
+                    })
+                  }
+                  className="text-fg-danger hover:underline inline-flex items-center gap-1 text-caption"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Remove
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <TextInput
+                  label="Track Name"
+                  value={cat.name}
+                  onChange={(e) => {
+                    const next = [...(draft.categories ?? [])];
+                    next[idx] = { ...cat, name: e.target.value };
+                    setDraft({ ...draft, categories: next });
+                  }}
+                />
+                <TextInput
+                  label="Parent Category"
+                  value={cat.category}
+                  onChange={(e) => {
+                    const next = [...(draft.categories ?? [])];
+                    next[idx] = { ...cat, category: e.target.value };
+                    setDraft({ ...draft, categories: next });
+                  }}
+                />
+                <TextInput
+                  label="URL Slug"
+                  value={cat.slug}
+                  onChange={(e) => {
+                    const next = [...(draft.categories ?? [])];
+                    next[idx] = { ...cat, slug: e.target.value };
+                    setDraft({ ...draft, categories: next });
+                  }}
+                />
+              </div>
+              <TextInput
+                label="Short Description"
+                value={cat.description}
+                onChange={(e) => {
+                  const next = [...(draft.categories ?? [])];
+                  next[idx] = { ...cat, description: e.target.value };
+                  setDraft({ ...draft, categories: next });
+                }}
+              />
+            </Card>
+          ))}
         </div>
       )}
 
