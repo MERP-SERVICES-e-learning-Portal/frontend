@@ -8,8 +8,8 @@ export function FaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="bg-surface border-b border-line py-24 sm:py-32">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section className="bg-surface border-b border-line py-12 sm:py-24 lg:py-32">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         {/* Left: Minimal Editorial Heading */}
         <Reveal className="lg:col-span-4 space-y-3 lg:sticky lg:top-28">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
@@ -33,9 +33,9 @@ export function FaqSection() {
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="w-full py-6 sm:py-7 flex items-center justify-between gap-6 text-left group"
+                      className="w-full py-4 sm:py-6 flex items-center justify-between gap-4 sm:gap-6 text-left group"
                     >
-                      <span className="font-display font-semibold text-h3 text-fg group-hover:text-fg-brand transition-colors">
+                      <span className="font-display font-semibold text-title-lg sm:text-h3 text-fg group-hover:text-fg-brand transition-colors">
                         {faq.question}
                       </span>
                       <Plus

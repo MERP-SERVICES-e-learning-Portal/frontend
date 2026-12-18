@@ -48,10 +48,10 @@ export function Merp500BandSection() {
   }, [paused, activeWeek]);
 
   return (
-    <section className="bg-[#24101F] text-white border-b border-white/10 py-24 sm:py-32 relative overflow-hidden">
+    <section className="bg-[#24101F] text-white border-b border-white/10 py-12 sm:py-24 lg:py-32 relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40" />
 
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
         {/* Left: Editorial Narrative */}
         <Reveal className="lg:col-span-5 space-y-6">
           <p className="text-caption uppercase tracking-[0.22em] text-[#DCC921] font-semibold">

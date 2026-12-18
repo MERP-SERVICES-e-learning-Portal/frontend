@@ -321,63 +321,140 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line bg-canvas">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4 space-y-4">
-            <Logo to="/" />
-            <p className="text-body-md text-fg-secondary max-w-[320px] leading-relaxed">
-              Studio-grade design and software engineering education—built around weekly critiques, real deliverables, and verified credentials.
-            </p>
-          </div>
+      <footer className="bg-[#120910] text-white border-t border-white/10 overflow-hidden">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-8 sm:pb-10 space-y-10 sm:space-y-16">
+          {/* Top Editorial Statement & Primary Action */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-12 border-b border-white/10">
+            <div className="space-y-2 max-w-[540px]">
+              <p className="text-caption uppercase tracking-[0.2em] text-[#DCC921] font-semibold">
+                MERP Design &amp; Engineering Academy
+              </p>
+              <h2 className="font-display font-bold text-h1 sm:text-[34px] sm:leading-[1.12] tracking-[-0.02em] text-white">
+                Learn by doing, with{' '}
+                <span className="font-serif italic font-normal text-[#FFCCF4]">mentors</span>{' '}
+                who build.
+              </h2>
+            </div>
 
-          <div className="lg:col-span-2 space-y-3">
-            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Programs</p>
-            <ul className="space-y-2.5 text-body-md text-fg-secondary">
-              <li><Link to="/courses" className="hover:text-fg transition-colors">All Tracks</Link></li>
-              <li><Link to="/merp500" className="hover:text-fg transition-colors">MERP 500</Link></li>
-              <li><Link to="/verify" className="hover:text-fg transition-colors">Verify Credential</Link></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2 space-y-3">
-            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Organization</p>
-            <ul className="space-y-2.5 text-body-md text-fg-secondary">
-              <li><Link to="/about" className="hover:text-fg transition-colors">About MERP</Link></li>
-              <li><Link to="/contact" className="hover:text-fg transition-colors">Admissions</Link></li>
-              <li><Link to="/app" className="hover:text-fg transition-colors">Learner Portal</Link></li>
-              <li><Link to="/privacy" className="hover:text-fg transition-colors">Privacy Policy</Link></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-4 space-y-3">
-            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Newsletter</p>
-            <p className="text-body-md text-fg-secondary">
-              Get cohort intake dates, scholarship drops, and curriculum updates.
-            </p>
-            <form onSubmit={handleFooterSubscribe} className="flex items-center gap-2 pt-1">
-              <input
-                type="email"
-                required
-                value={footerEmail}
-                onChange={(e) => setFooterEmail(e.target.value)}
-                placeholder="you@example.com"
-                aria-label="Footer newsletter email"
-                className="min-w-0 flex-1 h-10 px-3.5 rounded-lg border border-line bg-surface text-body-md text-fg placeholder:text-fg-tertiary focus:outline-none focus:border-line-focus"
-              />
-              <button
-                type="submit"
-                disabled={footerSubmitting}
-                className="h-10 px-4 rounded-lg bg-action-primary text-fg-onbrand text-label-sm font-medium hover:bg-action-primary-hover disabled:opacity-50 transition-colors shrink-0"
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button to="/register" variant="highlight" size="medium" iconRight={ArrowUpRight}>
+                Start for Free
+              </Button>
+              <Button
+                to="/courses"
+                variant="ghost"
+                size="medium"
+                className="!text-white !border-white/20 hover:!bg-white/10 hover:!border-white/35"
               >
-                {footerSubmitting ? '...' : 'Join'}
-              </button>
-            </form>
+                Explore Tracks
+              </Button>
+            </div>
+          </div>
+
+          {/* Main Directory + Minimal Inline Newsletter */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-10">
+            <div className="col-span-2 sm:col-span-4 lg:col-span-4 space-y-5">
+              <Logo to="/" />
+              <p className="text-body-md text-white/65 max-w-[300px] leading-relaxed">
+                Cohort updates, new tracks, and scholarship dates—straight to your inbox.
+              </p>
+              <form onSubmit={handleFooterSubscribe} className="flex items-center gap-2 max-w-[340px]">
+                <input
+                  type="email"
+                  required
+                  value={footerEmail}
+                  onChange={(e) => setFooterEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  aria-label="Footer newsletter email"
+                  className="min-w-0 flex-1 h-10 px-3.5 rounded-lg border border-white/15 bg-white/[0.05] text-body-md text-white placeholder:text-white/40 focus:outline-none focus:border-[#DCC921]"
+                />
+                <button
+                  type="submit"
+                  disabled={footerSubmitting}
+                  className="h-10 px-4 rounded-lg bg-white text-[#120910] text-label-sm font-semibold hover:bg-white/90 disabled:opacity-50 transition-colors shrink-0"
+                >
+                  {footerSubmitting ? '...' : 'Join'}
+                </button>
+              </form>
+            </div>
+
+            <div className="lg:col-span-2 space-y-3.5">
+              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Programs</p>
+              <ul className="space-y-2.5 text-body-md text-white/75">
+                <li><Link to="/courses" className="hover:text-white transition-colors">All Tracks</Link></li>
+                <li><Link to="/merp500" className="hover:text-white transition-colors">MERP 500</Link></li>
+                <li><Link to="/verify" className="hover:text-white transition-colors">Verify Certificate</Link></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2 space-y-3.5">
+              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Tracks</p>
+              <ul className="space-y-2.5 text-body-md text-white/75">
+                <li><Link to="/courses/ui-ux-design" className="hover:text-white transition-colors">UI/UX Design</Link></li>
+                <li><Link to="/courses/frontend-web-development" className="hover:text-white transition-colors">Frontend</Link></li>
+                <li><Link to="/courses/graphics-design" className="hover:text-white transition-colors">Brand Design</Link></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2 space-y-3.5">
+              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Academy</p>
+              <ul className="space-y-2.5 text-body-md text-white/75">
+                <li><Link to="/about" className="hover:text-white transition-colors">About MERP</Link></li>
+                <li><Link to="/contact" className="hover:text-white transition-colors">Admissions</Link></li>
+                <li><Link to="/app" className="hover:text-white transition-colors">Student Portal</Link></li>
+                <li><Link to="/honor-code" className="hover:text-white transition-colors">Honor Code</Link></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2 space-y-3.5">
+              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Legal &amp; Connect</p>
+              <ul className="space-y-2.5 text-body-md text-white/75">
+                <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Use</Link></li>
+                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/refunds" className="hover:text-white transition-colors">Refund Policy</Link></li>
+                <li>
+                  <a
+                    href="https://x.com/Merpdesignacad"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    X (Twitter) <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/merp-design-academy-i-b3a1702b9/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    LinkedIn <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-        <div className="border-t border-line-subtle py-5 px-4 sm:px-6">
-          <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-caption text-fg-tertiary">
-            <span>© {new Date().getFullYear()} MERP Design Academy. All rights reserved.</span>
-            <span>Design · Engineering · Growth · Media</span>
+
+        {/* Oversized Architectural Wordmark */}
+        <div aria-hidden="true" className="max-w-[1240px] mx-auto px-4 sm:px-6 select-none pointer-events-none">
+          <p className="font-display font-bold text-[15vw] sm:text-[13vw] lg:text-[148px] leading-[0.82] tracking-[-0.04em] text-white/[0.04] whitespace-nowrap -mb-2 sm:-mb-4">
+            MERP ACADEMY
+          </p>
+        </div>
+
+        <div className="border-t border-white/10 py-5 px-4 sm:px-6 bg-[#0D060C]">
+          <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-caption text-white/50">
+            <span>© {new Date().getFullYear()} MERP Design Academy Ltd. All rights reserved.</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
+              <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+              <Link to="/refunds" className="hover:text-white transition-colors">Refunds</Link>
+              <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>
+              <Link to="/honor-code" className="hover:text-white transition-colors">Honor Code</Link>
+              <Link to="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
+            </div>
           </div>
         </div>
       </footer>

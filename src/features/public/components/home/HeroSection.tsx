@@ -13,6 +13,8 @@ import { Button } from '@/components/ui';
 import type { Course } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
+const QUICK_SEARCH_TOPICS = ['UI/UX Design', 'React', 'Brand Design', 'Backend'];
+
 const DISCIPLINES = [
   {
     label: 'Product Design',
@@ -87,7 +89,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
         className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand-subtle opacity-60 blur-3xl"
       />
 
-      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
+      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
         {/* Left: Synced Editorial Copy + Course Search */}
         <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
@@ -113,7 +115,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
             {currentDiscipline.description}
           </p>
 
-          <form onSubmit={handleSearch} className="max-w-[520px]">
+          <form onSubmit={handleSearch} className="max-w-[520px] space-y-2.5">
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl border border-line bg-surface shadow-sm focus-within:border-line-focus focus-within:shadow-focus transition-all">
               <Search className="w-4 h-4 text-fg-tertiary ml-2.5 sm:ml-3 shrink-0" />
               <input
@@ -130,6 +132,19 @@ export function HeroSection({ courses }: { courses: Course[] }) {
               >
                 Search
               </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 text-caption">
+              <span className="text-fg-tertiary mr-1">Popular:</span>
+              {QUICK_SEARCH_TOPICS.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => navigate(`/courses?q=${encodeURIComponent(topic)}`)}
+                  className="px-2.5 py-1 rounded-full border border-line bg-surface text-fg-secondary hover:border-line-strong hover:text-fg transition-colors"
+                >
+                  {topic}
+                </button>
+              ))}
             </div>
           </form>
 
@@ -237,7 +252,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center sm:justify-start gap-2 overflow-x-auto no-scrollbar">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   {featured.map((item, idx) => {
                     const isActive = idx === activeIdx;
                     return (
@@ -246,7 +261,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                         type="button"
                         onClick={() => setActiveIdx(idx)}
                         className={cn(
-                          'relative overflow-hidden px-3.5 py-1.5 rounded-full text-label-sm whitespace-nowrap border transition-all',
+                          'relative overflow-hidden px-3 py-1.5 rounded-full text-caption sm:text-label-sm whitespace-nowrap border transition-all',
                           isActive
                             ? 'bg-brand text-fg-onbrand border-brand font-medium shadow-sm'
                             : 'bg-canvas text-fg-secondary border-line hover:border-line-strong hover:text-fg',

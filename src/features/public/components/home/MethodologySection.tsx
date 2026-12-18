@@ -4,8 +4,8 @@ import { Parallax, Reveal } from '@/components/shared/Motion';
 
 export function MethodologySection() {
   return (
-    <section className="bg-surface border-b border-line py-24 sm:py-32">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section className="bg-surface border-b border-line py-12 sm:py-24 lg:py-32">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
         {/* Left: Editorial Copy (Inverse of How We Teach) */}
         <Reveal className="lg:col-span-5 space-y-6">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
@@ -33,7 +33,7 @@ export function MethodologySection() {
         <div className="lg:col-span-7">
           <Reveal delay={100}>
             <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
-              <div className="col-span-12 sm:col-span-6 space-y-4 sm:space-y-5">
+              <div className="hidden sm:block sm:col-span-6 space-y-4 sm:space-y-5">
                 <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
                   <img
                     src="/images/studio-curriculum.jpg"
@@ -54,7 +54,7 @@ export function MethodologySection() {
 
               <div className="col-span-12 sm:col-span-6">
                 <Parallax speed={0.05}>
-                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                  <div className="aspect-[16/10] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
                     <img
                       src="/images/studio-outcome.jpg"
                       alt="Graduate presenting a completed digital portfolio in the studio"

@@ -10,7 +10,15 @@ import CataloguePage from '@/features/public/pages/CataloguePage';
 import CourseDetailPage from '@/features/public/pages/CourseDetailPage';
 import Merp500Page from '@/features/public/pages/Merp500Page';
 import VerifyCertificatePage from '@/features/public/pages/VerifyCertificatePage';
-import { AboutPage, ContactPage, NotFoundPage, PrivacyPage } from '@/features/public/pages/InfoPages';
+import { AboutPage, ContactPage, NotFoundPage } from '@/features/public/pages/InfoPages';
+import {
+  AccessibilityPage,
+  CookiePolicyPage,
+  HonorCodePage,
+  PrivacyPage,
+  RefundPolicyPage,
+  TermsPage,
+} from '@/features/public/pages/LegalPages';
 import LoginPage from '@/features/auth/pages/LoginPage';
 import RegisterPage from '@/features/auth/pages/RegisterPage';
 import StudentDashboardPage from '@/features/student/pages/StudentDashboardPage';
@@ -51,7 +59,12 @@ export const router = createBrowserRouter([
           { path: '/verify/:hash', element: <VerifyCertificatePage /> },
           { path: '/about', element: <AboutPage /> },
           { path: '/contact', element: <ContactPage /> },
+          { path: '/terms', element: <TermsPage /> },
           { path: '/privacy', element: <PrivacyPage /> },
+          { path: '/refunds', element: <RefundPolicyPage /> },
+          { path: '/cookies', element: <CookiePolicyPage /> },
+          { path: '/honor-code', element: <HonorCodePage /> },
+          { path: '/accessibility', element: <AccessibilityPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

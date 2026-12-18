@@ -1,21 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui';
+import { CategoryTabs } from '@/components/shared/CategoryTabs';
+import { Parallax, Reveal } from '@/components/shared/Motion';
 import type { Course } from '@/lib/api';
 import { CourseCard } from '@/features/public/components/CourseCard';
-import { Parallax, Reveal } from '@/components/shared/Motion';
-import { cn } from '@/lib/utils';
 
 export function TracksSection({ courses }: { courses: Course[] }) {
   const [category, setCategory] = useState('All');
-
-  const categories = useMemo(() => {
-    const set = new Set<string>(['All']);
-    courses.forEach((c) => {
-      if (c.category) set.add(c.category);
-    });
-    return Array.from(set);
-  }, [courses]);
 
   const visibleCourses = useMemo(() => {
     const list = category === 'All' ? courses : courses.filter((c) => c.category === category);
@@ -25,14 +17,14 @@ export function TracksSection({ courses }: { courses: Course[] }) {
   return (
     <>
       {/* Chapter 1: Studio Experience — Z-pattern (Photography Left, Editorial Copy Right) */}
-      <section className="bg-surface border-b border-line py-24 sm:py-32">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section className="bg-surface border-b border-line py-12 sm:py-24 lg:py-32">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7 order-2 lg:order-1">
             <Reveal>
               <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
                 <div className="col-span-12 sm:col-span-6">
                   <Parallax speed={0.05}>
-                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                    <div className="aspect-[16/10] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
                       <img
                         src="/images/course-section1-uiux.png"
                         alt="Design critique in the MERP studio"
@@ -43,7 +35,7 @@ export function TracksSection({ courses }: { courses: Course[] }) {
                   </Parallax>
                 </div>
 
-                <div className="col-span-12 sm:col-span-6 space-y-4 sm:space-y-5">
+                <div className="hidden sm:block sm:col-span-6 space-y-4 sm:space-y-5">
                   <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
                     <img
                       src="/images/course-section1-frontend.jpeg"
@@ -90,8 +82,8 @@ export function TracksSection({ courses }: { courses: Course[] }) {
       </section>
 
       {/* Chapter 2: Popular Career Tracks */}
-      <section className="bg-canvas border-b border-line py-20 sm:py-28">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+      <section className="bg-canvas border-b border-line py-12 sm:py-20 lg:py-28">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div className="space-y-1.5">
               <p className="text-caption uppercase tracking-widest text-fg-brand font-semibold">
@@ -107,26 +99,7 @@ export function TracksSection({ courses }: { courses: Course[] }) {
             </Button>
           </div>
 
-          <div className="border-b border-line flex items-center gap-6 overflow-x-auto no-scrollbar">
-            {categories.map((cat) => {
-              const active = category === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={cn(
-                    'pb-3 text-label-md whitespace-nowrap border-b-2 transition-colors',
-                    active
-                      ? 'border-brand text-fg font-semibold'
-                      : 'border-transparent text-fg-secondary hover:text-fg',
-                  )}
-                >
-                  {cat === 'All' ? 'Popular' : cat}
-                </button>
-              );
-            })}
-          </div>
+          <CategoryTabs courses={courses} selected={category} onSelect={setCategory} />
 
           <div key={category} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleCourses.map((course, idx) => (

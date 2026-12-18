@@ -51,7 +51,7 @@ export function CourseCard({ course }: { course: Course }) {
 
         <div className="flex items-center justify-between pt-3.5 border-t border-line-subtle text-label-sm">
           <span className="text-fg-tertiary">
-            {course.durationLabel ?? '12 weeks'} · {course.level ?? 'All levels'}
+            {course.durationLabel ?? '12 weeks'} · {course.modules?.length ?? course._count?.modules ?? 6} modules
           </span>
           <span className="font-semibold text-fg-brand">Start free</span>
         </div>

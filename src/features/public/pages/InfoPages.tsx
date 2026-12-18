@@ -1,22 +1,28 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Card, EmptyState, PageHeader, TextArea, TextInput, useToast } from '@/components/ui';
+import { Button, Card, EmptyState, TextArea, TextInput, useToast } from '@/components/ui';
+import { PageHeroBanner } from '@/components/shared/PageHeroBanner';
 
 export function AboutPage() {
   return (
-    <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-12 space-y-8">
-      <PageHeader
+    <div>
+      <PageHeroBanner
         eyebrow="About MERP Academy"
-        title="Empowering the next generation of digital builders"
-        description="MERP Design Academy is an online learning platform focused on practical design, software engineering, and digital skills."
+        title="Empowering the next generation of"
+        accent="builders"
+        description="MERP Design Academy is a practical learning studio focused on product design, software engineering, and creative craft."
       />
-      <Card className="space-y-4 text-body-lg text-fg-secondary leading-relaxed">
-        <p>
-          We believe technical education should be measured by what learners can ship. Every MERP Academy track pairs structured weekly concepts with real-world studio briefs, mentor code & design reviews, and verifiable credentials.
-        </p>
-        <p>
-          Whether you are starting from zero or leveling up for commercial product teams, our cohorts provide the accountability and feedback loop needed to build lasting mastery.
-        </p>
-      </Card>
+      <section className="bg-canvas py-14 sm:py-20">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6">
+          <Card className="p-7 sm:p-10 space-y-5 text-body-lg text-fg-secondary leading-[1.8]">
+            <p>
+              We believe technical education should be measured by what learners can build. Every MERP Academy track pairs structured weekly lessons with real studio projects, friendly mentor feedback, and official completion certificates.
+            </p>
+            <p>
+              Whether you are starting from scratch or leveling up for commercial product teams, our cohorts give you the guidance and community needed to build lasting mastery.
+            </p>
+          </Card>
+        </div>
+      </section>
     </div>
   );
 }
@@ -40,43 +46,34 @@ export function ContactPage() {
   };
 
   return (
-    <div className="max-w-[720px] mx-auto px-4 sm:px-6 py-12 space-y-8">
-      <PageHeader
+    <div>
+      <PageHeroBanner
         eyebrow="Contact & Admissions"
-        title="Get in touch with MERP Academy"
-        description="Have questions about cohorts, corporate training, or enrollment? Send us a note."
+        title="Get in touch with"
+        accent="our team"
+        description="Have questions about cohorts, team training, or enrollment? Send us a note and an advisor will reply."
       />
-      <Card>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <TextInput label="Full Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ada Lovelace" />
-          <TextInput label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ada@example.com" />
-          <TextArea label="Message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" />
-          <Button type="submit" variant="primary">Send Message</Button>
-        </form>
-      </Card>
-    </div>
-  );
-}
-
-export function PrivacyPage() {
-  return (
-    <div className="max-w-[880px] mx-auto px-4 sm:px-6 py-12 space-y-6">
-      <PageHeader eyebrow="Legal" title="Privacy Policy" />
-      <Card className="space-y-4 text-body-md text-fg-secondary leading-relaxed">
-        <p>
-          MERP Design Academy respects your privacy. We collect only the information required to manage your learner account, process course enrollments, issue verifiable certificates, and deliver cohort communications.
-        </p>
-        <p>
-          Access tokens are kept in memory, and all API communications are transmitted over encrypted channels. For data inquiries, contact our support team via the Contact page.
-        </p>
-      </Card>
+      <section className="bg-canvas py-14 sm:py-20">
+        <div className="max-w-[720px] mx-auto px-4 sm:px-6">
+          <Card className="p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <TextInput label="Full Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ada Lovelace" />
+              <TextInput label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ada@example.com" />
+              <TextArea label="Message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" />
+              <Button type="submit" variant="primary" size="large" className="w-full sm:w-auto">
+                Send Message
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </section>
     </div>
   );
 }
 
 export function NotFoundPage() {
   return (
-    <div className="max-w-[640px] mx-auto px-4 py-20">
+    <div className="max-w-[640px] mx-auto px-4 py-24">
       <EmptyState
         title="Page not found"
         description="The page you requested does not exist or may have been moved."

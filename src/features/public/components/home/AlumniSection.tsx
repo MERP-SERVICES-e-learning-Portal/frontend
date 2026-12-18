@@ -4,8 +4,8 @@ import { Reveal } from '@/components/shared/Motion';
 
 export function AlumniSection() {
   return (
-    <section className="bg-canvas border-b border-line py-24 sm:py-32">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-14">
+    <section className="bg-canvas border-b border-line py-12 sm:py-24 lg:py-32">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-14">
         <div className="max-w-[560px] space-y-3">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
             Student Stories
@@ -17,10 +17,10 @@ export function AlumniSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 lg:gap-10">
           {TESTIMONIALS.map((item, idx) => (
             <Reveal key={item.name} delay={idx * 80}>
-              <figure className="h-full rounded-2xl bg-surface p-7 sm:p-8 flex flex-col justify-between gap-8">
+              <figure className="h-full rounded-2xl bg-surface p-5 sm:p-8 flex flex-col justify-between gap-6 sm:gap-8">
                 <blockquote className="text-body-lg text-fg leading-[1.7]">
                   “{item.quote}”
                 </blockquote>
