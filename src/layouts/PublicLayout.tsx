@@ -175,7 +175,7 @@ export default function PublicLayout() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-app text-fg">
+    <div className="min-h-screen flex flex-col bg-app text-fg overflow-x-clip">
       <SkipLink />
 
       <header
@@ -270,7 +270,7 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main id="main-content" className={cn('flex-1', !isHome && 'pt-20')}>
+      <main id="main-content" className={cn('flex-1', !isHome && 'pt-16 sm:pt-20')}>
         <Outlet />
       </main>
 

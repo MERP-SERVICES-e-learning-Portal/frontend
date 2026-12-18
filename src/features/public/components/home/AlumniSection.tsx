@@ -9,7 +9,7 @@ export function AlumniSection() {
         <h2 className="font-display text-h1 text-fg">Outcomes from past cohorts</h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {TESTIMONIALS.map((item, idx) => (
           <Reveal key={item.name} delay={idx * 80}>
             <figure

@@ -67,20 +67,20 @@ export function HeroSection({ courses }: { courses: Course[] }) {
   };
 
   return (
-    <section className="relative border-b border-line bg-canvas overflow-hidden min-h-[88vh] lg:min-h-[92vh] flex items-center">
+    <section className="relative border-b border-line bg-canvas overflow-hidden lg:min-h-[90vh] flex items-center">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 w-[560px] h-[560px] rounded-full bg-brand/10 dark:bg-brand/25 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand/10 dark:bg-brand/25 blur-3xl"
       />
 
-      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 xl:gap-20 items-center">
+      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
         {/* Left: Synced Editorial Copy + Course Search */}
-        <Reveal className="lg:col-span-6 space-y-7">
-          <p className="text-caption uppercase tracking-[0.22em] text-fg-brand font-semibold">
+        <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
+          <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
             MERP Design & Engineering Academy
           </p>
 
-          <h1 className="font-display font-bold text-[40px] leading-[1.08] sm:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
+          <h1 className="font-display font-bold text-[32px] leading-[1.1] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
             Master{' '}
             <span
               key={`title-${activeIdx}`}
@@ -94,42 +94,42 @@ export function HeroSection({ courses }: { courses: Course[] }) {
 
           <p
             key={`desc-${activeIdx}`}
-            className="text-body-lg text-fg-secondary max-w-[520px] leading-[1.7] merp-word-in"
+            className="text-body-md sm:text-body-lg text-fg-secondary max-w-[520px] leading-[1.65] sm:leading-[1.7] merp-word-in"
           >
             {currentDiscipline.description}
           </p>
 
           <form onSubmit={handleSearch} className="max-w-[520px]">
-            <div className="flex items-center gap-2 p-1.5 rounded-xl border border-line bg-surface shadow-sm focus-within:border-line-focus focus-within:shadow-focus transition-all">
-              <Search className="w-4 h-4 text-fg-tertiary ml-3 shrink-0" />
+            <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl border border-line bg-surface shadow-sm focus-within:border-line-focus focus-within:shadow-focus transition-all">
+              <Search className="w-4 h-4 text-fg-tertiary ml-2.5 sm:ml-3 shrink-0" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="What do you want to learn? (e.g. UI/UX, React)"
+                placeholder="Search courses (UI/UX, React)..."
                 aria-label="Search courses"
-                className="flex-1 bg-transparent text-body-md text-fg placeholder:text-fg-tertiary focus:outline-none py-2 px-1"
+                className="min-w-0 flex-1 bg-transparent text-body-md text-fg placeholder:text-fg-tertiary focus:outline-none py-2 px-1"
               />
               <button
                 type="submit"
-                className="h-10 px-4 rounded-lg bg-action-primary text-fg-onbrand text-label-md font-medium hover:bg-action-primary-hover transition-colors shrink-0"
+                className="h-9 sm:h-10 px-3.5 sm:px-4 rounded-lg bg-action-primary text-fg-onbrand text-label-sm sm:text-label-md font-medium hover:bg-action-primary-hover transition-colors shrink-0"
               >
                 Search
               </button>
             </div>
           </form>
 
-          <div className="pt-1 flex flex-wrap items-center gap-3.5">
+          <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <Link
               to="/courses"
-              className="group inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl bg-action-primary text-fg-onbrand font-medium text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_rgba(103,19,85,0.24)] hover:bg-action-primary-hover hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_28px_rgba(103,19,85,0.32)] active:translate-y-0 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2.5 h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-action-primary text-fg-onbrand font-medium text-label-md sm:text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_rgba(103,19,85,0.24)] hover:bg-action-primary-hover hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_28px_rgba(103,19,85,0.32)] active:translate-y-0 transition-all duration-200"
             >
               <span>Explore Career Tracks</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <Link
               to="/verify"
-              className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl border border-line bg-canvas text-fg font-medium text-label-lg shadow-sm hover:border-line-strong hover:bg-surface hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              className="group inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl border border-line bg-canvas text-fg font-medium text-label-md sm:text-label-lg shadow-sm hover:border-line-strong hover:bg-surface hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
             >
               <ShieldCheck className="w-4 h-4 text-fg-brand" />
               <span>Verify a Credential</span>
@@ -150,7 +150,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                     transform: `perspective(1200px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
                     transition: tilt.rx === 0 && tilt.ry === 0 ? 'transform 600ms cubic-bezier(0.22,1,0.36,1)' : 'transform 120ms ease-out',
                   }}
-                  className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
+                  className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
                 >
                   {/* Crossfading Ken Burns layers */}
                   {featured.map((course, idx) => (
@@ -189,21 +189,21 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   </div>
 
                   {/* Bottom Synced Overlay */}
-                  <div className="absolute bottom-0 inset-x-0 z-30 p-6 sm:p-7 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div key={`card-${activeIdx}`} className="space-y-1.5 merp-word-in">
-                      <p className="text-caption uppercase tracking-widest text-white/75">
+                  <div className="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+                    <div key={`card-${activeIdx}`} className="space-y-1 merp-word-in">
+                      <p className="text-[11px] sm:text-caption uppercase tracking-widest text-white/75">
                         {currentCourse.category ?? 'Career Track'} · {currentCourse.durationLabel ?? '12 weeks'}
                       </p>
-                      <h2 className="font-display font-bold text-h2 text-white">
+                      <h2 className="font-display font-bold text-h3 sm:text-h2 text-white">
                         {currentCourse.title}
                       </h2>
                     </div>
                     <Link
                       to={`/courses/${currentCourse.id}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-neutral-950 text-label-sm font-semibold hover:bg-white/90 transition-colors shrink-0 shadow-md"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white text-neutral-950 text-label-sm font-semibold hover:bg-white/90 transition-colors shrink-0 shadow-md self-start sm:self-auto"
                     >
                       <span>
-                        {currentCourse.priceNaira > 0 ? formatNGN(currentCourse.priceNaira) : 'Free'} · View Syllabus
+                        {currentCourse.priceNaira > 0 ? formatNGN(currentCourse.priceNaira) : 'Free'} · Syllabus
                       </span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
