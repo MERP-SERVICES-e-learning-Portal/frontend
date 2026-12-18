@@ -1,53 +1,175 @@
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { Reveal } from '@/components/shared/Motion';
+import { cn } from '@/lib/utils';
 
 const SPRINT_WEEKS = [
-  { week: 'Week 01', title: 'Foundations & Architecture', detail: 'Core mental models, tooling setup, and initial studio brief.' },
-  { week: 'Week 02', title: 'Deep Studio Execution', detail: 'Hands-on sprints building real interfaces, APIs, or brand systems.' },
-  { week: 'Week 03', title: 'Mentor Critique & Polish', detail: 'Line-by-line rubric reviews, refactoring, and edge-case hardening.' },
-  { week: 'Week 04', title: 'Capstone & Credential', detail: 'Final project demo and cryptographically verified certificate.' },
+  {
+    id: 'week-1',
+    label: 'Week 01',
+    title: 'Foundations & Architecture',
+    detail: 'Core mental models, studio tooling setup, and your first scoped project brief.',
+    deliverable: 'Project brief & initial system architecture',
+  },
+  {
+    id: 'week-2',
+    label: 'Week 02',
+    title: 'Deep Studio Execution',
+    detail: 'Hands-on sprints building real interfaces, backend APIs, or brand systems.',
+    deliverable: 'Working prototype or live feature branch',
+  },
+  {
+    id: 'week-3',
+    label: 'Week 03',
+    title: 'Mentor Critique & Polish',
+    detail: 'Direct feedback from senior practitioners—refining UX, code quality, and edge cases.',
+    deliverable: 'Reviewed & production-hardened build',
+  },
+  {
+    id: 'week-4',
+    label: 'Week 04',
+    title: 'Capstone & Credential',
+    detail: 'Final studio demo day and an employer-verifiable completion certificate.',
+    deliverable: 'Published case study & verified credential',
+  },
 ];
 
 export function Merp500BandSection() {
-  return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24">
-      <Reveal>
-        <div className="rounded-2xl bg-[#24101F] text-white p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  const [activeWeek, setActiveWeek] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-        <div className="lg:col-span-6 space-y-5 relative">
-          <p className="text-caption uppercase tracking-widest text-[#DCC921]">
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActiveWeek((i) => (i + 1) % SPRINT_WEEKS.length);
+    }, 8000);
+    return () => window.clearInterval(timer);
+  }, [paused, activeWeek]);
+
+  return (
+    <section className="bg-[#24101F] text-white border-b border-white/10 py-24 sm:py-32 relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40" />
+
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left: Editorial Narrative */}
+        <Reveal className="lg:col-span-5 space-y-6">
+          <p className="text-caption uppercase tracking-[0.22em] text-[#DCC921] font-semibold">
             MERP 500 Initiative
           </p>
-          <h2 className="font-display text-display-lg text-white leading-[1.08]">
+          <h2 className="font-display font-bold text-display-lg sm:text-[44px] sm:leading-[1.08] tracking-[-0.025em] text-white">
             Training 500 builders through{' '}
             <span className="font-serif italic font-normal text-[#FFCCF4]">4-week</span>{' '}
             intensive sprints.
           </h2>
-          <p className="text-body-lg text-white/75 max-w-[520px] leading-relaxed">
-            An accelerated cohort program designed to take committed learners from fundamentals to portfolio-ready commercial execution.
+          <p className="text-body-lg text-white/75 leading-[1.75]">
+            An accelerated cohort built to take committed learners from fundamentals to portfolio-ready execution alongside practicing mentors.
           </p>
-          <div className="pt-2 flex flex-wrap gap-3">
-            <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight}>
-              Explore MERP 500
+
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+              Apply for MERP 500
             </Button>
-            <Button to="/courses" variant="secondary" size="large">
+            <Button
+              to="/courses"
+              variant="ghost"
+              size="large"
+              className="w-full sm:w-auto !text-white !border-white/25 hover:!bg-white/10 hover:!border-white/40"
+            >
               View Tracks
             </Button>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative">
-          {SPRINT_WEEKS.map((item) => (
-            <div key={item.week} className="rounded-xl border border-white/15 bg-white/[0.05] p-4 space-y-1.5">
-              <span className="font-mono text-caption text-[#DCC921]">{item.week}</span>
-              <p className="font-display text-title-lg text-white">{item.title}</p>
-              <p className="text-caption text-white/70 leading-relaxed">{item.detail}</p>
+        {/* Right: Calm, Smooth 4-Week Sprint Roadmap */}
+        <div className="lg:col-span-7">
+          <Reveal delay={100}>
+            <div
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 backdrop-blur-sm overflow-hidden shadow-overlay"
+            >
+              <div className="px-5 sm:px-7 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 bg-white/[0.02]">
+                <span className="text-caption uppercase tracking-widest text-white/60 font-medium">
+                  Sprint Roadmap
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {SPRINT_WEEKS.map((w, idx) => (
+                    <button
+                      key={w.id}
+                      type="button"
+                      onClick={() => setActiveWeek(idx)}
+                      aria-label={`Select ${w.label}`}
+                      className={cn(
+                        'h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                        idx === activeWeek ? 'w-6 bg-[#DCC921]' : 'w-2 bg-white/25 hover:bg-white/45',
+                      )}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="divide-y divide-white/10">
+                {SPRINT_WEEKS.map((item, idx) => {
+                  const isActive = idx === activeWeek;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveWeek(idx)}
+                      className={cn(
+                        'w-full text-left px-5 sm:px-7 py-5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-start gap-4 sm:gap-6 relative',
+                        isActive ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03] opacity-80 hover:opacity-100',
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'absolute left-0 top-0 bottom-0 w-[3px] bg-[#DCC921] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top',
+                          isActive ? 'scale-y-100' : 'scale-y-0',
+                        )}
+                      />
+
+                      <span
+                        className={cn(
+                          'font-mono text-label-md pt-0.5 shrink-0 transition-colors duration-300',
+                          isActive ? 'text-[#DCC921] font-semibold' : 'text-white/45',
+                        )}
+                      >
+                        {item.label}
+                      </span>
+
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <h3 className="font-display font-semibold text-h3 text-white">
+                          {item.title}
+                        </h3>
+
+                        <p className="text-body-md text-white/75 leading-relaxed">
+                          {item.detail}
+                        </p>
+
+                        <div
+                          className={cn(
+                            'grid transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                            isActive ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0 pt-0',
+                          )}
+                        >
+                          <div className="overflow-hidden">
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-caption text-[#FFCCF4] font-medium">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#DCC921] shrink-0" />
+                              <span>Outcome: {item.deliverable}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          ))}
+          </Reveal>
         </div>
-        </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

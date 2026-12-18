@@ -121,6 +121,11 @@
   animation: merp-pillar-progress 4500ms linear forwards;
 }
 
+.merp-sprint-progress {
+  transform-origin: left;
+  animation: merp-pillar-progress 8000ms linear forwards;
+}
+
 @keyframes merp-btn-loader {
   0% {
     transform: translateX(-100%);
