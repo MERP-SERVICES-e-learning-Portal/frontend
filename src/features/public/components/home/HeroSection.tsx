@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Parallax, Reveal } from '@/components/shared/Motion';
+import { Button } from '@/components/ui';
 import type { Course } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
@@ -133,20 +134,12 @@ export function HeroSection({ courses }: { courses: Course[] }) {
           </form>
 
           <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-            <Link
-              to="/courses"
-              className="group inline-flex items-center justify-center gap-2.5 h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-action-primary text-fg-onbrand font-medium text-label-md sm:text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_rgba(103,19,85,0.24)] hover:bg-action-primary-hover hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_28px_rgba(103,19,85,0.32)] active:translate-y-0 transition-all duration-200"
-            >
-              <span>Explore Career Tracks</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/verify"
-              className="group inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl border border-line bg-canvas text-fg font-medium text-label-md sm:text-label-lg shadow-sm hover:border-line-strong hover:bg-surface hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
-            >
-              <ShieldCheck className="w-4 h-4 text-fg-brand" />
-              <span>Verify a Credential</span>
-            </Link>
+            <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+              Explore Career Tracks
+            </Button>
+            <Button to="/verify" variant="secondary" size="large" icon={ShieldCheck} className="w-full sm:w-auto">
+              Verify a Credential
+            </Button>
           </div>
         </Reveal>
 

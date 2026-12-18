@@ -121,6 +121,27 @@
   animation: merp-pillar-progress 4500ms linear forwards;
 }
 
+@keyframes merp-btn-loader {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.merp-btn-loader {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: merp-btn-loader 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.merp-btn-loader-dark {
+  background: linear-gradient(90deg, transparent, rgba(103, 19, 85, 0.18), transparent);
+  animation: merp-btn-loader 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .merp-marquee-track {
   display: flex;
   width: max-content;

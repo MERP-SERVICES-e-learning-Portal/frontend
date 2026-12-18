@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import type { Course } from '@/lib/api';
-import { formatNGN } from '@/lib/format';
 
 export function CourseCard({ course }: { course: Course }) {
   const href = `/courses/${course.id}`;
@@ -33,6 +32,9 @@ export function CourseCard({ course }: { course: Course }) {
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-5">
         <div className="space-y-1.5">
+          <p className="text-[11px] uppercase tracking-wider text-fg-tertiary font-medium">
+            {course.instructorName ?? 'MERP Academy Faculty'}
+          </p>
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-display font-semibold text-h3 text-fg group-hover:text-fg-brand transition-colors">
               {course.title}
@@ -48,9 +50,7 @@ export function CourseCard({ course }: { course: Course }) {
           <span className="text-fg-tertiary">
             {course.durationLabel ?? '12 weeks'} · {course.level ?? 'All levels'}
           </span>
-          <span className="font-semibold text-fg">
-            {course.priceNaira > 0 ? formatNGN(course.priceNaira) : 'Free'}
-          </span>
+          <span className="font-semibold text-fg-brand">Start free</span>
         </div>
       </div>
     </Link>
