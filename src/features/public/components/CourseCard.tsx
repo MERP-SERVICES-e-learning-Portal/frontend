@@ -4,7 +4,14 @@ import type { Course } from '@/lib/api';
 import { trackEvent } from '@/lib/analytics';
 
 export function CourseCard({ course }: { course: Course }) {
-  const href = `/courses/${course.id}`;
+  const href = `/courses/${encodeURIComponent(course.slug || course.id)}`;
+  const instructor = course.instructor?.fullName ?? course.instructorName ?? 'MERP Academy Faculty';
+  const moduleCount = course.modules?.length ?? course._count?.modules ?? 0;
+  const metaParts = [
+    course.durationLabel || course.level || 'Cohort Track',
+    moduleCount > 0 ? `${moduleCount} ${moduleCount === 1 ? 'module' : 'modules'}` : null,
+  ].filter(Boolean);
+
   return (
     <Link
       to={href}
@@ -36,7 +43,7 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="p-5 flex-1 flex flex-col justify-between gap-5">
         <div className="space-y-1.5">
           <p className="text-[11px] uppercase tracking-wider text-fg-tertiary font-medium">
-            {course.instructorName ?? 'MERP Academy Faculty'}
+            {instructor}
           </p>
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-display font-semibold text-h3 text-fg group-hover:text-fg-brand transition-colors">
@@ -50,9 +57,7 @@ export function CourseCard({ course }: { course: Course }) {
         </div>
 
         <div className="flex items-center justify-between pt-3.5 border-t border-line-subtle text-label-sm">
-          <span className="text-fg-tertiary">
-            {course.durationLabel ?? '12 weeks'} · {course.modules?.length ?? course._count?.modules ?? 6} modules
-          </span>
+          <span className="text-fg-tertiary">{metaParts.join(' · ')}</span>
           <span className="font-semibold text-fg-brand">Start free</span>
         </div>
       </div>

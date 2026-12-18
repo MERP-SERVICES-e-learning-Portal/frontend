@@ -10,15 +10,15 @@ import { TeamsSection } from '@/features/public/components/home/TeamsSection';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
 
 export default function HomePage() {
-  const { data: courses = [] } = usePublishedCourses();
+  const { data: courses = [], isLoading: coursesLoading } = usePublishedCourses();
   const { data: siteConfig } = useSiteConfig();
   const sections = siteConfig?.sections;
 
   return (
     <div>
-      <HeroSection courses={courses} />
+      <HeroSection courses={courses} isLoading={coursesLoading} />
       {(sections?.showToolsStrip ?? true) && <ToolsStripSection />}
-      <TracksSection courses={courses} />
+      <TracksSection courses={courses} isLoading={coursesLoading} />
       <MethodologySection />
       {(sections?.showMerp500Band ?? true) && <Merp500BandSection />}
       <AlumniSection />

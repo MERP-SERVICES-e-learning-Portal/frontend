@@ -40,7 +40,13 @@ const DEFAULT_DISCIPLINES = [
   },
 ];
 
-export function HeroSection({ courses }: { courses: Course[] }) {
+export function HeroSection({
+  courses,
+  isLoading = false,
+}: {
+  courses: Course[];
+  isLoading?: boolean;
+}) {
   const navigate = useNavigate();
   const { data: siteConfig } = useSiteConfig();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -173,7 +179,9 @@ export function HeroSection({ courses }: { courses: Course[] }) {
         {/* Right: 3D Layered Interactive Stage */}
         <Parallax speed={-0.08} className="lg:col-span-6">
           <Reveal delay={120}>
-            {currentCourse && (
+            {isLoading && !currentCourse ? (
+              <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl border border-line bg-subtle animate-pulse" />
+            ) : currentCourse ? (
               <div className="space-y-4">
                 <div
                   onMouseEnter={() => setPaused(true)}
@@ -254,7 +262,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                         </h2>
                       </div>
                       <Link
-                        to={`/courses/${currentCourse.id}`}
+                        to={`/courses/${encodeURIComponent(currentCourse.slug || currentCourse.id)}`}
                         className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white text-[#1A1623] text-label-sm font-semibold hover:bg-white/90 transition-colors shrink-0 shadow-md self-start sm:self-auto"
                       >
                         <span>View Syllabus</span>
@@ -291,7 +299,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   })}
                 </div>
               </div>
-            )}
+            ) : null}
           </Reveal>
         </Parallax>
       </div>

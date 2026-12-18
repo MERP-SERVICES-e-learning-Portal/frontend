@@ -1,12 +1,18 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { Button, EmptyState } from '@/components/ui';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { Parallax, Reveal } from '@/components/shared/Motion';
 import type { Course } from '@/lib/api';
 import { CourseCard } from '@/features/public/components/CourseCard';
 
-export function TracksSection({ courses }: { courses: Course[] }) {
+export function TracksSection({
+  courses,
+  isLoading = false,
+}: {
+  courses: Course[];
+  isLoading?: boolean;
+}) {
   const [category, setCategory] = useState('All');
 
   const visibleCourses = useMemo(() => {
@@ -103,24 +109,61 @@ export function TracksSection({ courses }: { courses: Course[] }) {
               </h2>
             </div>
 
-            <Button to="/courses" variant="secondary" size="small" iconRight={ArrowRight}>
-              Browse all {courses.length} courses
-            </Button>
+            {courses.length > 0 && (
+              <Button to="/courses" variant="secondary" size="small" iconRight={ArrowRight}>
+                Browse all {courses.length} courses
+              </Button>
+            )}
           </div>
 
           <CategoryTabs courses={courses} selected={category} onSelect={setCategory} />
 
-          <div key={category} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleCourses.map((course, idx) => (
-              <div
-                key={course.id}
-                style={{ animationDelay: `${idx * 70}ms` }}
-                className="merp-card-in"
-              >
-                <CourseCard course={course} />
-              </div>
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[0, 1, 2].map((idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-line bg-surface overflow-hidden animate-pulse"
+                >
+                  <div className="aspect-[16/10] bg-subtle" />
+                  <div className="p-5 space-y-3">
+                    <div className="h-3 w-24 rounded bg-subtle" />
+                    <div className="h-5 w-3/4 rounded bg-subtle" />
+                    <div className="h-4 w-full rounded bg-subtle" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : visibleCourses.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title="No published tracks yet"
+              description="New cohort tracks are being prepared. Check back soon or explore our full catalogue."
+              action={
+                category !== 'All' ? (
+                  <Button variant="secondary" onClick={() => setCategory('All')}>
+                    Show All Tracks
+                  </Button>
+                ) : (
+                  <Button to="/contact" variant="primary">
+                    Contact Admissions
+                  </Button>
+                )
+              }
+            />
+          ) : (
+            <div key={category} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleCourses.map((course, idx) => (
+                <div
+                  key={course.id}
+                  style={{ animationDelay: `${idx * 70}ms` }}
+                  className="merp-card-in"
+                >
+                  <CourseCard course={course} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </>
