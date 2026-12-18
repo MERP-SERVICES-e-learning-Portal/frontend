@@ -7,7 +7,6 @@ import { Merp500BandSection } from '@/features/public/components/home/Merp500Ban
 import { AlumniSection } from '@/features/public/components/home/AlumniSection';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
 import { NewsletterSection } from '@/features/public/components/home/NewsletterSection';
-import { FinalCtaSection } from '@/features/public/components/home/FinalCtaSection';
 
 export default function HomePage() {
   const { data: courses } = usePublishedCourses();
@@ -22,7 +21,6 @@ export default function HomePage() {
       <AlumniSection />
       <FaqSection />
       <NewsletterSection />
-      <FinalCtaSection />
     </div>
   );
 }

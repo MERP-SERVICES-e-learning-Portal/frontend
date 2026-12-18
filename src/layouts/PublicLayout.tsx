@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
-import { Avatar, Button, Logo, SkipLink, ThemeToggle } from '@/components/ui';
+import { Avatar, Button, Logo, SkipLink, ThemeToggle, useToast } from '@/components/ui';
 import { PromoBanner } from '@/components/shared/PromoBanner';
+import { InformationDeskWidget } from '@/components/shared/InformationDeskWidget';
 import { ACTIVE_PROMO } from '@/data/promotions';
 import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { apiRequest } from '@/lib/http';
 import { formatNGN } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -25,11 +27,14 @@ const MOBILE_LINKS = [
 
 export default function PublicLayout() {
   const { user } = useAuth();
+  const toast = useToast();
   const { pathname } = useLocation();
   const { data: courses } = usePublishedCourses();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [footerEmail, setFooterEmail] = useState('');
+  const [footerSubmitting, setFooterSubmitting] = useState(false);
   const [promoVisible, setPromoVisible] = useState(() => {
     try {
       return window.sessionStorage.getItem(`promo_dismissed_${ACTIVE_PROMO.id}`) !== '1';
@@ -45,6 +50,27 @@ export default function PublicLayout() {
       window.sessionStorage.setItem(`promo_dismissed_${ACTIVE_PROMO.id}`, '1');
     } catch {
       // ignore storage errors
+    }
+  };
+
+  const handleFooterSubscribe = async (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = footerEmail.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      toast('Please enter a valid email address.', 'danger');
+      return;
+    }
+    setFooterSubmitting(true);
+    try {
+      await apiRequest('/marketing/subscribe', {
+        method: 'POST',
+        skipAuth: true,
+        body: JSON.stringify({ email: trimmed, interest: 'General' }),
+      }).catch(() => undefined);
+      setFooterEmail('');
+      toast('Subscribed to MERP Academy dispatches.', 'success');
+    } finally {
+      setFooterSubmitting(false);
     }
   };
 
@@ -297,9 +323,9 @@ export default function PublicLayout() {
 
       <footer className="border-t border-line bg-canvas">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <Logo to="/" />
-            <p className="text-body-md text-fg-secondary max-w-[340px] leading-relaxed">
+            <p className="text-body-md text-fg-secondary max-w-[320px] leading-relaxed">
               Studio-grade design and software engineering education—built around weekly critiques, real deliverables, and verified credentials.
             </p>
           </div>
@@ -314,21 +340,38 @@ export default function PublicLayout() {
           </div>
 
           <div className="lg:col-span-2 space-y-3">
-            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Studio</p>
+            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Organization</p>
             <ul className="space-y-2.5 text-body-md text-fg-secondary">
               <li><Link to="/about" className="hover:text-fg transition-colors">About MERP</Link></li>
               <li><Link to="/contact" className="hover:text-fg transition-colors">Admissions</Link></li>
-              <li><Link to="/privacy" className="hover:text-fg transition-colors">Privacy</Link></li>
+              <li><Link to="/app" className="hover:text-fg transition-colors">Learner Portal</Link></li>
+              <li><Link to="/privacy" className="hover:text-fg transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-3">
-            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Learner Portal</p>
-            <ul className="space-y-2.5 text-body-md text-fg-secondary">
-              <li><Link to="/login" className="hover:text-fg transition-colors">Student Sign In</Link></li>
-              <li><Link to="/register" className="hover:text-fg transition-colors">Create Account</Link></li>
-              <li><Link to="/app" className="hover:text-fg transition-colors">My Dashboard</Link></li>
-            </ul>
+          <div className="lg:col-span-4 space-y-3">
+            <p className="text-caption uppercase tracking-widest text-fg-tertiary">Newsletter</p>
+            <p className="text-body-md text-fg-secondary">
+              Get cohort intake dates, scholarship drops, and curriculum updates.
+            </p>
+            <form onSubmit={handleFooterSubscribe} className="flex items-center gap-2 pt-1">
+              <input
+                type="email"
+                required
+                value={footerEmail}
+                onChange={(e) => setFooterEmail(e.target.value)}
+                placeholder="you@example.com"
+                aria-label="Footer newsletter email"
+                className="min-w-0 flex-1 h-10 px-3.5 rounded-lg border border-line bg-surface text-body-md text-fg placeholder:text-fg-tertiary focus:outline-none focus:border-line-focus"
+              />
+              <button
+                type="submit"
+                disabled={footerSubmitting}
+                className="h-10 px-4 rounded-lg bg-action-primary text-fg-onbrand text-label-sm font-medium hover:bg-action-primary-hover disabled:opacity-50 transition-colors shrink-0"
+              >
+                {footerSubmitting ? '...' : 'Join'}
+              </button>
+            </form>
           </div>
         </div>
         <div className="border-t border-line-subtle py-5 px-4 sm:px-6">
@@ -338,6 +381,7 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
+      <InformationDeskWidget />
     </div>
   );
 }
