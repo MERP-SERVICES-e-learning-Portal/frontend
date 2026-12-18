@@ -9,26 +9,7 @@ interface TrailPoint {
   age: number;
 }
 
-interface EmberParticle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  life: number;
-  maxLife: number;
-  color: string;
-}
-
-interface Shockwave {
-  x: number;
-  y: number;
-  radius: number;
-  alpha: number;
-}
-
-const MAX_TRAIL_AGE = 30;
-const EMBER_COLORS = ['#DCC921', '#F97316', '#FFCCF4', '#B83B9C'];
+const MAX_TRAIL_AGE = 14;
 
 export function StudioCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -38,10 +19,10 @@ export function StudioCursor() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef<HTMLDivElement>(null);
-  const target = useRef({ x: -100, y: -100, prevX: -100, prevY: -100 });
+  const haloRef = useRef<HTMLDivElement>(null);
+  const target = useRef({ x: -100, y: -100 });
+  const haloPos = useRef({ x: -100, y: -100 });
   const trail = useRef<TrailPoint[]>([]);
-  const embers = useRef<EmberParticle[]>([]);
-  const waves = useRef<Shockwave[]>([]);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -64,29 +45,15 @@ export function StudioCursor() {
 
     resizeCanvas();
 
-    const spawnEmbers = (x: number, y: number, count: number, boost = 1) => {
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = (0.4 + Math.random() * 1.8) * boost;
-        embers.current.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.65 * boost,
-          size: 1.4 + Math.random() * 2.4,
-          life: 0,
-          maxLife: 18 + Math.random() * 16,
-          color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)],
-        });
-      }
-      if (embers.current.length > 90) {
-        embers.current.splice(0, embers.current.length - 90);
-      }
-    };
-
     const tick = () => {
+      haloPos.current.x += (target.current.x - haloPos.current.x) * 0.2;
+      haloPos.current.y += (target.current.y - haloPos.current.y) * 0.2;
+
       if (pointerRef.current) {
         pointerRef.current.style.transform = `translate3d(${target.current.x}px, ${target.current.y}px, 0)`;
+      }
+      if (haloRef.current) {
+        haloRef.current.style.transform = `translate3d(${haloPos.current.x.toFixed(1)}px, ${haloPos.current.y.toFixed(1)}px, 0)`;
       }
 
       const canvas = canvasRef.current;
@@ -94,13 +61,12 @@ export function StudioCursor() {
       if (canvas && ctx) {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        // 1. Blazing Trailblazer Ribbon
         trail.current = trail.current
           .map((pt) => ({ ...pt, age: pt.age + 1 }))
           .filter((pt) => pt.age < MAX_TRAIL_AGE);
 
         const pts = trail.current;
-        if (pts.length > 1) {
+        if (pts.length > 2) {
           ctx.save();
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
@@ -113,60 +79,12 @@ export function StudioCursor() {
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
-            ctx.lineWidth = Math.max(1.2, ratio * 7.5 * fade);
-            ctx.shadowBlur = 14 * fade;
-            ctx.shadowColor = ratio > 0.55 ? '#F97316' : '#B83B9C';
-            ctx.strokeStyle =
-              ratio > 0.72
-                ? `rgba(220, 201, 33, ${(fade * 0.85).toFixed(2)})`
-                : ratio > 0.4
-                  ? `rgba(249, 115, 22, ${(fade * 0.7).toFixed(2)})`
-                  : `rgba(184, 59, 156, ${(fade * 0.55).toFixed(2)})`;
+            ctx.lineWidth = Math.max(0.75, ratio * 2 * fade);
+            ctx.strokeStyle = `rgba(103, 19, 85, ${(fade * 0.28).toFixed(2)})`;
             ctx.stroke();
           }
           ctx.restore();
         }
-
-        // 2. Fire Ember Sparks
-        const nextEmbers: EmberParticle[] = [];
-        for (const e of embers.current) {
-          e.x += e.vx;
-          e.y += e.vy;
-          e.vy -= 0.03; // gentle heat rise
-          e.life += 1;
-          if (e.life < e.maxLife) {
-            const alpha = 1 - e.life / e.maxLife;
-            ctx.save();
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = e.color;
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = e.color;
-            ctx.beginPath();
-            ctx.arc(e.x, e.y, e.size * alpha, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-            nextEmbers.push(e);
-          }
-        }
-        embers.current = nextEmbers;
-
-        // 3. Click Shockwave Ripples
-        const nextWaves: Shockwave[] = [];
-        for (const w of waves.current) {
-          w.radius += 2.6;
-          w.alpha *= 0.88;
-          if (w.alpha > 0.04) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(w.x, w.y, w.radius, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(220, 201, 33, ${w.alpha.toFixed(2)})`;
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.restore();
-            nextWaves.push(w);
-          }
-        }
-        waves.current = nextWaves;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -181,34 +99,17 @@ export function StudioCursor() {
     };
 
     const onMove = (e: MouseEvent) => {
-      const dx = e.clientX - target.current.prevX;
-      const dy = e.clientY - target.current.prevY;
-      const speed = Math.hypot(dx, dy);
-
-      target.current.prevX = e.clientX;
-      target.current.prevY = e.clientY;
       target.current.x = e.clientX;
       target.current.y = e.clientY;
-
       trail.current.push({ x: e.clientX, y: e.clientY, age: 0 });
-      if (trail.current.length > 36) {
+      if (trail.current.length > 16) {
         trail.current.shift();
       }
-
-      if (speed > 3) {
-        spawnEmbers(e.clientX, e.clientY, speed > 18 ? 3 : 1, 1);
-      }
-
       setVisible(true);
       setMode(resolveMode(e.target));
     };
 
-    const onDown = (e: MouseEvent) => {
-      setPressed(true);
-      waves.current.push({ x: e.clientX, y: e.clientY, radius: 4, alpha: 0.9 });
-      spawnEmbers(e.clientX, e.clientY, 10, 1.8);
-    };
-
+    const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
     const onLeave = () => {
       setVisible(false);
@@ -237,46 +138,55 @@ export function StudioCursor() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
+      {/* Subtle Hairline Velocity Ribbon */}
       <canvas ref={canvasRef} className="fixed inset-0 w-full h-full" />
 
+      {/* Spring-Lerped Outer Halo */}
+      <div
+        ref={haloRef}
+        className={cn(
+          'fixed top-0 left-0 -ml-4 -mt-4 rounded-full border transition-[width,height,margin,opacity,background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          !visible && 'opacity-0',
+          mode === 'default' && 'w-8 h-8 border-line-strong/70 bg-transparent',
+          mode === 'pointer' && 'w-10 h-10 -ml-5 -mt-5 border-line-focus bg-brand-subtle/30',
+          mode === 'view' && 'w-16 h-16 -ml-8 -mt-8 border-line-focus bg-action-primary shadow-float flex items-center justify-center text-fg-onbrand',
+          mode === 'text' && 'w-5 h-5 -ml-2.5 -mt-2.5 border-line-strong opacity-50',
+          pressed && 'scale-90',
+        )}
+      >
+        {mode === 'view' && (
+          <span className="text-[11px] font-semibold uppercase tracking-wider">View</span>
+        )}
+      </div>
+
+      {/* Crisp Editorial Pointer */}
       <div
         ref={pointerRef}
         className={cn(
           'fixed top-0 left-0 transition-opacity duration-150',
-          !visible && 'opacity-0',
+          (!visible || mode === 'view') && 'opacity-0',
         )}
       >
-        {mode === 'view' ? (
-          <div
-            className={cn(
-              '-translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-action-primary text-fg-onbrand text-[11px] font-semibold uppercase tracking-wider shadow-float border border-white/25 transition-transform duration-150',
-              pressed && 'scale-90',
-            )}
-          >
-            View
-          </div>
-        ) : (
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            className={cn(
-              '-translate-x-[3px] -translate-y-[2px] drop-shadow-[0_2px_10px_rgba(249,115,22,0.45)] transition-transform duration-150',
-              mode === 'pointer' && 'scale-110',
-              mode === 'text' && 'scale-90 opacity-80',
-              pressed && 'scale-90',
-            )}
-          >
-            <path
-              d="M4.5 3.5L19.5 11.2L12.6 13.4L9.8 20.2L4.5 3.5Z"
-              fill={mode === 'pointer' ? '#DCC921' : '#671355'}
-              stroke="#FFFFFF"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          className={cn(
+            '-translate-x-[3px] -translate-y-[2px] drop-shadow-[0_1px_4px_rgba(33,27,41,0.28)] transition-transform duration-150',
+            mode === 'pointer' && 'scale-105',
+            mode === 'text' && 'scale-90 opacity-70',
+            pressed && 'scale-90',
+          )}
+        >
+          <path
+            d="M4.5 3.5L19.5 11.2L12.6 13.4L9.8 20.2L4.5 3.5Z"
+            fill="#671355"
+            stroke="#FFFFFF"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </div>
   );

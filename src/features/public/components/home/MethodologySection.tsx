@@ -1,81 +1,72 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Award, BookOpenCheck, Users } from 'lucide-react';
-import { Reveal } from '@/components/shared/Motion';
-
-const LEARNING_PILLARS = [
-  {
-    icon: BookOpenCheck,
-    eyebrow: 'Guided Practice',
-    title: 'Project-based curriculum',
-    description:
-      'Learn by shipping real interfaces, APIs, and brand systems through structured weekly modules instead of passive video playlists.',
-    linkLabel: 'Explore curriculum',
-    to: '/courses',
-  },
-  {
-    icon: Users,
-    eyebrow: 'Live Feedback',
-    title: 'Direct mentor critiques',
-    description:
-      'Every practical submission is reviewed against clear studio rubrics so you know exactly how to level up your craft.',
-    linkLabel: 'See MERP 500 cohorts',
-    to: '/merp500',
-  },
-  {
-    icon: Award,
-    eyebrow: 'Career Proof',
-    title: 'Employer-verifiable credentials',
-    description:
-      'Graduate with a tamper-proof certificate hash that hiring managers and clients can verify in seconds.',
-    linkLabel: 'Verify a certificate',
-    to: '/verify',
-  },
-];
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui';
+import { Parallax, Reveal } from '@/components/shared/Motion';
 
 export function MethodologySection() {
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 space-y-10">
-      <div className="max-w-[640px] space-y-2">
-        <p className="text-caption uppercase tracking-widest text-fg-brand">Why MERP Academy</p>
-        <h2 className="font-display text-h1 text-fg">
-          Structured for measurable skill growth
-        </h2>
-      </div>
+    <section className="bg-surface border-b border-line py-24 sm:py-32">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left: Editorial Copy (Inverse of How We Teach) */}
+        <Reveal className="lg:col-span-5 space-y-6">
+          <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
+            Why MERP Academy
+          </p>
+          <h2 className="font-display font-bold text-display-lg sm:text-[44px] sm:leading-[1.08] tracking-[-0.025em] text-fg">
+            Structured for{' '}
+            <span className="font-serif italic font-normal text-fg-brand">measurable</span>{' '}
+            skill growth.
+          </h2>
+          <p className="text-body-lg text-fg-secondary leading-[1.75]">
+            Ship real interfaces, APIs, and brand systems through weekly studio modules, direct mentor critiques, and employer-verifiable credentials that prove your craft.
+          </p>
+          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+              Explore Curriculum
+            </Button>
+            <Button to="/verify" variant="ghost" size="large" className="w-full sm:w-auto">
+              Verify a Certificate
+            </Button>
+          </div>
+        </Reveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {LEARNING_PILLARS.map((item, idx) => {
-          const Icon = item.icon;
-          return (
-            <Reveal key={item.title} delay={idx * 80}>
-              <div className="h-full rounded-xl border border-line bg-canvas p-6 sm:p-7 flex flex-col justify-between gap-6 hover:border-line-strong transition-colors">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-brand-subtle text-fg-brand flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-caption uppercase tracking-wider text-fg-tertiary">
-                      {item.eyebrow}
-                    </span>
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="font-display text-h3 text-fg">{item.title}</h3>
-                    <p className="text-body-md text-fg-secondary leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+        {/* Right: Asymmetric 3-Photo Studio Composition */}
+        <div className="lg:col-span-7">
+          <Reveal delay={100}>
+            <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
+              <div className="col-span-12 sm:col-span-6 space-y-4 sm:space-y-5">
+                <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
+                  <img
+                    src="/images/studio-curriculum.jpg"
+                    alt="Engineer and designer building real web interfaces in the studio"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
-
-                <Link
-                  to={item.to}
-                  className="inline-flex items-center gap-1.5 text-label-md text-fg-brand hover:underline pt-3 border-t border-line-subtle"
-                >
-                  <span>{item.linkLabel}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
+                  <img
+                    src="/images/studio-mentorship.jpg"
+                    alt="Senior mentor reviewing work side-by-side with a student"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
               </div>
-            </Reveal>
-          );
-        })}
+
+              <div className="col-span-12 sm:col-span-6">
+                <Parallax speed={0.05}>
+                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                    <img
+                      src="/images/studio-outcome.jpg"
+                      alt="Graduate presenting a completed digital portfolio in the studio"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                </Parallax>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
