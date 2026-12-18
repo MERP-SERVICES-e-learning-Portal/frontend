@@ -3,31 +3,6 @@ import { Button, Card, EmptyState, TextArea, TextInput, useToast } from '@/compo
 import { PageHeroBanner } from '@/components/shared/PageHeroBanner';
 import { supportApi } from '@/lib/api';
 
-export function AboutPage() {
-  return (
-    <div>
-      <PageHeroBanner
-        eyebrow="About MERP Academy"
-        title="Empowering the next generation of"
-        accent="builders"
-        description="MERP Design Academy is a practical learning studio focused on product design, software engineering, and creative craft."
-      />
-      <section className="bg-canvas py-14 sm:py-20">
-        <div className="max-w-[960px] mx-auto px-4 sm:px-6">
-          <Card className="p-7 sm:p-10 space-y-5 text-body-lg text-fg-secondary leading-[1.8]">
-            <p>
-              We believe technical education should be measured by what learners can build. Every MERP Academy track pairs structured weekly lessons with real studio projects, friendly mentor feedback, and official completion certificates.
-            </p>
-            <p>
-              Whether you are starting from scratch or leveling up for commercial product teams, our cohorts give you the guidance and community needed to build lasting mastery.
-            </p>
-          </Card>
-        </div>
-      </section>
-    </div>
-  );
-}
-
 export function ContactPage() {
   const toast = useToast();
   const [name, setName] = useState('');

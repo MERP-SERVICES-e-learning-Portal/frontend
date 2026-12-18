@@ -3,6 +3,14 @@ import { ArrowUpRight, BellRing, Clock } from 'lucide-react';
 import type { Course } from '@/lib/api';
 import { trackEvent } from '@/lib/analytics';
 
+const CATEGORY_COVERS: Record<string, string> = {
+  Design: '/images/course-section1-uiux.png',
+  Engineering: '/images/course-section1-frontend.jpeg',
+  Growth: '/images/course-section1-digital.png',
+  Media: '/images/course-section1-graphics.png',
+  Operations: '/images/studio-curriculum.jpg',
+};
+
 export function CourseCard({
   course,
   onNotify,
@@ -19,21 +27,20 @@ export function CourseCard({
     moduleCount > 0 ? `${moduleCount} ${moduleCount === 1 ? 'module' : 'modules'}` : null,
   ].filter(Boolean);
 
+  const coverSrc =
+    course.thumbnailUrl ||
+    (course.category ? CATEGORY_COVERS[course.category] : undefined) ||
+    '/images/course-section1-uiux.png';
+
   const cardBody = (
     <>
       <div className="relative aspect-[16/10] bg-subtle overflow-hidden">
-        {course.thumbnailUrl ? (
-          <img
-            src={course.thumbnailUrl}
-            alt={course.title}
-            className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-brand text-fg-onbrand font-display text-h2">
-            {course.title.slice(0, 2).toUpperCase()}
-          </div>
-        )}
+        <img
+          src={coverSrc}
+          alt={course.title}
+          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+          loading="lazy"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
           {course.category && (

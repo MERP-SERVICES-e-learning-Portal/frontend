@@ -43,9 +43,15 @@ export default function CourseDetailPage() {
 
     setEnrolling(true);
     try {
-      await studentApi.enrollInCourse(course.id).catch(() => undefined);
-      toast(`Started free preview for ${course.title}. First 2 modules unlocked.`, 'success');
+      if (course.priceCents === 0) {
+        await studentApi.enrollInCourse(course.id);
+        toast(`Enrolled in ${course.title}.`, 'success');
+      } else {
+        toast(`Opening free 2-module preview for ${course.title}.`, 'neutral');
+      }
       navigate(`/app/courses/${course.id}`);
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Unable to start course preview.', 'danger');
     } finally {
       setEnrolling(false);
     }

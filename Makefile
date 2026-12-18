@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install dev build preview typecheck check audit \
+.PHONY: help install dev dev-up dev-down prod-up prod-down build preview typecheck check audit \
         docker-dev docker--dev docker-dev-build docker-dev-watch docker-restart \
         docker-logs docker-prod docker-prod-logs docker-build docker-ps \
         docker-down docker-clean docker-nuke clean
@@ -33,6 +33,14 @@ check: typecheck build ## Run all quality checks (typecheck, build)
 
 docker-dev: ## Start containerized dev environment with live HMR
 	$(COMPOSE) --profile dev up --remove-orphans
+
+dev-up: docker-dev ## Alias for docker-dev
+
+dev-down: docker-down ## Alias for docker-down
+
+prod-up: docker-prod ## Alias for docker-prod
+
+prod-down: docker-down ## Alias for docker-down
 
 docker--dev: docker-dev
 

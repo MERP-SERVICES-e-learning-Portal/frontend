@@ -75,7 +75,7 @@ export default function PublicLayout() {
     (siteConfig?.sections?.showPromoBanner ?? true) &&
     (siteConfig?.promo?.enabled ?? false);
 
-  const isHome = pathname === '/';
+  const hasFullBleedHero = pathname === '/' || pathname === '/about';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -339,7 +339,7 @@ export default function PublicLayout() {
         </header>
       </div>
 
-      <main id="main-content" className={cn('flex-1', !isHome && (showPromoBar ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
+      <main id="main-content" className={cn('flex-1', !hasFullBleedHero && (showPromoBar ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
         <Outlet />
       </main>
 

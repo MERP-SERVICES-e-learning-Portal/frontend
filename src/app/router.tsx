@@ -13,7 +13,8 @@ import CataloguePage from '@/features/public/pages/CataloguePage';
 import CourseDetailPage from '@/features/public/pages/CourseDetailPage';
 import Merp500Page from '@/features/public/pages/Merp500Page';
 import VerifyCertificatePage from '@/features/public/pages/VerifyCertificatePage';
-import { AboutPage, ContactPage, NotFoundPage } from '@/features/public/pages/InfoPages';
+import AboutPage from '@/features/public/pages/AboutPage';
+import { ContactPage, NotFoundPage } from '@/features/public/pages/InfoPages';
 import {
   AccessibilityPage,
   CookiePolicyPage,

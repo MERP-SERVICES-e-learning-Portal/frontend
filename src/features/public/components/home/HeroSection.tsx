@@ -14,6 +14,12 @@ import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import type { Course, SiteConfigData } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
+const STUDIO_COVERS = [
+  '/images/course-section1-uiux.png',
+  '/images/course-section1-frontend.jpeg',
+  '/images/course-section1-graphics.png',
+];
+
 const DEFAULT_DISCIPLINES: SiteConfigData['hero']['disciplines'] = [
   {
     label: 'Product Design',
@@ -58,25 +64,44 @@ export function HeroSection({
       : DEFAULT_DISCIPLINES;
   const eyebrow = siteConfig?.hero?.eyebrow ?? 'MERP Design & Engineering Academy';
 
-  // Resolve each discipline slide's pinned course, backfilling any unassigned/archived slots cleanly
-  const featured = useMemo(() => {
-    if (courses.length === 0) return [];
+  // Resolve each discipline slide's pinned/unique course without ever duplicating the same course across slides
+  const slideItems = useMemo(() => {
     const usedIds = new Set<string>();
-    const resolved: Array<Course | undefined> = disciplines.map((d) => {
+    const byPinned = disciplines.map((d) => {
       if (!d.courseId) return undefined;
       const match = courses.find((c) => c.id === d.courseId || c.slug === d.courseId);
-      if (match) usedIds.add(match.id);
-      return match;
+      if (match && !usedIds.has(match.id)) {
+        usedIds.add(match.id);
+        return match;
+      }
+      return undefined;
     });
+
     const remaining = courses.filter((c) => !usedIds.has(c.id));
     let remIdx = 0;
-    return resolved
-      .map((item) => item ?? remaining[remIdx++] ?? courses[0])
-      .filter((c): c is Course => Boolean(c));
+
+    return disciplines.map((disc, idx) => {
+      const course = byPinned[idx] ?? remaining[remIdx++];
+      return {
+        key: `${disc.label}-${idx}`,
+        discipline: disc,
+        course,
+        image: course?.thumbnailUrl || STUDIO_COVERS[idx % STUDIO_COVERS.length],
+        eyebrow: course
+          ? `${course.category ?? 'Career Track'} · ${course.durationLabel ?? course.level ?? 'Cohort'}`
+          : disc.badge,
+        title: course?.title ?? disc.label,
+        href: course
+          ? `/courses/${encodeURIComponent(course.slug || course.id)}`
+          : `/courses?q=${encodeURIComponent(disc.label)}`,
+        ctaLabel: course ? 'View Syllabus' : 'Explore Track',
+        pillLabel: course?.title ?? disc.label,
+      };
+    });
   }, [courses, disciplines]);
 
-  const currentCourse = featured[activeIdx] ?? courses[0];
-  const currentDiscipline = disciplines[activeIdx] ?? disciplines[0];
+  const currentSlide = slideItems[activeIdx] ?? slideItems[0];
+  const currentDiscipline = currentSlide.discipline;
 
   useEffect(() => {
     if (paused) return;
@@ -176,9 +201,9 @@ export function HeroSection({
         {/* Right: 3D Layered Interactive Stage */}
         <Parallax speed={-0.08} className="lg:col-span-6">
           <Reveal delay={120}>
-            {isLoading && !currentCourse ? (
+            {isLoading && courses.length === 0 ? (
               <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl border border-line bg-subtle animate-pulse" />
-            ) : currentCourse ? (
+            ) : (
               <div className="space-y-4">
                 <div
                   onMouseEnter={() => setPaused(true)}
@@ -206,21 +231,19 @@ export function HeroSection({
                     }}
                     className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
                   >
-                    {featured.map((course, idx) => (
+                    {slideItems.map((slide, idx) => (
                       <div
-                        key={course.id}
+                        key={slide.key}
                         className={cn(
                           'absolute inset-0 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]',
                           idx === activeIdx ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-105 z-0',
                         )}
                       >
-                        {course.thumbnailUrl && (
-                          <img
-                            src={course.thumbnailUrl}
-                            alt={course.title}
-                            className="w-full h-full object-cover merp-ken-burns"
-                          />
-                        )}
+                        <img
+                          src={slide.image}
+                          alt={slide.title}
+                          className="w-full h-full object-cover merp-ken-burns"
+                        />
                       </div>
                     ))}
 
@@ -252,17 +275,17 @@ export function HeroSection({
                     <div className="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
                       <div key={`card-${activeIdx}`} className="space-y-1 merp-word-in">
                         <p className="text-[11px] sm:text-caption uppercase tracking-widest text-white/75">
-                          {currentCourse.category ?? 'Career Track'} · {currentCourse.durationLabel ?? '12 weeks'}
+                          {currentSlide.eyebrow}
                         </p>
                         <h2 className="font-display font-bold text-h3 sm:text-h2 text-white">
-                          {currentCourse.title}
+                          {currentSlide.title}
                         </h2>
                       </div>
                       <Link
-                        to={`/courses/${encodeURIComponent(currentCourse.slug || currentCourse.id)}`}
+                        to={currentSlide.href}
                         className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white text-[#1A1623] text-label-sm font-semibold hover:bg-white/90 transition-colors shrink-0 shadow-md self-start sm:self-auto"
                       >
-                        <span>View Syllabus</span>
+                        <span>{currentSlide.ctaLabel}</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </Link>
                     </div>
@@ -270,11 +293,11 @@ export function HeroSection({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  {featured.map((item, idx) => {
+                  {slideItems.map((slide, idx) => {
                     const isActive = idx === activeIdx;
                     return (
                       <button
-                        key={item.id}
+                        key={slide.key}
                         type="button"
                         onClick={() => setActiveIdx(idx)}
                         className={cn(
@@ -284,7 +307,7 @@ export function HeroSection({
                             : 'bg-canvas text-fg-secondary border-line hover:border-line-strong hover:text-fg',
                         )}
                       >
-                        <span className="relative z-10">{item.title}</span>
+                        <span className="relative z-10">{slide.pillLabel}</span>
                         {isActive && !paused && (
                           <span
                             key={`prog-${activeIdx}`}
@@ -296,7 +319,7 @@ export function HeroSection({
                   })}
                 </div>
               </div>
-            ) : null}
+            )}
           </Reveal>
         </Parallax>
       </div>
