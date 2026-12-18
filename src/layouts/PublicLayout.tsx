@@ -415,31 +415,12 @@ export default function PublicLayout() {
             </div>
 
             <div className="lg:col-span-2 space-y-3.5">
-              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Legal &amp; Connect</p>
+              <p className="text-caption uppercase tracking-widest text-white/45 font-medium">Legal &amp; Trust</p>
               <ul className="space-y-2.5 text-body-md text-white/75">
                 <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Use</Link></li>
                 <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
                 <li><Link to="/refunds" className="hover:text-white transition-colors">Refund Policy</Link></li>
-                <li>
-                  <a
-                    href="https://x.com/Merpdesignacad"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
-                  >
-                    X (Twitter) <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/merp-design-academy-i-b3a1702b9/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
-                  >
-                    LinkedIn <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
-                  </a>
-                </li>
+                <li><Link to="/accessibility" className="hover:text-white transition-colors">Accessibility</Link></li>
               </ul>
             </div>
           </div>
@@ -452,9 +433,12 @@ export default function PublicLayout() {
           </p>
         </div>
 
-        <div className="border-t border-white/10 py-5 px-4 sm:px-6 bg-[#0D060C]">
-          <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-caption text-white/50">
-            <span>© {new Date().getFullYear()} MERP Design Academy Ltd. All rights reserved.</span>
+        <div className="border-t border-white/10 py-6 px-4 sm:px-6 bg-[#0D060C]">
+          <div className="max-w-[1240px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 text-caption text-white/50">
+            <span className="text-center lg:text-left">
+              © {new Date().getFullYear()} MERP Design Academy Ltd. All rights reserved.
+            </span>
+
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
               <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
@@ -462,6 +446,55 @@ export default function PublicLayout() {
               <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>
               <Link to="/honor-code" className="hover:text-white transition-colors">Honor Code</Link>
               <Link to="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
+            </div>
+
+            <div className="flex items-center gap-2.5" aria-label="Social media links">
+              <a
+                href="https://x.com/Merpdesignacad"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MERP Academy on X"
+                className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/15 hover:border-white/35 text-white/75 hover:text-white inline-flex items-center justify-center transition-all"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/merp-design-academy-i-b3a1702b9/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MERP Academy on LinkedIn"
+                className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/15 hover:border-white/35 text-white/75 hover:text-white inline-flex items-center justify-center transition-all"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/merpdesignacademy"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MERP Academy on Instagram"
+                className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/15 hover:border-white/35 text-white/75 hover:text-white inline-flex items-center justify-center transition-all"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/@merpdesignacademy"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MERP Academy on YouTube"
+                className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/15 hover:border-white/35 text-white/75 hover:text-white inline-flex items-center justify-center transition-all"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>

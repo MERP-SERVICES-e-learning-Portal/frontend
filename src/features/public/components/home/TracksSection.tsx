@@ -19,12 +19,12 @@ export function TracksSection({ courses }: { courses: Course[] }) {
       {/* Chapter 1: Studio Experience — Z-pattern (Photography Left, Editorial Copy Right) */}
       <section className="bg-surface border-b border-line py-12 sm:py-24 lg:py-32">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1">
+          <div className="hidden lg:block lg:col-span-7 order-2 lg:order-1">
             <Reveal>
-              <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
-                <div className="col-span-12 sm:col-span-6">
+              <div className="grid grid-cols-12 gap-5 items-center">
+                <div className="col-span-6">
                   <Parallax speed={0.05}>
-                    <div className="aspect-[16/10] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
                       <img
                         src="/images/course-section1-uiux.png"
                         alt="Design critique in the MERP studio"
@@ -35,7 +35,7 @@ export function TracksSection({ courses }: { courses: Course[] }) {
                   </Parallax>
                 </div>
 
-                <div className="hidden sm:block sm:col-span-6 space-y-4 sm:space-y-5">
+                <div className="col-span-6 space-y-5">
                   <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
                     <img
                       src="/images/course-section1-frontend.jpeg"
@@ -69,6 +69,15 @@ export function TracksSection({ courses }: { courses: Course[] }) {
             <p className="text-body-lg text-fg-secondary leading-[1.75]">
               Learn step by step with hands-on projects, friendly feedback from working designers and engineers, and a portfolio you’ll be proud to share.
             </p>
+            {/* Mobile: Feature image sits before the CTA buttons */}
+            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+              <img
+                src="/images/course-section1-uiux.png"
+                alt="Design critique in the MERP studio"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
             <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Button to="/register" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
                 Start for Free

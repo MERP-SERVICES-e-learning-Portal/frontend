@@ -19,6 +19,15 @@ export function MethodologySection() {
           <p className="text-body-lg text-fg-secondary leading-[1.75]">
             Ship real interfaces, APIs, and brand systems through weekly studio modules, direct mentor critiques, and employer-verifiable credentials that prove your craft.
           </p>
+          {/* Mobile: Feature image sits before the CTA buttons */}
+          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+            <img
+              src="/images/studio-outcome.jpg"
+              alt="Graduate presenting a completed digital portfolio in the studio"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
           <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
               Explore Curriculum
@@ -30,10 +39,10 @@ export function MethodologySection() {
         </Reveal>
 
         {/* Right: Asymmetric 3-Photo Studio Composition */}
-        <div className="lg:col-span-7">
+        <div className="hidden lg:block lg:col-span-7">
           <Reveal delay={100}>
-            <div className="grid grid-cols-12 gap-4 sm:gap-5 items-center">
-              <div className="hidden sm:block sm:col-span-6 space-y-4 sm:space-y-5">
+            <div className="grid grid-cols-12 gap-5 items-center">
+              <div className="col-span-6 space-y-5">
                 <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
                   <img
                     src="/images/studio-curriculum.jpg"
@@ -52,9 +61,9 @@ export function MethodologySection() {
                 </div>
               </div>
 
-              <div className="col-span-12 sm:col-span-6">
+              <div className="col-span-6">
                 <Parallax speed={0.05}>
-                  <div className="aspect-[16/10] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                  <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
                     <img
                       src="/images/studio-outcome.jpg"
                       alt="Graduate presenting a completed digital portfolio in the studio"
