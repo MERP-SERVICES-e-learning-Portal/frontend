@@ -1,29 +1,178 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
 import { Avatar, Button, Logo, SkipLink, ThemeToggle } from '@/components/ui';
 import { useAuth } from '@/store/AuthContext';
+import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { formatNGN } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
-  { to: '/courses', label: 'Courses' },
   { to: '/merp500', label: 'MERP 500' },
   { to: '/verify', label: 'Verify' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+];
+
+const MOBILE_LINKS = [
+  { to: '/courses', label: 'All Programs' },
+  { to: '/merp500', label: 'MERP 500' },
+  { to: '/verify', label: 'Verify Certificate' },
+  { to: '/about', label: 'About MERP' },
+  { to: '/contact', label: 'Contact & Admissions' },
 ];
 
 export default function PublicLayout() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const { data: courses } = usePublishedCourses();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const isHome = pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setCoursesOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!coursesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCoursesOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setCoursesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onClick);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onClick);
+    };
+  }, [coursesOpen]);
+
+  const programsDropdown = (
+    <div ref={dropdownRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={coursesOpen}
+        onClick={() => setCoursesOpen((v) => !v)}
+        className={cn(
+          'inline-flex items-center gap-1 text-label-md whitespace-nowrap transition-colors py-1',
+          pathname.startsWith('/courses') || coursesOpen
+            ? 'text-fg font-semibold'
+            : 'text-fg-secondary hover:text-fg',
+        )}
+      >
+        <span>Programs</span>
+        <ChevronDown
+          className={cn(
+            'w-3.5 h-3.5 transition-transform duration-200',
+            coursesOpen && 'rotate-180',
+          )}
+        />
+      </button>
+
+      {coursesOpen && (
+        <div className="absolute left-0 top-full mt-3 w-[420px] max-w-[90vw] rounded-xl border border-line bg-canvas shadow-overlay p-4 space-y-3 animate-pop-in">
+          <div className="flex items-center justify-between px-2 pb-2 border-b border-line-subtle">
+            <span className="text-caption uppercase tracking-widest text-fg-tertiary">
+              Career Tracks
+            </span>
+            <Link
+              to="/courses"
+              className="text-label-sm text-fg-brand hover:underline inline-flex items-center gap-1"
+            >
+              View catalogue <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-1">
+            {courses.slice(0, 4).map((course) => (
+              <Link
+                key={course.id}
+                to={`/courses/${course.id}`}
+                className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg hover:bg-subtle transition-colors"
+              >
+                <div className="min-w-0">
+                  <p className="text-label-md text-fg truncate">{course.title}</p>
+                  <p className="text-caption text-fg-tertiary">
+                    {course.category ?? 'Track'} · {course.durationLabel ?? '12 weeks'}
+                  </p>
+                </div>
+                <span className="text-label-sm text-fg-secondary shrink-0">
+                  {course.priceNaira > 0 ? formatNGN(course.priceNaira) : 'Free'}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  const navItems = (
+    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+      {programsDropdown}
+      {NAV_LINKS.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          className={({ isActive }) =>
+            cn(
+              'text-label-md whitespace-nowrap transition-colors py-1',
+              isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
+            )
+          }
+        >
+          {item.label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+
+  const rightActions = (
+    <div className="hidden lg:flex items-center justify-end gap-3 shrink-0">
+      <NavLink
+        to="/contact"
+        className={({ isActive }) =>
+          cn(
+            'text-label-md whitespace-nowrap px-2 py-1 transition-colors',
+            isActive ? 'text-fg font-semibold' : 'text-fg-secondary hover:text-fg',
+          )
+        }
+      >
+        Contact
+      </NavLink>
+      <span className="h-4 w-px bg-line" aria-hidden="true" />
+      <ThemeToggle variant="icon" />
+      {user ? (
+        <Button to="/app" variant="primary" size="small" iconRight={ArrowUpRight}>
+          <Avatar name={user.fullName} size={18} accent="yellow" />
+          <span>Learner Portal</span>
+        </Button>
+      ) : (
+        <div className="flex items-center gap-2">
+          <Button to="/login" variant="ghost" size="small">
+            Sign in
+          </Button>
+          <Button to="/register" variant="primary" size="small" iconRight={ArrowUpRight}>
+            Enroll now
+          </Button>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-app text-fg">
@@ -31,68 +180,48 @@ export default function PublicLayout() {
 
       <header
         className={cn(
-          'sticky top-0 z-40 transition-all duration-300',
-          scrolled
-            ? 'bg-canvas/85 backdrop-blur-xl border-b border-line shadow-sm'
-            : 'bg-canvas/95 border-b border-line-subtle',
+          'fixed top-0 inset-x-0 z-50 transition-all duration-300',
+          scrolled || coursesOpen || mobileOpen
+            ? 'bg-canvas/92 backdrop-blur-xl border-b border-line shadow-sm'
+            : 'bg-transparent border-b border-transparent',
         )}
       >
         <div
           className={cn(
-            'max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 transition-all duration-300',
-            scrolled ? 'h-16' : 'h-[74px]',
+            'max-w-[1240px] mx-auto px-4 sm:px-6 transition-all duration-300',
+            scrolled ? 'h-16' : 'h-20',
+            // Desktop: Left-aligned logo initially -> 3-column centered logo on scroll
+            scrolled
+              ? 'grid grid-cols-2 lg:grid-cols-3 items-center gap-4'
+              : 'flex items-center justify-between gap-6',
           )}
         >
-          <Logo to="/" />
+          {scrolled ? (
+            <>
+              <div className="hidden lg:flex items-center">{navItems}</div>
+              <div className="lg:justify-self-center">
+                <Logo to="/" />
+              </div>
+              {rightActions}
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-10">
+                <Logo to="/" />
+                {navItems}
+              </div>
+              {rightActions}
+            </>
+          )}
 
-          {/* Centered Pill Navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1 rounded-full border border-line bg-surface/90 p-1 shadow-sm"
-          >
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'px-3.5 py-1.5 rounded-full text-label-sm transition-all duration-200',
-                    isActive
-                      ? 'bg-canvas text-fg font-semibold shadow-sm'
-                      : 'text-fg-secondary hover:text-fg',
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="hidden md:flex items-center gap-2.5">
-            <ThemeToggle variant="icon" />
-            {user ? (
-              <Button to="/app" variant="primary" size="small" iconRight={ArrowUpRight}>
-                <Avatar name={user.fullName} size={18} accent="yellow" />
-                <span>Portal</span>
-              </Button>
-            ) : (
-              <>
-                <Button to="/login" variant="ghost" size="small">
-                  Sign in
-                </Button>
-                <Button to="/register" variant="primary" size="small" iconRight={ArrowUpRight}>
-                  Apply now
-                </Button>
-              </>
-            )}
-          </div>
-
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile & Tablet Controls (< lg) */}
+          <div className="flex lg:hidden items-center justify-end gap-2 ml-auto">
             <ThemeToggle variant="icon" />
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
               className="p-2 rounded-lg border border-line bg-canvas text-fg"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
@@ -101,8 +230,8 @@ export default function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-line bg-canvas px-4 py-5 space-y-2 animate-slide-down">
-            {NAV_LINKS.map((item) => (
+          <div className="lg:hidden border-t border-line bg-canvas px-4 sm:px-6 py-5 space-y-2 animate-slide-down max-h-[calc(100vh-4rem)] overflow-y-auto">
+            {MOBILE_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -110,16 +239,18 @@ export default function PublicLayout() {
                 className={({ isActive }) =>
                   cn(
                     'block px-3 py-2.5 rounded-lg text-label-lg',
-                    isActive ? 'bg-brand-subtle text-fg-brand font-semibold' : 'text-fg-secondary hover:bg-subtle',
+                    isActive
+                      ? 'bg-brand-subtle text-fg-brand font-semibold'
+                      : 'text-fg-secondary hover:bg-subtle',
                   )
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-3 border-t border-line flex flex-col gap-2">
+            <div className="pt-3 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2">
               {user ? (
-                <Button to="/app" variant="primary" onClick={() => setMobileOpen(false)}>
+                <Button to="/app" variant="primary" className="sm:col-span-2" onClick={() => setMobileOpen(false)}>
                   Open Learner Portal
                 </Button>
               ) : (
@@ -128,7 +259,7 @@ export default function PublicLayout() {
                     Sign in
                   </Button>
                   <Button to="/register" variant="primary" onClick={() => setMobileOpen(false)}>
-                    Apply now
+                    Enroll now
                   </Button>
                 </>
               )}
@@ -137,7 +268,7 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className={cn('flex-1', !isHome && 'pt-20')}>
         <Outlet />
       </main>
 

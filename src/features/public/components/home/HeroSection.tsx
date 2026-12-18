@@ -29,17 +29,12 @@ export function HeroSection({ courses }: { courses: Course[] }) {
         }}
       />
 
-      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-20 sm:pt-32 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Editorial Copy */}
         <Reveal className="lg:col-span-6 space-y-7">
-          <Link
-            to="/merp500"
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-line bg-surface text-label-sm text-fg-secondary hover:border-line-strong transition-colors"
-          >
-            <span className="w-2 h-2 rounded-full bg-fg-success animate-pulse" />
-            <span>MERP 500 Cohort · Now Enrolling</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-fg-tertiary" />
-          </Link>
+          <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
+            MERP Design & Engineering Academy
+          </p>
 
           <h1 className="font-display text-[40px] leading-[1.05] sm:text-[56px] tracking-[-0.03em] text-fg">
             Build craft that{' '}
