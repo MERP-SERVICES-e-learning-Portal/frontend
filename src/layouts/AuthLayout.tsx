@@ -25,9 +25,9 @@ export default function AuthLayout({
       </header>
 
       <main id="main-content" className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div className="w-full max-w-[440px] rounded-xl border border-line bg-canvas shadow-md p-6 sm:p-8 space-y-6">
+        <div className="w-full max-w-[440px] rounded-2xl border border-line bg-canvas shadow-float p-7 sm:p-9 space-y-6">
           <div className="space-y-1.5">
-            <h1 className="text-h1 text-fg">{title}</h1>
+            <h1 className="font-display font-bold text-h1 text-fg">{title}</h1>
             {subtitle && <p className="text-body-md text-fg-secondary">{subtitle}</p>}
           </div>
           {children}

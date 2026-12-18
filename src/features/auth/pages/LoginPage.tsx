@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AuthLayout from '@/layouts/AuthLayout';
 import { Button, TextInput, useToast } from '@/components/ui';
+import { isPortalRole } from '@/lib/rbac';
 import { useAuth } from '@/store/AuthContext';
 
 export default function LoginPage() {
@@ -15,16 +16,22 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const from = (location.state as { from?: string } | null)?.from || '/app';
+  const requestedFrom = (location.state as { from?: string } | null)?.from;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
     try {
-      await login(email.trim(), password);
-      toast('Signed in to your learner portal.', 'success');
-      navigate(from, { replace: true });
+      const signedIn = await login(email.trim(), password);
+      const target = requestedFrom || (isPortalRole(signedIn.role) ? '/admin' : '/app');
+      toast(
+        isPortalRole(signedIn.role)
+          ? 'Signed in to MERP Admin Portal.'
+          : 'Signed in to your learner portal.',
+        'success',
+      );
+      navigate(target, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Invalid email or password.');
     } finally {

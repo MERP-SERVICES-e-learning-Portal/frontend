@@ -12,9 +12,7 @@ import {
 } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, PageSkeleton, useToast } from '@/components/ui';
 import { commerceApi, coursesApi, studentApi } from '@/lib/api';
-import { FALLBACK_COURSES } from '@/data/catalog';
 import { useAuth } from '@/store/AuthContext';
-import { formatNGN } from '@/lib/format';
 
 export default function CourseDetailPage() {
   const { courseId = '' } = useParams();
@@ -26,26 +24,39 @@ export default function CourseDetailPage() {
 
   const { data: course, isLoading } = useQuery({
     queryKey: ['course-detail', courseId],
-    queryFn: async () => {
-      try {
-        return await coursesApi.getById(courseId);
-      } catch {
-        return FALLBACK_COURSES.find((c) => c.id === courseId || c.slug === courseId) ?? null;
-      }
-    },
+    queryFn: () => coursesApi.getById(courseId),
+    enabled: Boolean(courseId),
   });
 
-  const handleEnroll = async () => {
+  const handleStartFree = async () => {
     if (!course) return;
     if (!user) {
-      toast('Create or sign into your learner account to enroll.', 'neutral');
+      toast('Create a free learner account to start your first 2 modules.', 'neutral');
+      navigate('/register', { state: { from: `/courses/${course.id}` } });
+      return;
+    }
+
+    setEnrolling(true);
+    try {
+      await studentApi.enrollInCourse(course.id).catch(() => undefined);
+      toast(`Started free preview for ${course.title}. First 2 modules unlocked.`, 'success');
+      navigate(`/app/courses/${course.id}`);
+    } finally {
+      setEnrolling(false);
+    }
+  };
+
+  const handleUpgradeFull = async () => {
+    if (!course) return;
+    if (!user) {
+      toast('Sign in to upgrade to the full cohort.', 'neutral');
       navigate('/login', { state: { from: `/courses/${course.id}` } });
       return;
     }
 
     setEnrolling(true);
     try {
-      if (course.priceNaira > 0) {
+      if (course.priceCents > 0) {
         const checkout = await commerceApi.checkout({ courseId: course.id });
         if (checkout.authorizationUrl) {
           window.location.href = checkout.authorizationUrl;
@@ -56,7 +67,7 @@ export default function CourseDetailPage() {
       toast(`Welcome to ${course.title}.`, 'success');
       navigate(`/app/courses/${course.id}`);
     } catch (err) {
-      toast(err instanceof Error ? err.message : 'Enrollment could not be completed.', 'danger');
+      toast(err instanceof Error ? err.message : 'Upgrade could not be completed.', 'danger');
     } finally {
       setEnrolling(false);
     }
@@ -170,7 +181,9 @@ export default function CourseDetailPage() {
                                 {lesson.title}
                               </span>
                               <span className="text-caption text-fg-tertiary">
-                                {lesson.durationMinutes ? `${lesson.durationMinutes} min` : lesson.type}
+                                {lesson.durationSeconds > 0
+                                  ? `${Math.max(1, Math.round(lesson.durationSeconds / 60))} min`
+                                  : lesson.type ?? 'Lesson'}
                               </span>
                             </li>
                           ))}
@@ -195,21 +208,35 @@ export default function CourseDetailPage() {
               />
             )}
             <div className="space-y-1">
-              <p className="text-caption text-fg-tertiary">Tuition</p>
-              <p className="text-h1 text-fg">
-                {course.priceNaira > 0 ? formatNGN(course.priceNaira) : 'Free'}
+              <p className="text-caption text-fg-brand font-semibold uppercase tracking-wider">
+                Free Preview Available
+              </p>
+              <p className="text-h2 text-fg">Start Free · First 2 Modules</p>
+              <p className="text-caption text-fg-secondary">
+                No payment required to start. Subscribe when you’re ready to unlock mentor reviews &amp; certification.
               </p>
             </div>
 
-            <Button
-              variant="primary"
-              size="large"
-              className="w-full"
-              loading={enrolling}
-              onClick={handleEnroll}
-            >
-              {user ? 'Enroll Now' : 'Sign in to Enroll'}
-            </Button>
+            <div className="space-y-2.5">
+              <Button
+                variant="primary"
+                size="large"
+                className="w-full"
+                loading={enrolling}
+                onClick={handleStartFree}
+              >
+                {user ? 'Start Free Preview' : 'Register Free to Start'}
+              </Button>
+              <Button
+                variant="secondary"
+                size="medium"
+                className="w-full"
+                disabled={enrolling}
+                onClick={handleUpgradeFull}
+              >
+                Upgrade to Full Cohort
+              </Button>
+            </div>
 
             <ul className="space-y-2.5 pt-3 border-t border-line-subtle text-body-md text-fg-secondary">
               <li className="flex items-center gap-2">

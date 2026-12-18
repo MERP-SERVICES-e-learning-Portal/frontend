@@ -1,26 +1,29 @@
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { HeroSection } from '@/features/public/components/home/HeroSection';
 import { ToolsStripSection } from '@/features/public/components/home/ToolsStripSection';
 import { TracksSection } from '@/features/public/components/home/TracksSection';
 import { MethodologySection } from '@/features/public/components/home/MethodologySection';
 import { Merp500BandSection } from '@/features/public/components/home/Merp500BandSection';
 import { AlumniSection } from '@/features/public/components/home/AlumniSection';
+import { TeamsSection } from '@/features/public/components/home/TeamsSection';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
-import { NewsletterSection } from '@/features/public/components/home/NewsletterSection';
 
 export default function HomePage() {
-  const { data: courses } = usePublishedCourses();
+  const { data: courses = [], isLoading: coursesLoading } = usePublishedCourses();
+  const { data: siteConfig } = useSiteConfig();
+  const sections = siteConfig?.sections;
 
   return (
-    <div className="pb-24">
-      <HeroSection courses={courses} />
-      <ToolsStripSection />
-      <TracksSection courses={courses} />
+    <div>
+      <HeroSection courses={courses} isLoading={coursesLoading} />
+      {(sections?.showToolsStrip ?? true) && <ToolsStripSection />}
+      <TracksSection courses={courses} isLoading={coursesLoading} />
       <MethodologySection />
-      <Merp500BandSection />
+      {(sections?.showMerp500Band ?? true) && <Merp500BandSection />}
       <AlumniSection />
+      {(sections?.showTeamsSection ?? true) && <TeamsSection />}
       <FaqSection />
-      <NewsletterSection />
     </div>
   );
 }

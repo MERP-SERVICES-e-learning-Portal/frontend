@@ -68,6 +68,21 @@ export default function RegisterPage() {
         <Button type="submit" variant="primary" className="w-full" loading={submitting}>
           Create learner account
         </Button>
+        <p className="text-caption text-fg-tertiary text-center leading-relaxed">
+          By creating an account, you agree to our{' '}
+          <Link to="/terms" className="text-fg-secondary hover:text-fg-brand underline">
+            Terms of Use
+          </Link>
+          ,{' '}
+          <Link to="/privacy" className="text-fg-secondary hover:text-fg-brand underline">
+            Privacy Policy
+          </Link>
+          , and{' '}
+          <Link to="/honor-code" className="text-fg-secondary hover:text-fg-brand underline">
+            Academic Honor Code
+          </Link>
+          .
+        </p>
       </form>
       <p className="text-body-md text-fg-secondary text-center">
         Already have an account?{' '}

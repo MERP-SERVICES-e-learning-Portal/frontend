@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -9,10 +9,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { Parallax, Reveal } from '@/components/shared/Motion';
-import type { Course } from '@/lib/api';
+import { Button } from '@/components/ui';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
+import type { Course, SiteConfigData } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
-const DISCIPLINES = [
+const DEFAULT_DISCIPLINES: SiteConfigData['hero']['disciplines'] = [
   {
     label: 'Product Design',
     badge: '6 Modules · Figma Systems',
@@ -36,24 +38,53 @@ const DISCIPLINES = [
   },
 ];
 
-export function HeroSection({ courses }: { courses: Course[] }) {
+export function HeroSection({
+  courses,
+  isLoading = false,
+}: {
+  courses: Course[];
+  isLoading?: boolean;
+}) {
   const navigate = useNavigate();
+  const { data: siteConfig } = useSiteConfig();
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [query, setQuery] = useState('');
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
-  const featured = courses.slice(0, 3);
+  const disciplines =
+    siteConfig?.hero?.disciplines && siteConfig.hero.disciplines.length > 0
+      ? siteConfig.hero.disciplines
+      : DEFAULT_DISCIPLINES;
+  const eyebrow = siteConfig?.hero?.eyebrow ?? 'MERP Design & Engineering Academy';
+
+  // Resolve each discipline slide's pinned course, backfilling any unassigned/archived slots cleanly
+  const featured = useMemo(() => {
+    if (courses.length === 0) return [];
+    const usedIds = new Set<string>();
+    const resolved: Array<Course | undefined> = disciplines.map((d) => {
+      if (!d.courseId) return undefined;
+      const match = courses.find((c) => c.id === d.courseId || c.slug === d.courseId);
+      if (match) usedIds.add(match.id);
+      return match;
+    });
+    const remaining = courses.filter((c) => !usedIds.has(c.id));
+    let remIdx = 0;
+    return resolved
+      .map((item) => item ?? remaining[remIdx++] ?? courses[0])
+      .filter((c): c is Course => Boolean(c));
+  }, [courses, disciplines]);
+
   const currentCourse = featured[activeIdx] ?? courses[0];
-  const currentDiscipline = DISCIPLINES[activeIdx] ?? DISCIPLINES[0];
+  const currentDiscipline = disciplines[activeIdx] ?? disciplines[0];
 
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
-      setActiveIdx((i) => (i + 1) % DISCIPLINES.length);
+      setActiveIdx((i) => (i + 1) % disciplines.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [paused, activeIdx]);
+  }, [paused, activeIdx, disciplines.length]);
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -86,11 +117,11 @@ export function HeroSection({ courses }: { courses: Course[] }) {
         className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand-subtle opacity-60 blur-3xl"
       />
 
-      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
+      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
         {/* Left: Synced Editorial Copy + Course Search */}
         <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
-            MERP Design & Engineering Academy
+            {eyebrow}
           </p>
 
           <h1 className="font-display font-bold text-[32px] leading-[1.1] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
@@ -132,28 +163,22 @@ export function HeroSection({ courses }: { courses: Course[] }) {
             </div>
           </form>
 
-          <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-            <Link
-              to="/courses"
-              className="group inline-flex items-center justify-center gap-2.5 h-11 sm:h-12 px-5 sm:px-6 rounded-xl bg-action-primary text-fg-onbrand font-medium text-label-md sm:text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_rgba(103,19,85,0.24)] hover:bg-action-primary-hover hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_28px_rgba(103,19,85,0.32)] active:translate-y-0 transition-all duration-200"
-            >
-              <span>Explore Career Tracks</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/verify"
-              className="group inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-5 rounded-xl border border-line bg-canvas text-fg font-medium text-label-md sm:text-label-lg shadow-sm hover:border-line-strong hover:bg-surface hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
-            >
-              <ShieldCheck className="w-4 h-4 text-fg-brand" />
-              <span>Verify a Credential</span>
-            </Link>
+          <div className="pt-1 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+              Explore Tracks
+            </Button>
+            <Button to="/verify" variant="secondary" size="large" icon={ShieldCheck} className="w-full sm:w-auto">
+              Verify Credential
+            </Button>
           </div>
         </Reveal>
 
         {/* Right: 3D Layered Interactive Stage */}
         <Parallax speed={-0.08} className="lg:col-span-6">
           <Reveal delay={120}>
-            {currentCourse && (
+            {isLoading && !currentCourse ? (
+              <div className="aspect-[4/3] sm:aspect-[16/11] rounded-2xl border border-line bg-subtle animate-pulse" />
+            ) : currentCourse ? (
               <div className="space-y-4">
                 <div
                   onMouseEnter={() => setPaused(true)}
@@ -162,7 +187,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   className="relative"
                   style={{ perspective: '1200px' }}
                 >
-                  {/* Back Depth Layer */}
                   <div
                     aria-hidden="true"
                     style={{
@@ -171,7 +195,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                     className="hidden sm:block absolute inset-0 rounded-2xl bg-brand-subtle border border-line transition-transform duration-300"
                   />
 
-                  {/* Main 3D Stage */}
                   <div
                     style={{
                       transformStyle: 'preserve-3d',
@@ -183,7 +206,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                     }}
                     className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay will-change-transform"
                   >
-                    {/* Crossfading Ken Burns layers */}
                     {featured.map((course, idx) => (
                       <div
                         key={course.id}
@@ -202,7 +224,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       </div>
                     ))}
 
-                    {/* Specular 3D Light Sheen */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-20 opacity-45 mix-blend-soft-light"
@@ -213,7 +234,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
 
                     <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
 
-                    {/* Top Module Badge */}
                     <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-30">
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-caption">
                         <BookOpen className="w-3.5 h-3.5 text-[#DCC921]" />
@@ -221,7 +241,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       </div>
                     </div>
 
-                    {/* Floating 3D Outcome Chip */}
                     <div
                       key={`outcome-${activeIdx}`}
                       className="hidden sm:flex absolute right-4 top-16 z-30 items-center gap-2 px-3.5 py-2 rounded-xl bg-canvas-blur backdrop-blur-md border border-line shadow-float text-caption text-fg merp-float-slow"
@@ -230,7 +249,6 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                       <span className="font-medium">{currentDiscipline.outcome}</span>
                     </div>
 
-                    {/* Bottom Synced Overlay */}
                     <div className="absolute bottom-0 inset-x-0 z-30 p-4 sm:p-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
                       <div key={`card-${activeIdx}`} className="space-y-1 merp-word-in">
                         <p className="text-[11px] sm:text-caption uppercase tracking-widest text-white/75">
@@ -241,7 +259,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                         </h2>
                       </div>
                       <Link
-                        to={`/courses/${currentCourse.id}`}
+                        to={`/courses/${encodeURIComponent(currentCourse.slug || currentCourse.id)}`}
                         className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white text-[#1A1623] text-label-sm font-semibold hover:bg-white/90 transition-colors shrink-0 shadow-md self-start sm:self-auto"
                       >
                         <span>View Syllabus</span>
@@ -251,8 +269,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   </div>
                 </div>
 
-                {/* Synced Track Selector Pills with Live Progress Bar */}
-                <div className="flex items-center justify-center sm:justify-start gap-2 overflow-x-auto no-scrollbar">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   {featured.map((item, idx) => {
                     const isActive = idx === activeIdx;
                     return (
@@ -261,7 +278,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                         type="button"
                         onClick={() => setActiveIdx(idx)}
                         className={cn(
-                          'relative overflow-hidden px-3.5 py-1.5 rounded-full text-label-sm whitespace-nowrap border transition-all',
+                          'relative overflow-hidden px-3 py-1.5 rounded-full text-caption sm:text-label-sm whitespace-nowrap border transition-all',
                           isActive
                             ? 'bg-brand text-fg-onbrand border-brand font-medium shadow-sm'
                             : 'bg-canvas text-fg-secondary border-line hover:border-line-strong hover:text-fg',
@@ -279,7 +296,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
                   })}
                 </div>
               </div>
-            )}
+            ) : null}
           </Reveal>
         </Parallax>
       </div>

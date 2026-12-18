@@ -1,26 +1,18 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
-import { EmptyState, PageHeader, SearchField } from '@/components/ui';
-import { FALLBACK_COURSES } from '@/data/catalog';
+import { EmptyState, PageSkeleton, SearchField } from '@/components/ui';
+import { PageHeroBanner } from '@/components/shared/PageHeroBanner';
+import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
 import { CourseCard } from '@/features/public/components/CourseCard';
-import { cn } from '@/lib/utils';
 
 export default function CataloguePage() {
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const { data: courses = FALLBACK_COURSES } = usePublishedCourses();
-
-  const categories = useMemo(() => {
-    const set = new Set<string>(['All']);
-    courses.forEach((c) => {
-      if (c.category) set.add(c.category);
-    });
-    return Array.from(set);
-  }, [courses]);
+  const { data: courses = [], isLoading } = usePublishedCourses();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -36,53 +28,56 @@ export default function CataloguePage() {
   }, [courses, search, selectedCategory]);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 space-y-8">
-      <PageHeader
+    <div>
+      <PageHeroBanner
         eyebrow="Course Catalogue"
-        title="Find the right track for your career"
-        description="Structured, mentor-supported courses across UI/UX Design, Software Engineering, Growth, and Media."
+        title="Find the right track for your"
+        accent="career"
+        description="Start any track free. Learn through hands-on studio projects across UI/UX Design, Software Engineering, Growth, and Media."
+        actions={
+          <SearchField
+            value={search}
+            onChange={(val) => setSearch(val)}
+            placeholder="Search courses..."
+            className="w-full sm:w-72"
+          />
+        }
       />
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={cn(
-                'px-3.5 py-1.5 rounded-full text-label-md border transition-colors',
-                selectedCategory === cat
-                  ? 'bg-brand text-fg-onbrand border-brand'
-                  : 'bg-canvas text-fg-secondary border-line hover:bg-subtle',
-              )}
+      <section className="bg-canvas py-14 sm:py-20">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+          <CategoryTabs
+            courses={courses}
+            selected={selectedCategory}
+            onSelect={setSelectedCategory}
+          />
+
+          {isLoading ? (
+            <PageSkeleton />
+          ) : filtered.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title="No matching courses"
+              description="Try clearing your search filter or choosing another category."
+            />
+          ) : (
+            <div
+              key={`${selectedCategory}-${search}`}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
             >
-              {cat}
-            </button>
-          ))}
+              {filtered.map((course, idx) => (
+                <div
+                  key={course.id}
+                  style={{ animationDelay: `${idx * 50}ms` }}
+                  className="merp-card-in"
+                >
+                  <CourseCard course={course} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-
-        <SearchField
-          value={search}
-          onChange={(val) => setSearch(val)}
-          placeholder="Search courses..."
-          className="w-full md:w-72"
-        />
-      </div>
-
-      {filtered.length === 0 ? (
-        <EmptyState
-          icon={BookOpen}
-          title="No matching courses"
-          description="Try clearing your search filter or choosing another category."
-        />
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
-      )}
+      </section>
     </div>
   );
 }

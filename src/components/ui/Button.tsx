@@ -7,29 +7,29 @@ export type ButtonStyle = 'primary' | 'secondary' | 'subtle' | 'highlight' | 'da
 export type ButtonSize = 'large' | 'medium' | 'small';
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap select-none transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-0 active:scale-[0.98] disabled:pointer-events-none disabled:active:scale-100';
+  'group relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap select-none transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:active:scale-100';
 
 const styles: Record<ButtonStyle, string> = {
   primary:
-    'bg-action-primary text-fg-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(0,0,0,0.14)] hover:bg-action-primary-hover hover:-translate-y-px hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_rgba(103,19,85,0.26)] disabled:bg-action-disabled disabled:text-fg-inverse disabled:shadow-none',
+    'bg-action-primary text-fg-onbrand shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_14px_rgba(103,19,85,0.22)] hover:bg-action-primary-hover hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_8px_22px_rgba(103,19,85,0.3)] disabled:bg-action-disabled disabled:text-fg-inverse disabled:shadow-none',
   secondary:
-    'bg-action-secondary text-fg border border-line shadow-sm hover:border-line-strong hover:bg-action-secondary-hover hover:-translate-y-px hover:shadow-md disabled:opacity-40',
+    'bg-action-secondary text-fg border border-line shadow-sm hover:border-line-strong hover:bg-action-secondary-hover hover:-translate-y-0.5 hover:shadow-md disabled:opacity-40',
   subtle:
-    'bg-subtle text-fg hover:bg-action-subtle-hover disabled:opacity-40',
+    'bg-subtle text-fg border border-line hover:bg-action-subtle-hover hover:border-line-strong hover:-translate-y-0.5 disabled:opacity-40',
   highlight:
-    'bg-action-highlight text-fg-onhighlight shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_2px_rgba(0,0,0,0.08)] hover:brightness-95 hover:-translate-y-px hover:shadow-md disabled:opacity-40',
+    'bg-action-highlight text-fg-onhighlight shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_6px_rgba(0,0,0,0.08)] hover:brightness-95 hover:-translate-y-0.5 hover:shadow-md disabled:opacity-40',
   danger:
-    'bg-tint-danger text-fg-danger ring-1 ring-inset ring-current/15 hover:brightness-95 hover:-translate-y-px disabled:opacity-40',
+    'bg-tint-danger text-fg-danger ring-1 ring-inset ring-current/20 hover:brightness-95 hover:-translate-y-0.5 disabled:opacity-40',
   ghost:
-    'bg-transparent text-fg-secondary hover:bg-subtle hover:text-fg disabled:opacity-40',
+    'bg-transparent text-fg border border-line hover:border-line-strong hover:bg-subtle hover:-translate-y-0.5 disabled:opacity-40',
 };
 
 const sizes: Record<ButtonSize, string> = {
-  large: 'h-11 px-5 text-label-lg',
-  medium: 'h-9 px-3.5 text-label-md',
-  small: 'h-8 px-2.5 text-label-sm gap-1.5',
+  large: 'min-h-[44px] sm:min-h-[48px] px-3.5 sm:px-6 py-2 sm:py-2.5 text-label-sm sm:text-label-lg gap-1.5 sm:gap-2.5',
+  medium: 'min-h-[40px] sm:min-h-[42px] px-3.5 sm:px-4 py-2 text-label-sm sm:text-label-md gap-1.5 sm:gap-2',
+  small: 'min-h-[36px] px-3.5 py-1.5 text-label-sm gap-2',
 };
-const iconSize: Record<ButtonSize, number> = { large: 18, medium: 16, small: 14 };
+const iconSize: Record<ButtonSize, number> = { large: 18, medium: 17, small: 15 };
 
 type CommonProps = {
   variant?: ButtonStyle;
@@ -47,21 +47,87 @@ type LinkButtonProps = CommonProps & { to: string; replace?: boolean; onClick?: 
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkButtonProps>(function Button(props, ref) {
   const { variant = 'primary', size = 'medium', icon: Icon, iconRight: IconRight, loading, fullWidth, children, className, ...rest } = props as ButtonProps & { to?: string };
+  const [sweepKey, setSweepKey] = useState(0);
   const cls = cn(base, styles[variant], sizes[size], fullWidth && 'w-full', className);
+  const isLightSweep = variant === 'primary' || variant === 'highlight';
+
+  const triggerSweep = () => {
+    setSweepKey((k) => k + 1);
+  };
+
   const content = (
     <>
-      {loading ? <Loader2 size={iconSize[size]} className="animate-spin" aria-hidden /> : Icon && <Icon size={iconSize[size]} strokeWidth={2} className="transition-transform duration-200 group-hover:scale-105" aria-hidden />}
-      {children}
-      {IconRight && <IconRight size={iconSize[size]} strokeWidth={2} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />}
+      {sweepKey > 0 && (
+        <span
+          key={sweepKey}
+          aria-hidden="true"
+          className={cn('pointer-events-none absolute inset-0', isLightSweep ? 'merp-btn-loader' : 'merp-btn-loader-dark')}
+        />
+      )}
+      {loading && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer"
+        />
+      )}
+      <span className="relative z-10 inline-flex items-center justify-center gap-2">
+        {loading ? (
+          <Loader2 size={iconSize[size]} className="animate-spin shrink-0" aria-hidden />
+        ) : (
+          Icon && (
+            <Icon
+              size={iconSize[size]}
+              strokeWidth={1.9}
+              className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+              aria-hidden
+            />
+          )
+        )}
+        <span>{children}</span>
+        {IconRight && (
+          <IconRight
+            size={iconSize[size]}
+            strokeWidth={1.9}
+            className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        )}
+      </span>
     </>
   );
   if ('to' in props && props.to) {
     const { to, replace, onClick } = props as LinkButtonProps;
-    return <Link to={to} replace={replace} onClick={onClick} className={cls} data-ds="Button" aria-label={(props as LinkButtonProps)['aria-label']}>{content}</Link>;
+    return (
+      <Link
+        to={to}
+        replace={replace}
+        onClick={() => {
+          triggerSweep();
+          onClick?.();
+        }}
+        className={cls}
+        data-ds="Button"
+        aria-label={(props as LinkButtonProps)['aria-label']}
+      >
+        {content}
+      </Link>
+    );
   }
-  const { to: _to, ...buttonRest } = rest as ButtonProps & { to?: string };
+  const { to: _to, onClick: btnOnClick, ...buttonRest } = rest as ButtonProps & { to?: string };
   return (
-    <button ref={ref} type="button" {...buttonRest} className={cn(cls, loading && 'pointer-events-none')} aria-disabled={loading || undefined} data-ds="Button" aria-busy={loading || undefined}>
+    <button
+      ref={ref}
+      type="button"
+      {...buttonRest}
+      onClick={(e) => {
+        triggerSweep();
+        btnOnClick?.(e);
+      }}
+      className={cn(cls, loading && 'pointer-events-none')}
+      aria-disabled={loading || undefined}
+      data-ds="Button"
+      aria-busy={loading || undefined}
+    >
       {content}
     </button>
   );
@@ -72,7 +138,7 @@ const ibStyles: Record<IconButtonStyle, string> = {
   primary: 'bg-action-primary text-fg-onbrand shadow-sm hover:bg-action-primary-hover hover:-translate-y-px hover:shadow-md',
   floating: 'bg-raised text-fg border border-line shadow-float hover:border-line-strong hover:bg-surface hover:-translate-y-px',
   subtle: 'bg-canvas text-fg border border-line shadow-sm hover:border-line-strong hover:bg-surface',
-  ghost: 'bg-transparent text-fg-secondary hover:bg-subtle hover:text-fg',
+  ghost: 'bg-transparent text-fg border border-line hover:border-line-strong hover:bg-subtle hover:-translate-y-px',
 };
 const ibSizes: Record<ButtonSize, [string, number]> = { large: ['h-11 w-11', 20], medium: ['h-9 w-9', 18], small: ['h-8 w-8', 16] };
 

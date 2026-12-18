@@ -25,6 +25,11 @@ export default function StudentDashboardPage() {
   if (isLoading) return <PageSkeleton />;
 
   const enrollments = data?.enrollments ?? [];
+  const averageProgress =
+    enrollments.length > 0
+      ? enrollments.reduce((sum, e) => sum + (e.progressPercent ?? 0), 0) / enrollments.length
+      : 0;
+  const certificatesEarned = enrollments.filter((e) => Boolean(e.certificate)).length;
 
   return (
     <div className="space-y-8">
@@ -44,25 +49,25 @@ export default function StudentDashboardPage() {
           icon={BookOpen}
           accent="brand"
           label="Active Courses"
-          value={String(data?.activeEnrollments ?? enrollments.length)}
+          value={String(data?.activeEnrollmentsCount ?? enrollments.length)}
         />
         <StatCard
           icon={TrendingUp}
           accent="blue"
           label="Average Progress"
-          value={`${Math.round(data?.averageProgress ?? 0)}%`}
+          value={`${Math.round(averageProgress)}%`}
         />
         <StatCard
           icon={CheckCircle2}
           accent="green"
           label="Completed"
-          value={String(data?.completedCourses ?? 0)}
+          value={String(data?.completedCount ?? 0)}
         />
         <StatCard
           icon={Award}
           accent="yellow"
           label="Certificates"
-          value={String(data?.certificatesEarned ?? 0)}
+          value={String(certificatesEarned)}
         />
       </div>
 

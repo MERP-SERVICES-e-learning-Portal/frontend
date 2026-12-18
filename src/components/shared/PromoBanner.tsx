@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, X } from 'lucide-react';
-import { ACTIVE_PROMO } from '@/data/promotions';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 
 export function PromoBanner({
   visible,
@@ -9,7 +9,11 @@ export function PromoBanner({
   visible: boolean;
   onDismiss: () => void;
 }) {
-  if (!ACTIVE_PROMO.enabled || !visible) return null;
+  const { data: siteConfig } = useSiteConfig();
+  const promo = siteConfig?.promo;
+  const showSection = siteConfig?.sections?.showPromoBanner ?? true;
+
+  if (!showSection || !promo?.enabled || !visible) return null;
 
   return (
     <div className="bg-[#24101F] text-white border-b border-white/10">
@@ -17,24 +21,24 @@ export function PromoBanner({
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCC921] text-[#211B29] text-[11px] font-bold uppercase tracking-wider shrink-0">
             <Sparkles className="w-3 h-3" />
-            {ACTIVE_PROMO.badge}
+            {promo.badge}
           </span>
-          <p className="truncate text-white/90">{ACTIVE_PROMO.message}</p>
+          <p className="truncate text-white/90">{promo.message}</p>
           <Link
-            to={ACTIVE_PROMO.ctaTo}
+            to={promo.ctaHref || '/merp500'}
             className="hidden sm:inline-flex items-center gap-1 text-[#FFCCF4] font-semibold hover:underline shrink-0"
           >
-            <span>{ACTIVE_PROMO.ctaLabel}</span>
+            <span>{promo.ctaLabel}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            to={ACTIVE_PROMO.ctaTo}
+            to={promo.ctaHref || '/merp500'}
             className="sm:hidden inline-flex items-center gap-1 text-[#FFCCF4] font-semibold hover:underline"
           >
-            <span>{ACTIVE_PROMO.ctaLabel}</span>
+            <span>{promo.ctaLabel}</span>
           </Link>
           <button
             type="button"

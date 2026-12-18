@@ -2,7 +2,12 @@ export function cn(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(' ');
 }
 
-export const uid = (prefix = 'id') => `${prefix}_${Math.random().toString(36).slice(2, 9)}`;
+export function uid(prefix = 'id'): string {
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${prefix}_${hex}`;
+}
 
 export const safeStorage = {
   get(key: string) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -11,3 +16,5 @@ export const safeStorage = {
 };
 
 export * from './format.ts';
+export * from './query.ts';
+export * from './csv.ts';

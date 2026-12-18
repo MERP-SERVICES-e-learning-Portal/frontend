@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, CheckCircle2, PlayCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Lock, PlayCircle } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, PageSkeleton, ProgressBar, useToast } from '@/components/ui';
-import { coursesApi, studentApi, type CourseLesson } from '@/lib/api';
+import { commerceApi, coursesApi, studentApi, type CourseLesson } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 export default function CoursePlayerPage() {
@@ -26,6 +26,24 @@ export default function CoursePlayerPage() {
   const enrollment = enrollments.find((e) => e.courseId === courseId);
   const modules = course?.modules ?? [];
   const activeLesson = selectedLesson ?? modules[0]?.lessons?.[0] ?? null;
+  const activeModuleIdx = Math.max(
+    0,
+    modules.findIndex((m) => m.lessons.some((l) => l.id === activeLesson?.id)),
+  );
+  const isLockedModule = !enrollment && activeModuleIdx >= 2;
+
+  const handleUpgrade = async () => {
+    try {
+      const checkout = await commerceApi.checkout({ courseId });
+      if (checkout.authorizationUrl) {
+        window.location.href = checkout.authorizationUrl;
+        return;
+      }
+      toast('Cohort subscription activated.', 'success');
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Unable to start checkout.', 'danger');
+    }
+  };
 
   const { data: playback } = useQuery({
     queryKey: ['lesson-playback', activeLesson?.id],
@@ -85,13 +103,30 @@ export default function CoursePlayerPage() {
             {activeLesson ? (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Badge tone="brand">{activeLesson.type}</Badge>
-                  {activeLesson.durationMinutes && (
-                    <span className="text-caption text-fg-tertiary">{activeLesson.durationMinutes} min</span>
+                  <Badge tone="brand">{activeLesson.type ?? 'LESSON'}</Badge>
+                  {activeLesson.durationSeconds > 0 && (
+                    <span className="text-caption text-fg-tertiary">
+                      {Math.max(1, Math.round(activeLesson.durationSeconds / 60))} min
+                    </span>
                   )}
                 </div>
                 <h2 className="text-h2 text-fg">{activeLesson.title}</h2>
-                {playback?.url ? (
+                {isLockedModule ? (
+                  <div className="w-full rounded-xl border border-line bg-surface p-8 text-center space-y-4">
+                    <div className="w-11 h-11 rounded-full bg-brand-subtle text-fg-brand flex items-center justify-center mx-auto">
+                      <Lock className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1.5 max-w-[420px] mx-auto">
+                      <h3 className="text-h3 text-fg">Subscribe to continue past Module 2</h3>
+                      <p className="text-body-md text-fg-secondary">
+                        You’ve reached the end of the free 2-module preview. Upgrade to unlock all remaining modules, mentor critiques, and your verified certificate.
+                      </p>
+                    </div>
+                    <Button variant="primary" onClick={handleUpgrade}>
+                      Subscribe to Continue
+                    </Button>
+                  </div>
+                ) : playback?.url ? (
                   <video
                     key={playback.url}
                     controls
@@ -130,10 +165,15 @@ export default function CoursePlayerPage() {
             {modules.length === 0 ? (
               <p className="text-body-md text-fg-secondary">No modules available.</p>
             ) : (
-              <div className="space-y-4">
-                {modules.map((mod) => (
+                <div className="space-y-4">
+                {modules.map((mod, modIdx) => (
                   <div key={mod.id} className="space-y-1.5">
-                    <p className="text-label-sm uppercase tracking-wider text-fg-tertiary">{mod.title}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-label-sm uppercase tracking-wider text-fg-tertiary">{mod.title}</p>
+                      {!enrollment && modIdx >= 2 && (
+                        <Lock className="w-3.5 h-3.5 text-fg-tertiary shrink-0" />
+                      )}
+                    </div>
                     <ul className="space-y-1">
                       {mod.lessons.map((lesson) => {
                         const isActive = activeLesson?.id === lesson.id;
