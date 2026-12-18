@@ -269,8 +269,15 @@ export const coursesApi = {
     });
   },
 
-  getLessonPlayback(lessonId: string): Promise<{ url: string; mimeType?: string }> {
-    return apiRequest<{ url: string; mimeType?: string }>(
+  getLessonPlayback(
+    lessonId: string,
+  ): Promise<{
+    url: string | null;
+    hlsManifestUrl?: string | null;
+    vttUrl?: string | null;
+    status?: string;
+  }> {
+    return apiRequest(
       `/courses/lessons/${encodeURIComponent(lessonId)}/playback`,
     );
   },
@@ -344,19 +351,28 @@ export const studentApi = {
 
 export const assessmentsApi = {
   listByCourse(courseId: string): Promise<Assessment[]> {
-    return apiRequest<Assessment[]>(`/assessments/courses/${encodeURIComponent(courseId)}`);
+    return apiRequest<Assessment[]>(
+      `/assessments/courses/${encodeURIComponent(courseId)}/student`,
+    );
   },
 
   submit(
     assessmentId: string,
     enrollmentId: string,
-    payload: { contentText?: string; submissionUrl?: string },
-  ): Promise<{ id: string; status: string }> {
-    return apiRequest<{ id: string; status: string }>(
+    payload: {
+      answers?: Record<string, string>;
+      contentText?: string;
+      submissionUrl?: string;
+    },
+  ): Promise<{ id?: string; status?: string }> {
+    const answers: Record<string, string> = payload.answers ? { ...payload.answers } : {};
+    if (payload.submissionUrl) answers.submissionUrl = payload.submissionUrl;
+    if (payload.contentText) answers.contentText = payload.contentText;
+    return apiRequest<{ id?: string; status?: string }>(
       `/assessments/${encodeURIComponent(assessmentId)}/enrollments/${encodeURIComponent(enrollmentId)}/submit`,
       {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ answers }),
       },
     );
   },

@@ -9,6 +9,7 @@ const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:14000';
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  cacheDir: isDocker ? '/tmp/.vite' : 'node_modules/.vite',
   server: {
     host: isDocker ? '0.0.0.0' : 'localhost',
     port,
@@ -16,14 +17,18 @@ export default defineConfig({
     watch: {
       usePolling: isDocker || process.env.VITE_USE_POLLING === 'true',
       interval: 150,
+      ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**'],
     },
     hmr: {
-      clientPort: port,
+      host: process.env.VITE_HMR_HOST || 'localhost',
+      port,
+      clientPort: Number(process.env.VITE_HMR_CLIENT_PORT || port),
     },
     proxy: {
       '/api': {
         target: proxyTarget,
         changeOrigin: true,
+        ws: true,
       },
     },
   },
