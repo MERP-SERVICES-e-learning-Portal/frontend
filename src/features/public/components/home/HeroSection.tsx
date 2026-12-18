@@ -160,12 +160,12 @@ export function HeroSection({ courses }: { courses: Course[] }) {
             </div>
           </form>
 
-          <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <div className="pt-1 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Explore Career Tracks
+              Explore Tracks
             </Button>
             <Button to="/verify" variant="secondary" size="large" icon={ShieldCheck} className="w-full sm:w-auto">
-              Verify a Credential
+              Verify Credential
             </Button>
           </div>
         </Reveal>

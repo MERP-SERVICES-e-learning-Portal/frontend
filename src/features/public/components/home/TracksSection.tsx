@@ -78,7 +78,7 @@ export function TracksSection({ courses }: { courses: Course[] }) {
                 loading="lazy"
               />
             </div>
-            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <Button to="/register" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
                 Start for Free
               </Button>

@@ -69,9 +69,9 @@ export function TeamsSection() {
             />
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Button to="/contact" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Request Team Training
+              Team Training
             </Button>
             <Button to="/verify" variant="ghost" size="large" className="w-full sm:w-auto">
               Verify Credentials

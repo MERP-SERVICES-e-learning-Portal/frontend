@@ -28,12 +28,12 @@ export function MethodologySection() {
               loading="lazy"
             />
           </div>
-          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Explore Curriculum
+              Explore Tracks
             </Button>
             <Button to="/verify" variant="ghost" size="large" className="w-full sm:w-auto">
-              Verify a Certificate
+              Verify Certificate
             </Button>
           </div>
         </Reveal>

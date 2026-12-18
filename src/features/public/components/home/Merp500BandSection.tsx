@@ -47,12 +47,100 @@ export function Merp500BandSection() {
     return () => window.clearInterval(timer);
   }, [paused, activeWeek]);
 
+  const roadmapCard = (
+    <Reveal delay={100}>
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 backdrop-blur-sm overflow-hidden shadow-overlay"
+      >
+        <div className="px-5 sm:px-7 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 bg-white/[0.02]">
+          <span className="text-caption uppercase tracking-widest text-white/60 font-medium">
+            Sprint Roadmap
+          </span>
+          <div className="flex items-center gap-1.5">
+            {SPRINT_WEEKS.map((w, idx) => (
+              <button
+                key={w.id}
+                type="button"
+                onClick={() => setActiveWeek(idx)}
+                aria-label={`Select ${w.label}`}
+                className={cn(
+                  'h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                  idx === activeWeek ? 'w-6 bg-[#DCC921]' : 'w-2 bg-white/25 hover:bg-white/45',
+                )}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="divide-y divide-white/10">
+          {SPRINT_WEEKS.map((item, idx) => {
+            const isActive = idx === activeWeek;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveWeek(idx)}
+                className={cn(
+                  'w-full text-left px-5 sm:px-7 py-5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-start gap-4 sm:gap-6 relative',
+                  isActive ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03] opacity-80 hover:opacity-100',
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute left-0 top-0 bottom-0 w-[3px] bg-[#DCC921] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top',
+                    isActive ? 'scale-y-100' : 'scale-y-0',
+                  )}
+                />
+
+                <span
+                  className={cn(
+                    'font-mono text-label-md pt-0.5 shrink-0 transition-colors duration-300',
+                    isActive ? 'text-[#DCC921] font-semibold' : 'text-white/45',
+                  )}
+                >
+                  {item.label}
+                </span>
+
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <h3 className="font-display font-semibold text-h3 text-white">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-body-md text-white/75 leading-relaxed">
+                    {item.detail}
+                  </p>
+
+                  <div
+                    className={cn(
+                      'grid transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                      isActive ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0 pt-0',
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-caption text-[#FFCCF4] font-medium">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#DCC921] shrink-0" />
+                        <span>Outcome: {item.deliverable}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </Reveal>
+  );
+
   return (
     <section className="bg-[#24101F] text-white border-b border-white/10 py-12 sm:py-24 lg:py-32 relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-40" />
 
       <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-        {/* Left: Editorial Narrative */}
+        {/* Left: Editorial Narrative (+ Mobile Sprint Roadmap before buttons) */}
         <Reveal className="lg:col-span-5 space-y-6">
           <p className="text-caption uppercase tracking-[0.22em] text-[#DCC921] font-semibold">
             MERP 500 Initiative
@@ -66,9 +154,11 @@ export function Merp500BandSection() {
             An accelerated cohort built to take committed learners from fundamentals to portfolio-ready execution alongside practicing mentors.
           </p>
 
-          <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+          <div className="lg:hidden">{roadmapCard}</div>
+
+          <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Apply for MERP 500
+              Join MERP 500
             </Button>
             <Button
               to="/courses"
@@ -81,94 +171,8 @@ export function Merp500BandSection() {
           </div>
         </Reveal>
 
-        {/* Right: Calm, Smooth 4-Week Sprint Roadmap */}
-        <div className="lg:col-span-7">
-          <Reveal delay={100}>
-            <div
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
-              className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 backdrop-blur-sm overflow-hidden shadow-overlay"
-            >
-              <div className="px-5 sm:px-7 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 bg-white/[0.02]">
-                <span className="text-caption uppercase tracking-widest text-white/60 font-medium">
-                  Sprint Roadmap
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {SPRINT_WEEKS.map((w, idx) => (
-                    <button
-                      key={w.id}
-                      type="button"
-                      onClick={() => setActiveWeek(idx)}
-                      aria-label={`Select ${w.label}`}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                        idx === activeWeek ? 'w-6 bg-[#DCC921]' : 'w-2 bg-white/25 hover:bg-white/45',
-                      )}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div className="divide-y divide-white/10">
-                {SPRINT_WEEKS.map((item, idx) => {
-                  const isActive = idx === activeWeek;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveWeek(idx)}
-                      className={cn(
-                        'w-full text-left px-5 sm:px-7 py-5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-start gap-4 sm:gap-6 relative',
-                        isActive ? 'bg-white/[0.06]' : 'hover:bg-white/[0.03] opacity-80 hover:opacity-100',
-                      )}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'absolute left-0 top-0 bottom-0 w-[3px] bg-[#DCC921] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top',
-                          isActive ? 'scale-y-100' : 'scale-y-0',
-                        )}
-                      />
-
-                      <span
-                        className={cn(
-                          'font-mono text-label-md pt-0.5 shrink-0 transition-colors duration-300',
-                          isActive ? 'text-[#DCC921] font-semibold' : 'text-white/45',
-                        )}
-                      >
-                        {item.label}
-                      </span>
-
-                      <div className="min-w-0 flex-1 space-y-1.5">
-                        <h3 className="font-display font-semibold text-h3 text-white">
-                          {item.title}
-                        </h3>
-
-                        <p className="text-body-md text-white/75 leading-relaxed">
-                          {item.detail}
-                        </p>
-
-                        <div
-                          className={cn(
-                            'grid transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                            isActive ? 'grid-rows-[1fr] opacity-100 pt-2' : 'grid-rows-[0fr] opacity-0 pt-0',
-                          )}
-                        >
-                          <div className="overflow-hidden">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-caption text-[#FFCCF4] font-medium">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#DCC921] shrink-0" />
-                              <span>Outcome: {item.deliverable}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        {/* Right: Desktop 4-Week Sprint Roadmap */}
+        <div className="hidden lg:block lg:col-span-7">{roadmapCard}</div>
       </div>
     </section>
   );

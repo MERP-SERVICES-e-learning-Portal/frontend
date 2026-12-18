@@ -344,15 +344,15 @@ export default function PublicLayout() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Button to="/register" variant="highlight" size="medium" iconRight={ArrowUpRight}>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
+              <Button to="/register" variant="highlight" size="medium" iconRight={ArrowUpRight} className="w-full sm:w-auto">
                 Start for Free
               </Button>
               <Button
                 to="/courses"
                 variant="ghost"
                 size="medium"
-                className="!text-white !border-white/20 hover:!bg-white/10 hover:!border-white/35"
+                className="w-full sm:w-auto !text-white !border-white/20 hover:!bg-white/10 hover:!border-white/35"
               >
                 Explore Tracks
               </Button>
