@@ -1,30 +1,43 @@
+import { Avatar } from '@/components/ui';
 import { TESTIMONIALS } from '@/data/catalog';
 import { Reveal } from '@/components/shared/Motion';
 
 export function AlumniSection() {
   return (
-    <section className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-24 space-y-8">
-      <div className="space-y-1.5 border-b border-line pb-6">
-        <p className="text-caption uppercase tracking-widest text-fg-brand">Alumni</p>
-        <h2 className="font-display text-h1 text-fg">Outcomes from past cohorts</h2>
-      </div>
+    <section className="bg-canvas border-b border-line py-24 sm:py-32">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-14">
+        <div className="max-w-[560px] space-y-3">
+          <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
+            Student Stories
+          </p>
+          <h2 className="font-display font-bold text-display-lg sm:text-[42px] sm:leading-[1.1] tracking-[-0.025em] text-fg">
+            Hear from graduates who{' '}
+            <span className="font-serif italic font-normal text-fg-brand">started</span>{' '}
+            right here.
+          </h2>
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {TESTIMONIALS.map((item, idx) => (
-          <Reveal key={item.name} delay={idx * 80}>
-            <figure
-              className="h-full rounded-xl border border-line bg-canvas p-6 flex flex-col justify-between gap-6"
-            >
-              <blockquote className="text-body-md text-fg-secondary leading-relaxed">
-                “{item.quote}”
-              </blockquote>
-              <figcaption className="pt-4 border-t border-line-subtle">
-                <p className="text-title-md text-fg">{item.name}</p>
-                <p className="text-caption text-fg-tertiary">{item.role}</p>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {TESTIMONIALS.map((item, idx) => (
+            <Reveal key={item.name} delay={idx * 80}>
+              <figure className="h-full rounded-2xl bg-surface p-7 sm:p-8 flex flex-col justify-between gap-8">
+                <blockquote className="text-body-lg text-fg leading-[1.7]">
+                  “{item.quote}”
+                </blockquote>
+
+                <figcaption className="flex items-center gap-3.5 pt-5 border-t border-line-subtle">
+                  <Avatar name={item.name} size={42} accent="brand" />
+                  <div className="min-w-0">
+                    <p className="text-title-md font-semibold text-fg truncate">{item.name}</p>
+                    <p className="text-caption text-fg-secondary truncate">
+                      {item.role} · {item.track}
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

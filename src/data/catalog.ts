@@ -142,22 +142,22 @@ export const FAQ_ITEMS = [
   {
     question: 'What makes MERP Academy different from self-paced video platforms?',
     answer:
-      'Every MERP Academy track pairs structured weekly milestones with hands-on studio projects, mentor code/design reviews, and verified completion certificates backed by our assessment engine.',
+      'Every course pairs structured weekly lessons with real hands-on projects and direct feedback from practicing designers and engineers—so you build confidence as you learn.',
   },
   {
     question: 'How do cohorts and the MERP 500 initiative work?',
     answer:
-      'MERP 500 runs intensive 4-week accelerated cohorts designed to train 500 job-ready professionals across design and engineering with real-world capstone deliverables.',
+      'MERP 500 runs focused 4-week cohorts designed to train 500 new designers and developers with practical projects and mentor support.',
   },
   {
     question: 'Are certificates verifiable by employers?',
     answer:
-      'Yes. Every graduate receives a cryptographically hashed certificate that employers can verify instantaneously on our public /verify portal.',
+      'Yes. Every graduate receives an official completion certificate that employers and clients can verify anytime on our verification page.',
   },
   {
     question: 'What payment methods are supported?',
     answer:
-      'Enrollments are processed securely via Paystack with instant portal access upon payment confirmation.',
+      'You can start your first modules for free, and when you are ready to continue, payments are processed securely through Paystack with instant access.',
   },
 ];
 
@@ -165,19 +165,22 @@ export const TESTIMONIALS = [
   {
     name: 'Collins Nweke',
     role: 'Product Designer',
+    track: 'UI/UX Product Design',
     quote:
       'The curriculum pushed us beyond watching tutorials—every unit ended with a real design critique that sharpened my product thinking.',
   },
   {
     name: 'Emmanuella Adeyemi',
     role: 'Brand & Visual Designer',
+    track: 'Brand & Graphics Design',
     quote:
-      'Before MERP Academy my workflow was unstructured. The mentors gave actionable feedback every week until I shipped my portfolio.',
+      'Before MERP Academy my workflow was unstructured. The mentors gave actionable feedback every week until I completed my portfolio.',
   },
   {
     name: 'Oreoluwa Balogun',
     role: 'Graphics & Motion Specialist',
+    track: 'Digital Arts & Motion',
     quote:
-      'Hands-on briefs and a supportive peer cohort gave me the confidence to take on paid client projects immediately after graduation.',
+      'Hands-on projects and a supportive peer community gave me the confidence to take on paid client work right after finishing.',
   },
 ];
