@@ -10,13 +10,13 @@ const EFFECTIVE_DATE = 'December 1, 2026';
 const TERMS_HIGHLIGHTS = [
   'You retain 100% ownership of the original portfolios, Figma files, and code repositories you build during cohorts.',
   'Accounts are single-learner licenses—credential sharing or submitting someone else’s work is prohibited.',
-  'Selected tracks include 2 free preview modules; paid cohort seats are processed securely via Paystack.',
+  'Selected tracks include 2 free preview modules; paid cohort seats are processed through our secure Payment Portal.',
   'Completed tracks award tamper-proof certificates verifiable by employers at /verify.',
 ];
 
 const TERMS_CHANGELOG: LegalChangelogEntry[] = [
   { version: 'v2.2', date: 'Dec 1, 2026', summary: 'Added DMCA/IP notice procedure, Force Majeure, Export Controls, and B2B seat governance clauses.' },
-  { version: 'v2.0', date: 'Sep 15, 2026', summary: 'Updated Paystack billing terms, 2-module free preview rules, and MERP 500 sprint terms.' },
+  { version: 'v2.0', date: 'Sep 15, 2026', summary: 'Updated Payment Portal billing terms, 2-module free preview rules, and MERP 500 sprint terms.' },
 ];
 
 const TERMS_SECTIONS: LegalSection[] = [
@@ -29,7 +29,7 @@ const TERMS_SECTIONS: LegalSection[] = [
           These Terms of Use (&ldquo;Terms&rdquo;) constitute a legally binding contract between you (&ldquo;Learner,&rdquo; &ldquo;User,&rdquo; or &ldquo;you&rdquo;) and <strong className="text-fg">MERP Design Academy Ltd.</strong> (&ldquo;MERP Academy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). They govern your access to and use of our public website, learner portal (<code className="text-fg">/app</code>), career tracks, MERP 500 sprint cohorts, live mentor critiques, assessments, and credential verification registry (collectively, the &ldquo;Services&rdquo;).
         </p>
         <p>
-          <strong className="text-fg">1.1 Incorporation by Reference:</strong> By creating an account, enrolling in a free module, submitting coursework, or completing payment via Paystack or enterprise invoice, you acknowledge that you have read, understood, and agreed to be bound by these Terms, our{' '}
+          <strong className="text-fg">1.1 Incorporation by Reference:</strong> By creating an account, enrolling in a free module, submitting coursework, or completing payment through our Payment Portal or an authorized corporate invoice, you acknowledge that you have read, understood, and agreed to be bound by these Terms, our{' '}
           <Link to="/privacy" className="text-fg-brand hover:underline font-medium">Privacy Policy</Link>,{' '}
           <Link to="/refunds" className="text-fg-brand hover:underline font-medium">Refund &amp; Cancellation Policy</Link>,{' '}
           <Link to="/cookies" className="text-fg-brand hover:underline font-medium">Cookie Policy</Link>, and{' '}
@@ -57,14 +57,14 @@ const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     id: 'programs-billing',
-    title: 'Free Preview Modules, Paid Cohorts & Paystack Billing',
+    title: 'Free Preview Modules, Paid Cohorts & Payment Portal',
     content: (
       <>
         <p>
           <strong className="text-fg">3.1 Free Preview Access:</strong> Selected career tracks provide complimentary access to the first two foundational modules so prospective learners can evaluate curriculum depth and studio workflow prior to payment. Free previews do not include live mentor rubric grading or verified completion certificates.
         </p>
         <p>
-          <strong className="text-fg">3.2 Tuition &amp; Payment Processing:</strong> Full cohort enrollment, MERP 500 sprint seats, and mentor critique access require payment of the stated tuition in Nigerian Naira (NGN) or another supported currency displayed at checkout. Payments are processed securely through <strong className="text-fg">Paystack</strong> or an authorized corporate invoice.
+          <strong className="text-fg">3.2 Tuition &amp; Supported Payment Rails:</strong> Full cohort enrollment, MERP 500 sprint seats, and mentor critique access require payment of the stated tuition in Nigerian Naira (NGN) or another supported currency displayed at checkout. Payments are processed through our secure <strong className="text-fg">MERP Payment Portal</strong> via authorized payment providers (such as Paystack, international card networks, instant bank transfers, or approved corporate invoices).
         </p>
         <p>
           <strong className="text-fg">3.3 Taxes, Fees &amp; Receipts:</strong> Applicable value-added taxes or payment-channel fees are disclosed prior to payment confirmation. Official payment receipts and transaction references are accessible inside your learner portal under <code className="text-fg">Orders</code>.
@@ -148,7 +148,7 @@ const TERMS_SECTIONS: LegalSection[] = [
       <ul className="list-disc pl-5 space-y-2">
         <li><strong className="text-fg">Professional Conduct:</strong> Treat mentors, staff, and fellow learners with respect during live critiques, cohort channels, and support interactions.</li>
         <li><strong className="text-fg">Platform Integrity:</strong> Do not upload malicious code, probe APIs without authorization, bypass access controls, or automate scraping of course content.</li>
-        <li><strong className="text-fg">Export &amp; Sanctions Compliance:</strong> You represent that you are not located in, or a resident of, any jurisdiction subject to comprehensive trade sanctions prohibiting access to digital education or Paystack payment rails.</li>
+        <li><strong className="text-fg">Export &amp; Sanctions Compliance:</strong> You represent that you are not located in, or a resident of, any jurisdiction subject to comprehensive trade sanctions prohibiting access to digital education or authorized payment networks.</li>
       </ul>
     ),
   },
@@ -202,7 +202,7 @@ const TERMS_SECTIONS: LegalSection[] = [
 
 const PRIVACY_HIGHLIGHTS = [
   'We never sell or rent learner data to advertisers or third-party data brokers.',
-  'Card numbers and CVVs are handled directly by Paystack (PCI-DSS Level 1) and never stored on MERP servers.',
+  'Card numbers and CVVs are handled directly by PCI-DSS Level 1 payment processors and never stored on MERP servers.',
   'Employers only see your name, track, issue date, and hash validity when verifying a certificate.',
   'You can request access, export, correction, or deletion of your personal data at any time.',
 ];
@@ -234,7 +234,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           <strong className="text-fg">Learning &amp; Assessment Telemetry:</strong> Enrolled tracks, module completion timestamps, quiz/rubric scores, project submission links, mentor critique notes, and issued certificate hashes.
         </li>
         <li>
-          <strong className="text-fg">Financial &amp; Transaction Metadata:</strong> Paystack transaction references, payment status, tuition amount, currency, and invoice details. <strong className="text-fg">We never collect or store full debit/credit card numbers or CVVs</strong>; card entry occurs directly on Paystack&apos;s PCI-DSS Level 1 infrastructure.
+          <strong className="text-fg">Financial &amp; Transaction Metadata:</strong> Payment gateway transaction references, payment status, tuition amount, currency, and invoice details. <strong className="text-fg">We never collect or store full debit/credit card numbers or CVVs</strong>; card entry occurs directly on our authorized payment processors&apos; PCI-DSS Level 1 infrastructure.
         </li>
         <li>
           <strong className="text-fg">Support &amp; Communications:</strong> Messages submitted via our Admissions form, live concierge chat, or email dispatches.
@@ -251,7 +251,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     content: (
       <ul className="list-disc pl-5 space-y-2.5">
         <li>
-          <strong className="text-fg">Performance of Contract:</strong> Creating your account, delivering modules, conducting mentor critiques, processing tuition via Paystack, and issuing earned certificates.
+          <strong className="text-fg">Performance of Contract:</strong> Creating your account, delivering modules, conducting mentor critiques, processing tuition through our Payment Portal, and issuing earned certificates.
         </li>
         <li>
           <strong className="text-fg">Legitimate Interests:</strong> Preventing account sharing and payment fraud, maintaining platform uptime, improving curriculum UX, and allowing employers to validate credential authenticity.
@@ -284,7 +284,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           We never sell or rent learner personal data. We disclose data only to vetted sub-processors bound by written data-processing and confidentiality agreements:
         </p>
         <ul className="list-disc pl-5 space-y-2">
-          <li><strong className="text-fg">Paystack:</strong> Tuition checkout, payment verification, and refund execution.</li>
+          <li><strong className="text-fg">Payment Processors:</strong> Authorized payment gateways (such as Paystack, card networks, and bank-transfer rails) for tuition checkout, verification, and refund execution.</li>
           <li><strong className="text-fg">Cloud &amp; Database Hosting:</strong> Encrypted application hosting, object storage for course media, and relational database persistence.</li>
           <li><strong className="text-fg">Transactional Email &amp; Live Support:</strong> Enrollment confirmations, password resets, and admissions support routing.</li>
         </ul>
@@ -314,7 +314,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
               <td className="py-3 px-4">Portal access &amp; alumni portfolio continuity</td>
             </tr>
             <tr>
-              <td className="py-3 px-4 font-medium text-fg">Paystack Billing &amp; Invoices</td>
+              <td className="py-3 px-4 font-medium text-fg">Billing References &amp; Invoices</td>
               <td className="py-3 px-4">7 years from transaction</td>
               <td className="py-3 px-4">Statutory accounting &amp; tax compliance</td>
             </tr>
@@ -385,7 +385,7 @@ const REFUND_HIGHLIGHTS = [
   'Preview the first 2 modules of eligible tracks completely free before paying tuition.',
   'Full 100% refund within 7 calendar days of payment if you have not accessed Module 3 or submitted a capstone.',
   'MERP cancels or reschedules an intake? Choose a 100% refund or free transfer to the next cohort.',
-  'Approved refunds are returned via Paystack within 5–10 business days depending on your bank.',
+  'Approved refunds are returned to your original payment method within 5–10 business days depending on your bank.',
 ];
 
 const REFUND_CHANGELOG: LegalChangelogEntry[] = [
@@ -419,7 +419,7 @@ const REFUND_SECTIONS: LegalSection[] = [
             <tr>
               <td className="py-3 px-4 font-medium text-fg">Standard Cohort Enrollment</td>
               <td className="py-3 px-4">Within 7 days of payment &amp; before Module 3</td>
-              <td className="py-3 px-4">100% full refund to original Paystack method</td>
+              <td className="py-3 px-4">100% full refund to original payment method</td>
             </tr>
             <tr>
               <td className="py-3 px-4 font-medium text-fg">MERP 500 Intensive Sprint</td>
@@ -438,7 +438,7 @@ const REFUND_SECTIONS: LegalSection[] = [
             </tr>
             <tr>
               <td className="py-3 px-4 font-medium text-fg">Duplicate or Erroneous Charge</td>
-              <td className="py-3 px-4">Anytime with Paystack reference</td>
+              <td className="py-3 px-4">Anytime with transaction reference</td>
               <td className="py-3 px-4">Immediate full reversal of duplicate charge</td>
             </tr>
           </tbody>
@@ -480,16 +480,16 @@ const REFUND_SECTIONS: LegalSection[] = [
     title: 'Chargebacks & Payment Disputes',
     content: (
       <p>
-        Please contact Admissions before initiating a bank or card chargeback so we can resolve billing errors quickly. Filing an unjustified chargeback for delivered cohort access results in immediate suspension of portal access and revocation of associated credentials pending resolution with Paystack and the issuing bank.
+        Please contact Admissions before initiating a bank or card chargeback so we can resolve billing errors quickly. Filing an unjustified chargeback for delivered cohort access results in immediate suspension of portal access and revocation of associated credentials pending resolution with the payment processor and issuing bank.
       </p>
     ),
   },
   {
     id: 'processing-timelines',
-    title: 'Paystack Processing Timelines & How to Request',
+    title: 'Refund Processing Timelines & How to Request',
     content: (
       <p>
-        Approved refunds are returned exclusively to the original Paystack payment method within 24 hours of approval, and issuing banks typically post funds within <strong className="text-fg">5–10 business days</strong>. Submit your registered email, track name, and Paystack transaction reference via our{' '}
+        Approved refunds are returned exclusively to the original payment method (card, bank transfer, or supported gateway) within 24 hours of approval, and issuing banks typically post funds within <strong className="text-fg">5–10 business days</strong>. Submit your registered email, track name, and transaction reference via our{' '}
         <Link to="/contact" className="text-fg-brand hover:underline font-medium">Contact &amp; Admissions</Link> page.
       </p>
     ),
@@ -565,7 +565,7 @@ const COOKIE_SECTIONS: LegalSection[] = [
     title: 'Strictly Necessary Cookies',
     content: (
       <p>
-        Strictly necessary cookies are required for core security, login session rotation, CSRF protection, and Paystack checkout handoff. Because the learner portal cannot function safely without them, they cannot be disabled via preference toggles.
+        Strictly necessary cookies are required for core security, login session rotation, CSRF protection, and Payment Portal checkout handoff. Because the learner portal cannot function safely without them, they cannot be disabled via preference toggles.
       </p>
     ),
   },
@@ -583,7 +583,7 @@ const COOKIE_SECTIONS: LegalSection[] = [
     title: 'Third-Party Payment & Live Chat Scripts',
     content: (
       <p>
-        When you initiate tuition checkout, Paystack loads secure payment scripts that may set fraud-prevention cookies under Paystack&apos;s own cookie notice. When live support handoff (Crisp) is enabled, Crisp may store a session identifier to maintain real-time message continuity with our admissions team.
+        When you initiate tuition checkout, our authorized payment providers load secure checkout scripts that may set fraud-prevention cookies under their respective privacy notices. When live support handoff (Crisp) is enabled, Crisp may store a session identifier to maintain real-time message continuity with our admissions team.
       </p>
     ),
   },
@@ -592,7 +592,7 @@ const COOKIE_SECTIONS: LegalSection[] = [
     title: 'Managing & Clearing Browser Storage',
     content: (
       <p>
-        You can inspect, block, or delete cookies and site storage in Chrome, Safari, Firefox, or Edge via <strong className="text-fg">Settings &rarr; Privacy &amp; Security</strong>. Note that blocking strictly necessary cookies will prevent you from staying signed in to <code className="text-fg">/app</code> or completing Paystack checkout.
+        You can inspect, block, or delete cookies and site storage in Chrome, Safari, Firefox, or Edge via <strong className="text-fg">Settings &rarr; Privacy &amp; Security</strong>. Note that blocking strictly necessary cookies will prevent you from staying signed in to <code className="text-fg">/app</code> or completing checkout.
       </p>
     ),
   },
@@ -823,7 +823,7 @@ export function RefundPolicyPage() {
     <LegalPageLayout
       title="Refund &"
       accent="Cancellation"
-      description="Clear eligibility matrix for our 7-day cohort refund guarantee, free module previews, deferrals, and Paystack processing timelines."
+      description="Clear eligibility matrix for our 7-day cohort refund guarantee, free module previews, deferrals, and processing timelines."
       effectiveDate={EFFECTIVE_DATE}
       version="v1.5"
       readTime="4 min read"
