@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
 import { Avatar, Button, Logo, SkipLink, ThemeToggle, useToast } from '@/components/ui';
 import { PromoBanner } from '@/components/shared/PromoBanner';
-import { InformationDeskWidget } from '@/components/shared/InformationDeskWidget';
+import { SupportChatWidget } from '@/components/shared/SupportChatWidget';
 import { ACTIVE_PROMO } from '@/data/promotions';
 import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
@@ -381,7 +381,7 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
-      <InformationDeskWidget />
+      <SupportChatWidget />
     </div>
   );
 }

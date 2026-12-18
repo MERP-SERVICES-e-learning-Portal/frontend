@@ -87,6 +87,15 @@
   animation: merp-progress 5000ms linear forwards;
 }
 
+@keyframes merp-support-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.merp-support-bounce {
+  animation: merp-support-bounce 2.6s ease-in-out infinite;
+}
+
 .merp-marquee-track {
   display: flex;
   width: max-content;

@@ -4,10 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
   Search,
   ShieldCheck,
   Sparkles,
@@ -79,11 +75,8 @@ export function HeroSection({ courses }: { courses: Course[] }) {
   };
 
   const resetTilt = () => {
+    setPaused(false);
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
-  };
-
-  const stepTrack = (dir: -1 | 1) => {
-    setActiveIdx((i) => (i + dir + DISCIPLINES.length) % DISCIPLINES.length);
   };
 
   return (
@@ -163,6 +156,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
             {currentCourse && (
               <div className="space-y-4">
                 <div
+                  onMouseEnter={() => setPaused(true)}
                   onMouseMove={handleMouseMove}
                   onMouseLeave={resetTilt}
                   className="relative"
@@ -219,38 +213,11 @@ export function HeroSection({ courses }: { courses: Course[] }) {
 
                     <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />
 
-                    {/* Top Interactive Controls Bar */}
-                    <div className="absolute top-3.5 inset-x-3.5 sm:top-4 sm:inset-x-4 z-30 flex items-center justify-between gap-2">
+                    {/* Top Module Badge */}
+                    <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-30">
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white text-caption">
                         <BookOpen className="w-3.5 h-3.5 text-[#DCC921]" />
                         <span>{currentDiscipline.badge}</span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => stepTrack(-1)}
-                          aria-label="Previous track"
-                          className="w-8 h-8 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/75 transition-colors"
-                        >
-                          <ChevronLeft className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPaused((p) => !p)}
-                          aria-label={paused ? 'Resume track preview' : 'Pause track preview'}
-                          className="w-8 h-8 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/75 transition-colors"
-                        >
-                          {paused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5" />}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => stepTrack(1)}
-                          aria-label="Next track"
-                          className="w-8 h-8 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white flex items-center justify-center hover:bg-black/75 transition-colors"
-                        >
-                          <ChevronRight className="w-4 h-4" />
-                        </button>
                       </div>
                     </div>
 
