@@ -180,39 +180,41 @@ export default function PublicLayout() {
 
       <header
         className={cn(
-          'fixed top-0 inset-x-0 z-50 transition-all duration-300',
+          'fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           scrolled || coursesOpen || mobileOpen
-            ? 'bg-canvas/92 backdrop-blur-xl border-b border-line shadow-sm'
+            ? 'bg-canvas/90 backdrop-blur-xl border-b border-line shadow-sm'
             : 'bg-transparent border-b border-transparent',
         )}
       >
         <div
           className={cn(
-            'max-w-[1240px] mx-auto px-4 sm:px-6 transition-all duration-300',
+            'relative max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
             scrolled ? 'h-16' : 'h-20',
-            // Desktop: Left-aligned logo initially -> 3-column centered logo on scroll
-            scrolled
-              ? 'grid grid-cols-2 lg:grid-cols-3 items-center gap-4'
-              : 'flex items-center justify-between gap-6',
           )}
         >
-          {scrolled ? (
-            <>
-              <div className="hidden lg:flex items-center">{navItems}</div>
-              <div className="lg:justify-self-center">
-                <Logo to="/" />
-              </div>
-              {rightActions}
-            </>
-          ) : (
-            <>
-              <div className="flex items-center gap-10">
-                <Logo to="/" />
-                {navItems}
-              </div>
-              {rightActions}
-            </>
-          )}
+          {/* Persistent Logo — smoothly glides from left to center on scroll */}
+          <div
+            className={cn(
+              'absolute top-1/2 -translate-y-1/2 z-10 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[left,transform]',
+              scrolled
+                ? 'left-4 sm:left-6 translate-x-0 lg:left-1/2 lg:-translate-x-1/2'
+                : 'left-4 sm:left-6 translate-x-0',
+            )}
+          >
+            <Logo to="/" />
+          </div>
+
+          {/* Left Nav — smoothly shifts left as Logo glides to center */}
+          <div
+            className={cn(
+              'hidden lg:flex items-center transition-[padding] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+              scrolled ? 'lg:pl-0' : 'lg:pl-36',
+            )}
+          >
+            {navItems}
+          </div>
+
+          {rightActions}
 
           {/* Mobile & Tablet Controls (< lg) */}
           <div className="flex lg:hidden items-center justify-end gap-2 ml-auto">
