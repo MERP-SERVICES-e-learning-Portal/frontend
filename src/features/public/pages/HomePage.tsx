@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
   Award,
@@ -11,8 +10,8 @@ import {
   Users,
 } from 'lucide-react';
 import { Badge, Button, Card, SectionHeader } from '@/components/ui';
-import { coursesApi } from '@/lib/api';
-import { FAQ_ITEMS, FALLBACK_COURSES, TESTIMONIALS } from '@/data/catalog';
+import { FAQ_ITEMS, TESTIMONIALS } from '@/data/catalog';
+import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
 import { CourseCard } from '@/features/public/components/CourseCard';
 
 const PILLARS = [
@@ -41,18 +40,7 @@ const PILLARS = [
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const { data: courses } = useQuery({
-    queryKey: ['public-courses'],
-    queryFn: async () => {
-      try {
-        const res = await coursesApi.list({ status: 'PUBLISHED' });
-        return res.length > 0 ? res : FALLBACK_COURSES;
-      } catch {
-        return FALLBACK_COURSES;
-      }
-    },
-    initialData: FALLBACK_COURSES,
-  });
+  const { data: courses } = usePublishedCourses();
 
   const featuredCourses = courses.slice(0, 6);
 
