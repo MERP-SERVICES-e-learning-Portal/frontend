@@ -73,10 +73,10 @@ export default function HomePage() {
               MERP Academy combines structured cohorts, real-world assessments, and verifiable credentials to take you from fundamentals to job-ready execution.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button to="/courses" variant="primary" size="lg" trailingIcon={ArrowRight}>
+              <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight}>
                 Explore Courses
               </Button>
-              <Button to="/merp500" variant="secondary" size="lg">
+              <Button to="/merp500" variant="secondary" size="large">
                 Join MERP 500 Cohort
               </Button>
             </div>
@@ -120,7 +120,7 @@ export default function HomePage() {
                   <p className="text-caption text-fg-secondary mt-1">Verifiable certificates</p>
                 </div>
               </div>
-              <Button to="/verify" variant="secondary" className="w-full" trailingIcon={ArrowRight}>
+              <Button to="/verify" variant="secondary" className="w-full" iconRight={ArrowRight}>
                 Verify a Graduate Certificate
               </Button>
             </Card>
@@ -156,7 +156,7 @@ export default function HomePage() {
           title="Featured Career Tracks"
           subtitle="Choose a structured track and start building portfolio-grade work."
           action={
-            <Button to="/courses" variant="secondary" size="sm" trailingIcon={ArrowRight}>
+            <Button to="/courses" variant="secondary" size="small" iconRight={ArrowRight}>
               View all courses
             </Button>
           }
@@ -178,7 +178,7 @@ export default function HomePage() {
               Intensive 4-week structured cohorts with hands-on mentorship, capstone projects, and career readiness.
             </p>
           </div>
-          <Button to="/merp500" variant="highlight" size="lg" trailingIcon={ArrowRight}>
+          <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight}>
             Explore MERP 500
           </Button>
         </Card>

@@ -22,7 +22,7 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
-  const { show } = useToast();
+  const toast = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -30,14 +30,10 @@ export function ContactPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      show({ tone: 'danger', title: 'Missing fields', description: 'Please complete all fields before sending.' });
+      toast('Please complete all fields before sending.', 'danger');
       return;
     }
-    show({
-      tone: 'success',
-      title: 'Message received',
-      description: 'Our admissions and support team will respond shortly.',
-    });
+    toast('Message received. Our admissions team will respond shortly.', 'success');
     setName('');
     setEmail('');
     setMessage('');

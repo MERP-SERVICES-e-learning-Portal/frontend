@@ -7,7 +7,7 @@ import { useAuth } from '@/store/AuthContext';
 
 export default function ProfilePage() {
   const { user, refreshUser } = useAuth();
-  const { show } = useToast();
+  const toast = useToast();
 
   const [fullName, setFullName] = useState(user?.fullName ?? '');
   const [currentPassword, setCurrentPassword] = useState('');
@@ -23,10 +23,10 @@ export default function ProfilePage() {
     mutationFn: () => authApi.updateProfile({ fullName: fullName.trim() }),
     onSuccess: async () => {
       await refreshUser();
-      show({ tone: 'success', title: 'Profile updated', description: 'Your account details were saved.' });
+      toast('Your account details were saved.', 'success');
     },
     onError: (err) => {
-      show({ tone: 'danger', title: 'Update failed', description: err instanceof Error ? err.message : 'Try again.' });
+      toast(err instanceof Error ? err.message : 'Profile update failed.', 'danger');
     },
   });
 
@@ -35,10 +35,10 @@ export default function ProfilePage() {
     onSuccess: () => {
       setCurrentPassword('');
       setNewPassword('');
-      show({ tone: 'success', title: 'Password updated', description: 'Your password has been changed.' });
+      toast('Your password has been changed.', 'success');
     },
     onError: (err) => {
-      show({ tone: 'danger', title: 'Password update failed', description: err instanceof Error ? err.message : 'Try again.' });
+      toast(err instanceof Error ? err.message : 'Password update failed.', 'danger');
     },
   });
 

@@ -33,7 +33,7 @@ export default function StudentDashboardPage() {
         title={`Welcome back, ${user?.fullName?.split(' ')[0] ?? 'Learner'}`}
         description="Track your active courses, completion progress, and verified credentials."
         actions={
-          <Button to="/courses" variant="primary" size="sm" leadingIcon={Compass}>
+          <Button to="/courses" variant="primary" size="small" icon={Compass}>
             Browse Courses
           </Button>
         }
@@ -44,7 +44,7 @@ export default function StudentDashboardPage() {
           icon={BookOpen}
           accent="brand"
           label="Active Courses"
-          value={data?.activeEnrollments ?? enrollments.length}
+          value={String(data?.activeEnrollments ?? enrollments.length)}
         />
         <StatCard
           icon={TrendingUp}
@@ -56,13 +56,13 @@ export default function StudentDashboardPage() {
           icon={CheckCircle2}
           accent="green"
           label="Completed"
-          value={data?.completedCourses ?? 0}
+          value={String(data?.completedCourses ?? 0)}
         />
         <StatCard
           icon={Award}
           accent="yellow"
           label="Certificates"
-          value={data?.certificatesEarned ?? 0}
+          value={String(data?.certificatesEarned ?? 0)}
         />
       </div>
 
@@ -72,7 +72,7 @@ export default function StudentDashboardPage() {
           subtitle="Pick up where you left off in your enrolled tracks."
           action={
             enrollments.length > 0 ? (
-              <Button to="/app/courses" variant="ghost" size="sm">
+              <Button to="/app/courses" variant="ghost" size="small">
                 View all
               </Button>
             ) : undefined
@@ -103,7 +103,7 @@ export default function StudentDashboardPage() {
                 </div>
                 <ProgressBar value={enrollment.progressPercent} label="Progress" />
                 <div className="flex justify-end">
-                  <Button to={`/app/courses/${enrollment.courseId}`} variant="secondary" size="sm">
+                  <Button to={`/app/courses/${enrollment.courseId}`} variant="secondary" size="small">
                     Open Course
                   </Button>
                 </div>

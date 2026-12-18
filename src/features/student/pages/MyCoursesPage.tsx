@@ -17,7 +17,7 @@ export default function MyCoursesPage() {
         eyebrow="Learning"
         title="My Courses"
         description="All tracks you are currently enrolled in or have completed."
-        actions={<Button to="/courses" variant="secondary" size="sm">Browse Catalogue</Button>}
+        actions={<Button to="/courses" variant="secondary" size="small">Browse Catalogue</Button>}
       />
 
       {enrollments.length === 0 ? (
@@ -42,7 +42,7 @@ export default function MyCoursesPage() {
               </div>
               <ProgressBar value={item.progressPercent} label="Completion" />
               <div className="flex justify-end">
-                <Button to={`/app/courses/${item.courseId}`} variant="primary" size="sm">
+                <Button to={`/app/courses/${item.courseId}`} variant="primary" size="small">
                   Continue
                 </Button>
               </div>

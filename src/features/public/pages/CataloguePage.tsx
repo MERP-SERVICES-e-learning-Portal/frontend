@@ -74,7 +74,7 @@ export default function CataloguePage() {
 
         <SearchField
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(val) => setSearch(val)}
           placeholder="Search courses..."
           className="w-full md:w-72"
         />

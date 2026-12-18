@@ -20,7 +20,7 @@ export default function CourseDetailPage() {
   const { courseId = '' } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { show } = useToast();
+  const toast = useToast();
   const [enrolling, setEnrolling] = useState(false);
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
 
@@ -38,11 +38,7 @@ export default function CourseDetailPage() {
   const handleEnroll = async () => {
     if (!course) return;
     if (!user) {
-      show({
-        tone: 'info',
-        title: 'Sign in required',
-        description: 'Create or sign into your learner account to enroll.',
-      });
+      toast('Create or sign into your learner account to enroll.', 'neutral');
       navigate('/login', { state: { from: `/courses/${course.id}` } });
       return;
     }
@@ -57,18 +53,10 @@ export default function CourseDetailPage() {
         }
       }
       await studentApi.enrollInCourse(course.id);
-      show({
-        tone: 'success',
-        title: 'Enrolled successfully',
-        description: `Welcome to ${course.title}.`,
-      });
+      toast(`Welcome to ${course.title}.`, 'success');
       navigate(`/app/courses/${course.id}`);
     } catch (err) {
-      show({
-        tone: 'danger',
-        title: 'Enrollment could not be completed',
-        description: err instanceof Error ? err.message : 'Please try again.',
-      });
+      toast(err instanceof Error ? err.message : 'Enrollment could not be completed.', 'danger');
     } finally {
       setEnrolling(false);
     }
@@ -100,7 +88,7 @@ export default function CourseDetailPage() {
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 space-y-10">
       <div>
-        <Button to="/courses" variant="ghost" size="sm" leadingIcon={ArrowLeft}>
+        <Button to="/courses" variant="ghost" size="small" icon={ArrowLeft}>
           All courses
         </Button>
       </div>
@@ -215,7 +203,7 @@ export default function CourseDetailPage() {
 
             <Button
               variant="primary"
-              size="lg"
+              size="large"
               className="w-full"
               loading={enrolling}
               onClick={handleEnroll}

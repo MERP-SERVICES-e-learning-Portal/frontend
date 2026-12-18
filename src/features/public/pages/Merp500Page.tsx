@@ -22,10 +22,10 @@ export default function Merp500Page() {
             An intensive 4-week cohort model built to bridge the gap between foundational tutorials and commercial product execution.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button to="/courses" variant="primary" size="lg" trailingIcon={ArrowRight}>
+            <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight}>
               Choose Your Track
             </Button>
-            <Button to="/register" variant="secondary" size="lg">
+            <Button to="/register" variant="secondary" size="large">
               Create Learner Account
             </Button>
           </div>
@@ -76,7 +76,7 @@ export default function Merp500Page() {
           <h2 className="text-h2 text-fg">Ready to join the next cohort?</h2>
           <p className="text-body-md text-fg-secondary">Browse available tracks and reserve your seat today.</p>
         </div>
-        <Button to="/courses" variant="primary" trailingIcon={ArrowRight}>
+        <Button to="/courses" variant="primary" iconRight={ArrowRight}>
           Browse Tracks
         </Button>
       </Card>

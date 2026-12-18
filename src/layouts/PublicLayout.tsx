@@ -48,16 +48,16 @@ export default function PublicLayout() {
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle variant="icon" />
             {user ? (
-              <Button to="/app" variant="primary" size="sm" trailingIcon={ArrowRight}>
+              <Button to="/app" variant="primary" size="small" iconRight={ArrowRight}>
                 <Avatar name={user.fullName} size={20} accent="yellow" />
                 <span>Learner Portal</span>
               </Button>
             ) : (
               <>
-                <Button to="/login" variant="ghost" size="sm">
+                <Button to="/login" variant="ghost" size="small">
                   Sign in
                 </Button>
-                <Button to="/register" variant="primary" size="sm" trailingIcon={ArrowRight}>
+                <Button to="/register" variant="primary" size="small" iconRight={ArrowRight}>
                   Start learning
                 </Button>
               </>

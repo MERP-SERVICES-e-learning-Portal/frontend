@@ -43,7 +43,7 @@ export default function VerifyCertificatePage() {
               onChange={(e) => setInputHash(e.target.value)}
             />
           </div>
-          <Button type="submit" variant="primary" leadingIcon={Search} loading={isLoading}>
+          <Button type="submit" variant="primary" icon={Search} loading={isLoading}>
             Verify
           </Button>
         </form>
