@@ -278,3 +278,51 @@ export const verificationApi = {
     });
   },
 };
+
+export interface SupportSession {
+  id: string;
+  ticketNumber: string;
+  status: 'QUEUED' | 'ACTIVE' | 'RESOLVED';
+  agentName?: string;
+}
+
+export interface SupportMessage {
+  id: string;
+  sender: 'USER' | 'AGENT' | 'SYSTEM';
+  senderName?: string;
+  text: string;
+  createdAt: string;
+}
+
+export const supportApi = {
+  createSession(payload: {
+    name: string;
+    email: string;
+    topic: string;
+    message: string;
+  }): Promise<SupportSession> {
+    return apiRequest<SupportSession>('/support/sessions', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
+  },
+
+  listMessages(sessionId: string): Promise<SupportMessage[]> {
+    return apiRequest<SupportMessage[]>(
+      `/support/sessions/${encodeURIComponent(sessionId)}/messages`,
+      { skipAuth: true },
+    );
+  },
+
+  sendMessage(sessionId: string, text: string): Promise<SupportMessage> {
+    return apiRequest<SupportMessage>(
+      `/support/sessions/${encodeURIComponent(sessionId)}/messages`,
+      {
+        method: 'POST',
+        skipAuth: true,
+        body: JSON.stringify({ text }),
+      },
+    );
+  },
+};
