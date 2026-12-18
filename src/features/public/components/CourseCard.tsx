@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import type { Course } from '@/lib/api';
+import { trackEvent } from '@/lib/analytics';
 
 export function CourseCard({ course }: { course: Course }) {
   const href = `/courses/${course.id}`;
   return (
     <Link
       to={href}
+      data-cursor="view"
+      onClick={() => trackEvent('course_card_click', { courseId: course.id, title: course.title })}
       className="group flex flex-col rounded-xl border border-line bg-canvas overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-strong hover:shadow-float"
     >
       <div className="relative aspect-[16/10] bg-subtle overflow-hidden">

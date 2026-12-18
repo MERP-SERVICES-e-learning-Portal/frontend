@@ -1,4 +1,7 @@
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router-dom';
+import { useEffect } from 'react';
+import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { StudioCursor } from '@/components/shared/StudioCursor';
+import { trackPageView } from '@/lib/analytics';
 import PublicLayout from '@/layouts/PublicLayout';
 import StudentLayout from '@/layouts/StudentLayout';
 import { RequireAuth } from '@/components/shared/RequireAuth';
@@ -18,8 +21,15 @@ import OrdersPage from '@/features/student/pages/OrdersPage';
 import ProfilePage from '@/features/student/pages/ProfilePage';
 
 function RootShell() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
   return (
     <>
+      <StudioCursor />
       <ScrollRestoration />
       <Outlet />
     </>
