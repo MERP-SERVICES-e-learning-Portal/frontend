@@ -1,8 +1,12 @@
 import { Avatar } from '@/components/ui';
-import { TESTIMONIALS } from '@/data/catalog';
 import { Reveal } from '@/components/shared/Motion';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 
 export function AlumniSection() {
+  const { data: siteConfig } = useSiteConfig();
+  const testimonials = siteConfig?.testimonials ?? [];
+  if (siteConfig?.sections?.showAlumniSection === false || testimonials.length === 0) return null;
+
   return (
     <section className="bg-canvas border-b border-line py-12 sm:py-24 lg:py-32">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-14">
@@ -18,7 +22,7 @@ export function AlumniSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 lg:gap-10">
-          {TESTIMONIALS.map((item, idx) => (
+          {testimonials.map((item, idx) => (
             <Reveal key={item.name} delay={idx * 80}>
               <figure className="h-full rounded-2xl bg-surface p-5 sm:p-8 flex flex-col justify-between gap-6 sm:gap-8">
                 <blockquote className="text-body-lg text-fg leading-[1.7]">

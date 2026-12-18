@@ -4,11 +4,11 @@ import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
 import { Avatar, Button, Logo, SkipLink, ThemeToggle, useToast } from '@/components/ui';
 import { PromoBanner } from '@/components/shared/PromoBanner';
 import { SupportChatWidget } from '@/components/shared/SupportChatWidget';
-import { ACTIVE_PROMO } from '@/data/promotions';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
-import { apiRequest } from '@/lib/http';
-import { formatNGN } from '@/lib/format';
+import { siteCmsApi } from '@/lib/api';
+import { formatMoneyCents } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
@@ -29,7 +29,8 @@ export default function PublicLayout() {
   const { user } = useAuth();
   const toast = useToast();
   const { pathname } = useLocation();
-  const { data: courses } = usePublishedCourses();
+  const { data: courses = [] } = usePublishedCourses();
+  const { data: siteConfig } = useSiteConfig();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +38,7 @@ export default function PublicLayout() {
   const [footerSubmitting, setFooterSubmitting] = useState(false);
   const [promoVisible, setPromoVisible] = useState(() => {
     try {
-      return window.sessionStorage.getItem(`promo_dismissed_${ACTIVE_PROMO.id}`) !== '1';
+      return window.sessionStorage.getItem('promo_dismissed_active') !== '1';
     } catch {
       return true;
     }
@@ -47,7 +48,7 @@ export default function PublicLayout() {
   const dismissPromo = () => {
     setPromoVisible(false);
     try {
-      window.sessionStorage.setItem(`promo_dismissed_${ACTIVE_PROMO.id}`, '1');
+      window.sessionStorage.setItem('promo_dismissed_active', '1');
     } catch {
       // ignore storage errors
     }
@@ -62,17 +63,24 @@ export default function PublicLayout() {
     }
     setFooterSubmitting(true);
     try {
-      await apiRequest('/marketing/subscribe', {
-        method: 'POST',
-        skipAuth: true,
-        body: JSON.stringify({ email: trimmed, interest: 'General' }),
-      }).catch(() => undefined);
+      await siteCmsApi.subscribeNewsletter({
+        email: trimmed,
+        interest: 'General',
+        source: 'FOOTER',
+      });
       setFooterEmail('');
       toast('Subscribed to MERP Academy dispatches.', 'success');
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Unable to subscribe right now.', 'danger');
     } finally {
       setFooterSubmitting(false);
     }
   };
+
+  const showPromoBar =
+    promoVisible &&
+    (siteConfig?.sections?.showPromoBanner ?? true) &&
+    (siteConfig?.promo?.enabled ?? false);
 
   const isHome = pathname === '/';
 
@@ -155,7 +163,7 @@ export default function PublicLayout() {
                   </p>
                 </div>
                 <span className="text-label-sm text-fg-secondary shrink-0">
-                  {course.priceNaira > 0 ? formatNGN(course.priceNaira) : 'Free'}
+                  {course.priceCents > 0 ? formatMoneyCents(course.priceCents, course.currency) : 'Free'}
                 </span>
               </Link>
             ))}
@@ -317,7 +325,7 @@ export default function PublicLayout() {
         </header>
       </div>
 
-      <main id="main-content" className={cn('flex-1', !isHome && (promoVisible ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
+      <main id="main-content" className={cn('flex-1', !isHome && (showPromoBar ? 'pt-28 sm:pt-32' : 'pt-16 sm:pt-20'))}>
         <Outlet />
       </main>
 

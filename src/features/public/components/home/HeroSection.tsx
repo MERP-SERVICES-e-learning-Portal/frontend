@@ -10,12 +10,13 @@ import {
 } from 'lucide-react';
 import { Parallax, Reveal } from '@/components/shared/Motion';
 import { Button } from '@/components/ui';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import type { Course } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
-const QUICK_SEARCH_TOPICS = ['UI/UX Design', 'React', 'Brand Design', 'Backend'];
+const DEFAULT_QUICK_SEARCH_TOPICS = ['UI/UX Design', 'React', 'Brand Design', 'Backend'];
 
-const DISCIPLINES = [
+const DEFAULT_DISCIPLINES = [
   {
     label: 'Product Design',
     badge: '6 Modules · Figma Systems',
@@ -41,22 +42,33 @@ const DISCIPLINES = [
 
 export function HeroSection({ courses }: { courses: Course[] }) {
   const navigate = useNavigate();
+  const { data: siteConfig } = useSiteConfig();
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [query, setQuery] = useState('');
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
 
+  const disciplines =
+    siteConfig?.hero?.disciplines && siteConfig.hero.disciplines.length > 0
+      ? siteConfig.hero.disciplines
+      : DEFAULT_DISCIPLINES;
+  const quickSearchTopics =
+    siteConfig?.hero?.quickSearchTopics && siteConfig.hero.quickSearchTopics.length > 0
+      ? siteConfig.hero.quickSearchTopics
+      : DEFAULT_QUICK_SEARCH_TOPICS;
+  const eyebrow = siteConfig?.hero?.eyebrow ?? 'MERP Design & Engineering Academy';
+
   const featured = courses.slice(0, 3);
   const currentCourse = featured[activeIdx] ?? courses[0];
-  const currentDiscipline = DISCIPLINES[activeIdx] ?? DISCIPLINES[0];
+  const currentDiscipline = disciplines[activeIdx] ?? disciplines[0];
 
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
-      setActiveIdx((i) => (i + 1) % DISCIPLINES.length);
+      setActiveIdx((i) => (i + 1) % disciplines.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [paused, activeIdx]);
+  }, [paused, activeIdx, disciplines.length]);
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -93,7 +105,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
         {/* Left: Synced Editorial Copy + Course Search */}
         <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
-            MERP Design & Engineering Academy
+            {eyebrow}
           </p>
 
           <h1 className="font-display font-bold text-[32px] leading-[1.1] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
@@ -135,7 +147,7 @@ export function HeroSection({ courses }: { courses: Course[] }) {
             </div>
             <div className="flex flex-wrap items-center gap-1.5 text-caption">
               <span className="text-fg-tertiary mr-1">Popular:</span>
-              {QUICK_SEARCH_TOPICS.map((topic) => (
+              {quickSearchTopics.map((topic) => (
                 <button
                   key={topic}
                   type="button"

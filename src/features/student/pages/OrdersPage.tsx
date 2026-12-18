@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Receipt } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, PageSkeleton } from '@/components/ui';
 import { commerceApi } from '@/lib/api';
-import { formatDate, formatNGN } from '@/lib/format';
+import { formatDate, formatMoneyCents } from '@/lib/format';
 
 export default function OrdersPage() {
   const { data: orders = [], isLoading } = useQuery({
@@ -33,11 +33,13 @@ export default function OrdersPage() {
               <div className="space-y-1">
                 <p className="text-title-md text-fg">{order.course?.title ?? 'Course Enrollment'}</p>
                 <p className="text-caption text-fg-tertiary font-mono">
-                  Ref: {order.reference} · {formatDate(order.createdAt)}
+                  Ref: {order.providerRef ?? order.reference ?? order.id} · {formatDate(order.createdAt)}
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-title-md text-fg">{formatNGN(order.amountNaira)}</span>
+                <span className="text-title-md text-fg">
+                  {formatMoneyCents(order.amountCents, order.currency)}
+                </span>
                 <Badge tone={order.status === 'PAID' ? 'success' : order.status === 'FAILED' ? 'danger' : 'neutral'}>
                   {order.status}
                 </Badge>

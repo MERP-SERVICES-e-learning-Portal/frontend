@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { FAQ_ITEMS } from '@/data/catalog';
 import { Reveal } from '@/components/shared/Motion';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { cn } from '@/lib/utils';
 
 export function FaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { data: siteConfig } = useSiteConfig();
+  const faqs = siteConfig?.faqs ?? [];
+
+  if (siteConfig?.sections?.showFaqSection === false || faqs.length === 0) return null;
 
   return (
     <section className="bg-surface border-b border-line py-12 sm:py-24 lg:py-32">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
-        {/* Left: Minimal Editorial Heading */}
         <Reveal className="lg:col-span-4 space-y-3 lg:sticky lg:top-28">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
             Common Questions
@@ -21,11 +24,10 @@ export function FaqSection() {
           </h2>
         </Reveal>
 
-        {/* Right: Clean Hairline Accordion */}
         <div className="lg:col-span-8">
           <Reveal delay={80}>
             <div className="divide-y divide-line border-t border-b border-line">
-              {FAQ_ITEMS.map((faq, idx) => {
+              {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div key={faq.question}>

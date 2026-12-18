@@ -22,9 +22,9 @@ export interface AuthSessionResponse {
 export interface CourseLesson {
   id: string;
   title: string;
-  type: 'VIDEO' | 'ARTICLE' | 'QUIZ' | 'ASSIGNMENT';
-  durationMinutes?: number;
-  orderIndex: number;
+  type?: 'VIDEO' | 'ARTICLE' | 'QUIZ' | 'ASSIGNMENT';
+  durationSeconds: number;
+  sortOrder: number;
   isPreview?: boolean;
   summary?: string;
 }
@@ -32,44 +32,62 @@ export interface CourseLesson {
 export interface CourseModule {
   id: string;
   title: string;
-  orderIndex: number;
+  sortOrder: number;
+  unlockAfter?: number;
   lessons: CourseLesson[];
 }
 
 export interface Course {
   id: string;
-  slug?: string;
+  slug: string;
   title: string;
   subtitle?: string;
   description?: string;
   category?: string;
   level?: string;
-  priceNaira: number;
+  priceCents: number;
+  currency: string;
   durationLabel?: string;
-  thumbnailUrl?: string;
+  thumbnailUrl?: string | null;
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   modules?: CourseModule[];
   outcomes?: string[];
   instructorName?: string;
+  instructor?: { id: string; fullName: string };
   _count?: { enrollments?: number; modules?: number };
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
 export interface Enrollment {
   id: string;
   courseId: string;
-  status: 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
+  status: 'ENROLLED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED';
   progressPercent: number;
-  enrolledAt: string;
+  enrolledAt?: string;
+  lastActivityAt?: string;
   completedAt?: string | null;
   course: Course;
   completedLessonIds?: string[];
+  certificate?: { verificationHash: string; issuedAt: string } | null;
 }
 
 export interface StudentDashboardData {
-  activeEnrollments: number;
-  completedCourses: number;
-  averageProgress: number;
-  certificatesEarned: number;
+  user?: {
+    id: string;
+    fullName: string;
+    email: string;
+    verificationStatus?: string;
+  } | null;
+  requiresVerification?: boolean;
+  activeEnrollmentsCount: number;
+  completedCount: number;
   enrollments: Enrollment[];
 }
 
@@ -86,11 +104,13 @@ export interface Assessment {
 
 export interface CommerceOrder {
   id: string;
-  reference: string;
-  amountNaira: number;
+  providerRef?: string | null;
+  reference?: string;
+  amountCents: number;
+  currency: string;
   status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
   createdAt: string;
-  course?: { id: string; title: string };
+  course?: { id: string; title: string; slug?: string };
 }
 
 export interface CertificateVerificationResult {
@@ -100,6 +120,61 @@ export interface CertificateVerificationResult {
   courseTitle?: string;
   issuedAt?: string;
   organizationName?: string;
+}
+
+export interface SiteConfigData {
+  promo: {
+    enabled: boolean;
+    badge: string;
+    message: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+  hero: {
+    eyebrow: string;
+    quickSearchTopics: string[];
+    disciplines: Array<{
+      label: string;
+      badge: string;
+      outcome: string;
+      description: string;
+    }>;
+  };
+  merp500: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    headlineSuffix: string;
+    description: string;
+    ctaLabel: string;
+    sprintWeeks: Array<{
+      id: string;
+      label: string;
+      title: string;
+      detail: string;
+      deliverable: string;
+    }>;
+  };
+  testimonials: Array<{
+    name: string;
+    role: string;
+    track: string;
+    quote: string;
+  }>;
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }>;
+  sections: {
+    showPromoBanner: boolean;
+    showToolsStrip: boolean;
+    showMerp500Band: boolean;
+    showTeamsSection: boolean;
+    showAlumniSection: boolean;
+    showFaqSection: boolean;
+  };
+  version?: number;
+  updatedAt?: string;
 }
 
 export const authApi = {
@@ -159,26 +234,56 @@ export const authApi = {
 };
 
 export const coursesApi = {
-  list(params?: { category?: string; status?: string }): Promise<Course[]> {
+  async list(params?: { page?: number; limit?: number; category?: string }): Promise<Course[]> {
     const query = new URLSearchParams();
-    if (params?.category) query.set('category', params.category);
-    if (params?.status) query.set('status', params.status);
+    if (params?.page) query.set('page', String(params.page));
+    if (params?.limit) query.set('limit', String(params.limit));
     const qs = query.toString();
-    return apiRequest<Course[]>(`/courses${qs ? `?${qs}` : ''}`, { skipAuth: true });
+    const res = await apiRequest<PaginatedResponse<Course> | Course[]>(
+      `/public/courses${qs ? `?${qs}` : ''}`,
+      { skipAuth: true },
+    );
+    const items = Array.isArray(res) ? res : res.items ?? [];
+    if (params?.category && params.category !== 'All') {
+      return items.filter((c) => c.category === params.category);
+    }
+    return items;
   },
 
   search(q: string): Promise<Course[]> {
-    return apiRequest<Course[]>(`/courses/search?q=${encodeURIComponent(q)}`, { skipAuth: true });
+    return apiRequest<Course[]>(`/public/courses/search?q=${encodeURIComponent(q)}`, {
+      skipAuth: true,
+    });
   },
 
-  getById(courseId: string): Promise<Course> {
-    return apiRequest<Course>(`/courses/${encodeURIComponent(courseId)}`, { skipAuth: true });
+  getById(idOrSlug: string): Promise<Course> {
+    return apiRequest<Course>(`/public/courses/${encodeURIComponent(idOrSlug)}`, {
+      skipAuth: true,
+    });
   },
 
   getLessonPlayback(lessonId: string): Promise<{ url: string; mimeType?: string }> {
     return apiRequest<{ url: string; mimeType?: string }>(
       `/courses/lessons/${encodeURIComponent(lessonId)}/playback`,
     );
+  },
+};
+
+export const siteCmsApi = {
+  getSiteConfig(): Promise<SiteConfigData> {
+    return apiRequest<SiteConfigData>('/public/site-config', { skipAuth: true });
+  },
+
+  subscribeNewsletter(payload: {
+    email: string;
+    interest?: string;
+    source?: string;
+  }): Promise<{ id: string; email: string; status: string }> {
+    return apiRequest('/public/newsletter', {
+      method: 'POST',
+      skipAuth: true,
+      body: JSON.stringify(payload),
+    });
   },
 };
 
@@ -239,8 +344,8 @@ export const assessmentsApi = {
 export const commerceApi = {
   checkout(payload: { courseId: string; couponCode?: string }): Promise<{
     authorizationUrl?: string;
-    reference: string;
-    orderId: string;
+    providerRef?: string;
+    id?: string;
   }> {
     return apiRequest('/commerce/checkout', {
       method: 'POST',
@@ -248,8 +353,11 @@ export const commerceApi = {
     });
   },
 
-  orders(): Promise<CommerceOrder[]> {
-    return apiRequest<CommerceOrder[]>('/commerce/orders');
+  async orders(): Promise<CommerceOrder[]> {
+    const res = await apiRequest<PaginatedResponse<CommerceOrder> | CommerceOrder[]>(
+      '/commerce/orders/my',
+    );
+    return Array.isArray(res) ? res : res.items ?? [];
   },
 };
 
@@ -284,6 +392,7 @@ export interface SupportSession {
   ticketNumber: string;
   status: 'QUEUED' | 'ACTIVE' | 'RESOLVED';
   agentName?: string;
+  messages?: SupportMessage[];
 }
 
 export interface SupportMessage {
@@ -300,8 +409,9 @@ export const supportApi = {
     email: string;
     topic: string;
     message: string;
+    source?: string;
   }): Promise<SupportSession> {
-    return apiRequest<SupportSession>('/support/sessions', {
+    return apiRequest<SupportSession>('/public/support/sessions', {
       method: 'POST',
       skipAuth: true,
       body: JSON.stringify(payload),
@@ -310,14 +420,14 @@ export const supportApi = {
 
   listMessages(sessionId: string): Promise<SupportMessage[]> {
     return apiRequest<SupportMessage[]>(
-      `/support/sessions/${encodeURIComponent(sessionId)}/messages`,
+      `/public/support/sessions/${encodeURIComponent(sessionId)}/messages`,
       { skipAuth: true },
     );
   },
 
   sendMessage(sessionId: string, text: string): Promise<SupportMessage> {
     return apiRequest<SupportMessage>(
-      `/support/sessions/${encodeURIComponent(sessionId)}/messages`,
+      `/public/support/sessions/${encodeURIComponent(sessionId)}/messages`,
       {
         method: 'POST',
         skipAuth: true,

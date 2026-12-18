@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
-import { EmptyState, SearchField } from '@/components/ui';
+import { EmptyState, PageSkeleton, SearchField } from '@/components/ui';
 import { PageHeroBanner } from '@/components/shared/PageHeroBanner';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
-import { FALLBACK_COURSES } from '@/data/catalog';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
 import { CourseCard } from '@/features/public/components/CourseCard';
 
@@ -13,7 +12,7 @@ export default function CataloguePage() {
   const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const { data: courses = FALLBACK_COURSES } = usePublishedCourses();
+  const { data: courses = [], isLoading } = usePublishedCourses();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -53,7 +52,9 @@ export default function CataloguePage() {
             onSelect={setSelectedCategory}
           />
 
-          {filtered.length === 0 ? (
+          {isLoading ? (
+            <PageSkeleton />
+          ) : filtered.length === 0 ? (
             <EmptyState
               icon={BookOpen}
               title="No matching courses"

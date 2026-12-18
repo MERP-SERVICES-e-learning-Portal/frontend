@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { Badge, Button, Card, EmptyState, PageSkeleton, useToast } from '@/components/ui';
 import { commerceApi, coursesApi, studentApi } from '@/lib/api';
-import { FALLBACK_COURSES } from '@/data/catalog';
 import { useAuth } from '@/store/AuthContext';
 
 export default function CourseDetailPage() {
@@ -25,13 +24,8 @@ export default function CourseDetailPage() {
 
   const { data: course, isLoading } = useQuery({
     queryKey: ['course-detail', courseId],
-    queryFn: async () => {
-      try {
-        return await coursesApi.getById(courseId);
-      } catch {
-        return FALLBACK_COURSES.find((c) => c.id === courseId || c.slug === courseId) ?? null;
-      }
-    },
+    queryFn: () => coursesApi.getById(courseId),
+    enabled: Boolean(courseId),
   });
 
   const handleStartFree = async () => {
@@ -62,7 +56,7 @@ export default function CourseDetailPage() {
 
     setEnrolling(true);
     try {
-      if (course.priceNaira > 0) {
+      if (course.priceCents > 0) {
         const checkout = await commerceApi.checkout({ courseId: course.id });
         if (checkout.authorizationUrl) {
           window.location.href = checkout.authorizationUrl;
@@ -187,7 +181,9 @@ export default function CourseDetailPage() {
                                 {lesson.title}
                               </span>
                               <span className="text-caption text-fg-tertiary">
-                                {lesson.durationMinutes ? `${lesson.durationMinutes} min` : lesson.type}
+                                {lesson.durationSeconds > 0
+                                  ? `${Math.max(1, Math.round(lesson.durationSeconds / 60))} min`
+                                  : lesson.type ?? 'Lesson'}
                               </span>
                             </li>
                           ))}

@@ -1,4 +1,5 @@
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { HeroSection } from '@/features/public/components/home/HeroSection';
 import { ToolsStripSection } from '@/features/public/components/home/ToolsStripSection';
 import { TracksSection } from '@/features/public/components/home/TracksSection';
@@ -9,17 +10,19 @@ import { TeamsSection } from '@/features/public/components/home/TeamsSection';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
 
 export default function HomePage() {
-  const { data: courses } = usePublishedCourses();
+  const { data: courses = [] } = usePublishedCourses();
+  const { data: siteConfig } = useSiteConfig();
+  const sections = siteConfig?.sections;
 
   return (
     <div>
       <HeroSection courses={courses} />
-      <ToolsStripSection />
+      {(sections?.showToolsStrip ?? true) && <ToolsStripSection />}
       <TracksSection courses={courses} />
       <MethodologySection />
-      <Merp500BandSection />
+      {(sections?.showMerp500Band ?? true) && <Merp500BandSection />}
       <AlumniSection />
-      <TeamsSection />
+      {(sections?.showTeamsSection ?? true) && <TeamsSection />}
       <FaqSection />
     </div>
   );

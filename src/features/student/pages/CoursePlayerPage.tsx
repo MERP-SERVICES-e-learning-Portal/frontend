@@ -103,9 +103,11 @@ export default function CoursePlayerPage() {
             {activeLesson ? (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Badge tone="brand">{activeLesson.type}</Badge>
-                  {activeLesson.durationMinutes && (
-                    <span className="text-caption text-fg-tertiary">{activeLesson.durationMinutes} min</span>
+                  <Badge tone="brand">{activeLesson.type ?? 'LESSON'}</Badge>
+                  {activeLesson.durationSeconds > 0 && (
+                    <span className="text-caption text-fg-tertiary">
+                      {Math.max(1, Math.round(activeLesson.durationSeconds / 60))} min
+                    </span>
                   )}
                 </div>
                 <h2 className="text-h2 text-fg">{activeLesson.title}</h2>

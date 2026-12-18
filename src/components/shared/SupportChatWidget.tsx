@@ -19,9 +19,9 @@ import {
 } from 'lucide-react';
 import { useToast } from '@/components/ui';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
+import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { supportApi, type SupportSession } from '@/lib/api';
 import { useAuth } from '@/store/AuthContext';
-import { FAQ_ITEMS } from '@/data/catalog';
 import { cn } from '@/lib/utils';
 
 type WidgetTab = 'home' | 'messages' | 'help';
@@ -53,7 +53,8 @@ function nowLabel() {
 export function SupportChatWidget() {
   const toast = useToast();
   const { user } = useAuth();
-  const { data: courses } = usePublishedCourses();
+  const { data: courses = [] } = usePublishedCourses();
+  const { data: siteConfig } = useSiteConfig();
 
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<WidgetTab>('home');
@@ -174,12 +175,13 @@ export function SupportChatWidget() {
   }, [open]);
 
   const filteredFaqs = useMemo(() => {
+    const faqs = siteConfig?.faqs ?? [];
     const q = helpQuery.trim().toLowerCase();
-    if (!q) return FAQ_ITEMS;
-    return FAQ_ITEMS.filter(
+    if (!q) return faqs;
+    return faqs.filter(
       (f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q),
     );
-  }, [helpQuery]);
+  }, [helpQuery, siteConfig?.faqs]);
 
   const buildTriageReply = (input: string): Omit<ChatMessage, 'id' | 'sender' | 'time'> => {
     const q = input.toLowerCase();

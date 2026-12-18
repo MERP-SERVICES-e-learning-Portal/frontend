@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/store/ThemeProvider';
-import { ToastProvider } from '@/components/ui';
+import { ModalProvider, ToastProvider } from '@/components/ui';
 import { AuthProvider } from '@/store/AuthContext';
 
 const queryClient = new QueryClient({
@@ -19,7 +19,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <ToastProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <ModalProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </ModalProvider>
         </ToastProvider>
       </ThemeProvider>
     </QueryClientProvider>

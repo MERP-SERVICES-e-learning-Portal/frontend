@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Button, Card, EmptyState, TextArea, TextInput, useToast } from '@/components/ui';
 import { PageHeroBanner } from '@/components/shared/PageHeroBanner';
+import { supportApi } from '@/lib/api';
 
 export function AboutPage() {
   return (
@@ -32,17 +33,32 @@ export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       toast('Please complete all fields before sending.', 'danger');
       return;
     }
-    toast('Message received. Our admissions team will respond shortly.', 'success');
-    setName('');
-    setEmail('');
-    setMessage('');
+    setSubmitting(true);
+    try {
+      const created = await supportApi.createSession({
+        name: name.trim(),
+        email: email.trim(),
+        topic: 'Admissions & Team Training',
+        message: message.trim(),
+        source: 'CONTACT_FORM',
+      });
+      toast(`Inquiry received (${created.ticketNumber}). Our admissions team will respond shortly.`, 'success');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Unable to send inquiry right now.', 'danger');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -60,7 +76,7 @@ export function ContactPage() {
               <TextInput label="Full Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ada Lovelace" />
               <TextInput label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ada@example.com" />
               <TextArea label="Message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" />
-              <Button type="submit" variant="primary" size="large" className="w-full sm:w-auto">
+              <Button type="submit" variant="primary" size="large" loading={submitting} className="w-full sm:w-auto">
                 Send Message
               </Button>
             </form>

@@ -13,6 +13,20 @@ const compactNum = new Intl.NumberFormat('en', {
 
 export const formatNGN = (amount: number): string => ngn.format(amount);
 
+export function formatMoneyCents(amountCents: number, currency = 'NGN'): string {
+  const major = amountCents / 100;
+  if (currency.toUpperCase() === 'NGN') return ngn.format(major);
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency.toUpperCase(),
+      maximumFractionDigits: 2,
+    }).format(major);
+  } catch {
+    return `${currency.toUpperCase()} ${major.toFixed(2)}`;
+  }
+}
+
 export const formatCompactNumber = (value: number): string => compactNum.format(value);
 
 export const formatPercent = (value: number, decimals = 1): string => `${value.toFixed(decimals)}%`;
