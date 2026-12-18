@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 import { Button, Dialog, TextInput, useModal } from '@/components/ui';
 import { backendApi, type BackendCourse } from '@/lib/backendApi';
-import { uploadCourseCoverImage } from '@/lib/courseMedia';
+import { safeImageSrc, uploadCourseCoverImage } from '@/lib/courseMedia';
 import { ApiError } from '@/lib/http';
 
 function toSlug(value: string): string {
@@ -164,8 +164,8 @@ export function CreateCourseModal({
             Course Cover Image (Optional)
           </label>
           <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-line-strong bg-surface p-3 transition hover:bg-surface-hover">
-            {coverPreview ? (
-              <img src={coverPreview} alt="Cover preview" className="h-12 w-20 rounded object-cover" />
+            {safeImageSrc(coverPreview) ? (
+              <img src={safeImageSrc(coverPreview)} alt="Cover preview" className="h-12 w-20 rounded object-cover" />
             ) : (
               <span className="flex h-12 w-20 items-center justify-center rounded bg-subtle text-fg-secondary">
                 <ImageIcon size={18} aria-hidden />

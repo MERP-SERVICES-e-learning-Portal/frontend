@@ -5,7 +5,7 @@ import {
   Badge, Button, Card, Dialog, EmptyState, PageHeader, SearchField, TextInput, useModal, useToast,
 } from '@/components/ui';
 import { PaginationBar } from '@/components/PaginationBar';
-import { getCachedCourseCover } from '@/lib/courseMedia';
+import { getCachedCourseCover, safeImageSrc } from '@/lib/courseMedia';
 import { CourseHeroHeader } from '@/components/courses/CourseHeroHeader';
 import { CreateCourseModal } from '@/components/courses/CreateCourseModal';
 import { EditCourseModal } from '@/components/courses/EditCourseModal';
@@ -287,7 +287,7 @@ export default function BackendCoursesPage() {
             ) : (
               courses.map((c) => {
                 const isSelected = selected?.id === c.id;
-                const thumb = c.thumbnailUrl || getCachedCourseCover(c.id);
+                const thumb = safeImageSrc(c.thumbnailUrl || getCachedCourseCover(c.id));
                 return (
                   <button
                     key={c.id}

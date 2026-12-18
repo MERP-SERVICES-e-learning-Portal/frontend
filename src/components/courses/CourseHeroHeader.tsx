@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { Badge, Button, Card, ProgressBar, useModal } from '@/components/ui';
 import type { BackendCourse, CourseAnalyticsSummary } from '@/lib/backendApi';
-import { getCachedCourseCover, uploadCourseCoverImage } from '@/lib/courseMedia';
+import { getCachedCourseCover, safeImageSrc, uploadCourseCoverImage } from '@/lib/courseMedia';
 import { formatNGN } from '@/lib/format';
 
 function formatTotalDuration(seconds: number): string {
@@ -83,14 +83,16 @@ export function CourseHeroHeader({
     }
   };
 
+  const safeCoverUrl = safeImageSrc(coverUrl);
+
   return (
     <Card className="overflow-hidden border-line bg-canvas shadow-sm">
       <div className="bg-gradient-to-r from-[var(--color-bg-brand-subtle)] via-canvas to-surface p-6">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-start">
           <div className="group relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-line bg-surface xl:w-60">
-            {coverUrl ? (
+            {safeCoverUrl ? (
               <img
-                src={coverUrl}
+                src={safeCoverUrl}
                 alt={`${course.title} cover`}
                 className="h-full w-full object-cover"
               />

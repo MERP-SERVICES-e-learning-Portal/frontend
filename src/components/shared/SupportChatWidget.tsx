@@ -296,7 +296,9 @@ export function SupportChatWidget() {
       ]);
       toast(`Live support session #${session.ticketNumber} started.`, 'success');
     } catch {
-      const fallbackTicket = `SUP-${Math.floor(1000 + Math.random() * 9000)}`;
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      const fallbackTicket = `SUP-${1000 + (buf[0] % 9000)}`;
       setLiveSession({
         id: `local-${fallbackTicket}`,
         ticketNumber: fallbackTicket,
