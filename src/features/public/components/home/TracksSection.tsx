@@ -16,8 +16,11 @@ export function TracksSection({
   const [category, setCategory] = useState('All');
 
   const visibleCourses = useMemo(() => {
-    const list = category === 'All' ? courses : courses.filter((c) => c.category === category);
-    return list.slice(0, 3);
+    const filtered = category === 'All' ? courses : courses.filter((c) => c.category === category);
+    const ranked = [...filtered].sort(
+      (a, b) => (b._count?.enrollments ?? 0) - (a._count?.enrollments ?? 0),
+    );
+    return ranked.slice(0, 3);
   }, [courses, category]);
 
   return (

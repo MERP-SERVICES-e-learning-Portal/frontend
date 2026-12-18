@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -11,12 +11,10 @@ import {
 import { Parallax, Reveal } from '@/components/shared/Motion';
 import { Button } from '@/components/ui';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
-import type { Course } from '@/lib/api';
+import type { Course, SiteConfigData } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
-const DEFAULT_QUICK_SEARCH_TOPICS = ['UI/UX Design', 'React', 'Brand Design', 'Backend'];
-
-const DEFAULT_DISCIPLINES = [
+const DEFAULT_DISCIPLINES: SiteConfigData['hero']['disciplines'] = [
   {
     label: 'Product Design',
     badge: '6 Modules · Figma Systems',
@@ -58,13 +56,25 @@ export function HeroSection({
     siteConfig?.hero?.disciplines && siteConfig.hero.disciplines.length > 0
       ? siteConfig.hero.disciplines
       : DEFAULT_DISCIPLINES;
-  const quickSearchTopics =
-    siteConfig?.hero?.quickSearchTopics && siteConfig.hero.quickSearchTopics.length > 0
-      ? siteConfig.hero.quickSearchTopics
-      : DEFAULT_QUICK_SEARCH_TOPICS;
   const eyebrow = siteConfig?.hero?.eyebrow ?? 'MERP Design & Engineering Academy';
 
-  const featured = courses.slice(0, 3);
+  // Resolve each discipline slide's pinned course, backfilling any unassigned/archived slots cleanly
+  const featured = useMemo(() => {
+    if (courses.length === 0) return [];
+    const usedIds = new Set<string>();
+    const resolved: Array<Course | undefined> = disciplines.map((d) => {
+      if (!d.courseId) return undefined;
+      const match = courses.find((c) => c.id === d.courseId || c.slug === d.courseId);
+      if (match) usedIds.add(match.id);
+      return match;
+    });
+    const remaining = courses.filter((c) => !usedIds.has(c.id));
+    let remIdx = 0;
+    return resolved
+      .map((item) => item ?? remaining[remIdx++] ?? courses[0])
+      .filter((c): c is Course => Boolean(c));
+  }, [courses, disciplines]);
+
   const currentCourse = featured[activeIdx] ?? courses[0];
   const currentDiscipline = disciplines[activeIdx] ?? disciplines[0];
 
@@ -133,7 +143,7 @@ export function HeroSection({
             {currentDiscipline.description}
           </p>
 
-          <form onSubmit={handleSearch} className="max-w-[520px] space-y-2.5">
+          <form onSubmit={handleSearch} className="max-w-[520px]">
             <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-xl border border-line bg-surface shadow-sm focus-within:border-line-focus focus-within:shadow-focus transition-all">
               <Search className="w-4 h-4 text-fg-tertiary ml-2.5 sm:ml-3 shrink-0" />
               <input
@@ -150,19 +160,6 @@ export function HeroSection({
               >
                 Search
               </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-caption">
-              <span className="text-fg-tertiary mr-1">Popular:</span>
-              {quickSearchTopics.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => navigate(`/courses?q=${encodeURIComponent(topic)}`)}
-                  className="px-2.5 py-1 rounded-full border border-line bg-surface text-fg-secondary hover:border-line-strong hover:text-fg transition-colors"
-                >
-                  {topic}
-                </button>
-              ))}
             </div>
           </form>
 

@@ -7,13 +7,14 @@ import {
   Card,
   PageHeader,
   PageSkeleton,
+  Select,
   Switch,
   Tabs,
   TextArea,
   TextInput,
   useToast,
 } from '@/components/ui';
-import type { SiteConfigData } from '@/lib/api';
+import type { Course, PaginatedResponse, SiteConfigData } from '@/lib/api';
 import { apiRequest } from '@/lib/http';
 
 type StudioTab = 'promo' | 'hero' | 'content' | 'sections';
@@ -29,6 +30,13 @@ export default function WebStudioPage() {
     queryKey: ['admin-web-studio'],
     queryFn: () => apiRequest<SiteConfigData>('/admin/web-studio'),
   });
+
+  const { data: coursesRes } = useQuery({
+    queryKey: ['admin-web-studio-courses'],
+    queryFn: () =>
+      apiRequest<PaginatedResponse<Course> | Course[]>('/public/courses?limit=50', { skipAuth: true }),
+  });
+  const publishedCourses = Array.isArray(coursesRes) ? coursesRes : coursesRes?.items ?? [];
 
   useEffect(() => {
     if (data) setDraft(data);
@@ -207,6 +215,22 @@ export default function WebStudioPage() {
                     }}
                   />
                 </div>
+                <Select
+                  label="Linked Hero Course (3D Card)"
+                  value={disc.courseId ?? ''}
+                  onChange={(e) => {
+                    const next = [...draft.hero.disciplines];
+                    next[idx] = { ...disc, courseId: e.target.value || undefined };
+                    setDraft({ ...draft, hero: { ...draft.hero, disciplines: next } });
+                  }}
+                  options={[
+                    { value: '', label: 'Auto (Backfill from top published courses)' },
+                    ...publishedCourses.map((c) => ({
+                      value: c.id,
+                      label: `${c.title}${c.category ? ` (${c.category})` : ''}`,
+                    })),
+                  ]}
+                />
                 <TextArea
                   label="Hero Description"
                   rows={2}

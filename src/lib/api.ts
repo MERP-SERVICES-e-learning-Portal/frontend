@@ -138,6 +138,7 @@ export interface SiteConfigData {
       badge: string;
       outcome: string;
       description: string;
+      courseId?: string;
     }>;
   };
   merp500: {
