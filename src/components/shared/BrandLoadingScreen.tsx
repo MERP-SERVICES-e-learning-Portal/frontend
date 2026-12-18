@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
-const STAGES = [
-  'Initializing Studio',
-  'Loading Curriculum',
-  'Preparing Experience',
-] as const;
+interface BrandLoadingScreenProps {
+  /** Pass the active pathname so the cinematic loader plays on initial load and every screen transition. */
+  routeKey?: string;
+}
 
 /**
- * Choreographed studio preloader shown on initial page load.
- * Runs a smooth 0–100% progress sequence (~1.6s) followed by a vertical curtain reveal.
+ * Intentional, studio-grade cinematic preloader across initial load & route screens:
+ * 1. Masked logo rise-in
+ * 2. Unhurried choreographed progress curve with brief poise & settle at 100%
+ * 3. Smooth architectural upward curtain wipe revealing the screen beneath
  */
-export function BrandLoadingScreen() {
+export function BrandLoadingScreen({ routeKey = '/' }: BrandLoadingScreenProps) {
+  const isFirstMount = useRef(true);
   const [progress, setProgress] = useState(0);
-  const [phase, setPhase] = useState<'visible' | 'exiting' | 'done'>(() => {
+  const [mounted, setMounted] = useState(false);
+  const [phase, setPhase] = useState<'visible' | 'settling' | 'exiting' | 'done'>(() => {
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,106 +26,131 @@ export function BrandLoadingScreen() {
     return 'visible';
   });
 
+  // Reset & replay the cinematic transition whenever the route screen changes
   useEffect(() => {
-    if (phase !== 'visible') return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPhase('done');
+      return;
+    }
 
-    const duration = 1600;
+    setProgress(0);
+    setMounted(false);
+    setPhase('visible');
+
+    const initial = isFirstMount.current;
+    isFirstMount.current = false;
+
+    const duration = initial ? 3000 : 1800;
+    const settleDuration = initial ? 380 : 240;
+    const exitDuration = initial ? 1050 : 850;
+
+    const frame = window.requestAnimationFrame(() => setMounted(true));
     const start = performance.now();
     let rafId = 0;
+    let settleTimer = 0;
+    let exitTimer = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const t = Math.min(elapsed / duration, 1);
-      // Ease-out cubic curve so progress accelerates smoothly and settles at 100%
-      const eased = 1 - Math.pow(1 - t, 3);
+      const t = Math.min((now - start) / duration, 1);
+      // Intentional 3-beat studio curve: steady launch -> brief poise -> confident finish
+      let eased: number;
+      if (t < 0.55) {
+        eased = (t / 0.55) * 0.68;
+      } else if (t < 0.75) {
+        eased = 0.68 + ((t - 0.55) / 0.2) * 0.08;
+      } else {
+        const tail = (t - 0.75) / 0.25;
+        eased = 0.76 + (1 - Math.pow(1 - tail, 2)) * 0.24;
+      }
+
       setProgress(Math.round(eased * 100));
 
       if (t < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        setPhase('exiting');
+        setPhase('settling');
+        settleTimer = window.setTimeout(() => {
+          setPhase('exiting');
+          exitTimer = window.setTimeout(() => {
+            setPhase('done');
+          }, exitDuration);
+        }, settleDuration);
       }
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase !== 'exiting') return;
-    const exitTimer = window.setTimeout(() => {
-      setPhase('done');
-    }, 600);
-    return () => window.clearTimeout(exitTimer);
-  }, [phase]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
+      window.clearTimeout(exitTimer);
+    };
+  }, [routeKey]);
 
   if (phase === 'done') return null;
-
-  const stageLabel =
-    progress < 38 ? STAGES[0] : progress < 78 ? STAGES[1] : STAGES[2];
 
   return (
     <div
       role="status"
       aria-label="Loading MERP Academy"
       className={cn(
-        'fixed inset-0 z-[120] flex flex-col justify-between bg-[#160A13] text-white px-6 py-8 sm:px-10 sm:py-10 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
-        phase === 'exiting'
-          ? 'opacity-0 -translate-y-6 pointer-events-none'
-          : 'opacity-100 translate-y-0',
+        'fixed inset-0 z-[120] flex flex-col items-center justify-center bg-canvas px-6 transition-transform duration-[1000ms] ease-[cubic-bezier(0.83,0,0.17,1)] will-change-transform',
+        phase === 'exiting' ? '-translate-y-full pointer-events-none' : 'translate-y-0',
       )}
     >
-      {/* Top Bar */}
-      <div className="flex items-center justify-between text-caption uppercase tracking-[0.22em] text-white/50">
-        <span>MERP Academy</span>
-        <span className="font-mono text-[#DCC921]">{String(progress).padStart(2, '0')}%</span>
-      </div>
-
-      {/* Center Stage: Framed Brand Mark & Kinetic Tagline */}
-      <div className="mx-auto w-full max-w-[360px] flex flex-col items-center text-center space-y-7">
-        <div className="relative p-5">
-          {/* Corner Frame Brackets */}
-          <span aria-hidden="true" className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#DCC921]/70 rounded-tl-sm" />
-          <span aria-hidden="true" className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#DCC921]/70 rounded-tr-sm" />
-          <span aria-hidden="true" className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#DCC921]/70 rounded-bl-sm" />
-          <span aria-hidden="true" className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#DCC921]/70 rounded-br-sm" />
-
-          <div className="rounded-xl bg-white px-5 py-3 shadow-sm">
+      <div
+        className={cn(
+          'w-full max-w-[340px] flex flex-col items-center gap-8 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          phase === 'exiting' ? 'opacity-0 scale-[0.97]' : 'opacity-100 scale-100',
+        )}
+      >
+        {/* Masked cinematic logo rise */}
+        <div className="overflow-hidden py-1">
+          <div
+            className={cn(
+              'rounded-lg bg-white px-4 py-2 transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+              mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
+            )}
+          >
             <img
               src="/brand/merp-logo.svg"
               alt="MERP Academy"
-              width={148}
-              height={52}
-              className="h-9 sm:h-10 w-auto block select-none"
+              width={140}
+              height={49}
+              className="h-8 sm:h-9 w-auto block select-none"
             />
           </div>
         </div>
 
-        <div className="space-y-2">
-          <p className="font-display font-bold text-h2 sm:text-h1 tracking-[-0.02em] text-white">
-            Design. Engineering.{' '}
-            <span className="font-serif italic font-normal text-[#FFCCF4]">Craft.</span>
-          </p>
-          <p className="text-caption uppercase tracking-[0.22em] text-white/60">
-            {stageLabel}
-          </p>
-        </div>
-
-        {/* Smooth Progress Track */}
-        <div className="w-full space-y-2">
-          <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+        {/* Sleek 2px hairline progress track + tabular counter */}
+        <div
+          className={cn(
+            'w-full flex items-center gap-4 transition-opacity duration-700 delay-150',
+            mounted ? 'opacity-100' : 'opacity-0',
+          )}
+        >
+          <div className="relative flex-1 h-[2px] overflow-hidden rounded-full bg-line">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#FFCCF4] via-[#DCC921] to-white transition-[width] duration-75 ease-out"
+              className="h-full bg-brand relative transition-[width] duration-100 ease-out"
               style={{ width: `${progress}%` }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className="absolute right-0 top-1/2 -translate-y-1/2 h-2 w-8 rounded-full bg-brand/50 blur-[2px]"
+              />
+            </div>
           </div>
+          <span className="font-mono text-[11px] tracking-[0.14em] text-fg-secondary tabular-nums w-9 text-right">
+            {String(progress).padStart(2, '0')}
+          </span>
         </div>
       </div>
 
-      {/* Bottom Caption */}
-      <div className="flex items-center justify-center text-caption tracking-[0.18em] uppercase text-white/40">
-        <span>Studio-Grade Learning Platform</span>
-      </div>
+      {/* Crisp bottom curtain edge */}
+      <div aria-hidden="true" className="absolute bottom-0 inset-x-0 h-px bg-line-strong" />
     </div>
   );
 }
@@ -130,15 +158,15 @@ export function BrandLoadingScreen() {
 /**
  * Clean inline loading view used for Suspense route transitions and portal redirects.
  */
-export function RouteLoadingScreen({ label = 'Loading experience…' }: { label?: string }) {
+export function RouteLoadingScreen({ label = 'Loading…' }: { label?: string }) {
   return (
     <div
       role="status"
       aria-label={label}
       className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-16"
     >
-      <div className="w-full max-w-[240px] flex flex-col items-center text-center space-y-4">
-        <div className="rounded-lg border border-line bg-white px-3 py-1.5">
+      <div className="w-full max-w-[220px] flex flex-col items-center gap-5">
+        <div className="rounded-lg bg-white px-3 py-1.5">
           <img
             src="/brand/merp-logo.svg"
             alt="MERP Academy"
@@ -147,13 +175,12 @@ export function RouteLoadingScreen({ label = 'Loading experience…' }: { label?
             className="h-6 w-auto block select-none"
           />
         </div>
-        <div className="h-[2.5px] w-full overflow-hidden rounded-full bg-subtle">
+        <div className="w-full h-[2px] overflow-hidden rounded-full bg-line">
           <div
-            className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#671355] to-[#DCC921]"
-            style={{ animation: 'merp-btn-loader 1.05s cubic-bezier(0.22,1,0.36,1) infinite' }}
+            className="h-full w-1/2 bg-brand"
+            style={{ animation: 'merp-btn-loader 1.25s cubic-bezier(0.22,1,0.36,1) infinite' }}
           />
         </div>
-        <p className="text-caption text-fg-secondary">{label}</p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { StudioCursor } from '@/components/shared/StudioCursor';
-import { RouteLoadingScreen } from '@/components/shared/BrandLoadingScreen';
+import { BrandLoadingScreen, RouteLoadingScreen } from '@/components/shared/BrandLoadingScreen';
 import { ErrorBoundary } from '@/components/ui';
 import { trackPageView } from '@/lib/analytics';
 import { getLmsUrl } from '@/lib/lmsUrl';
@@ -58,6 +58,7 @@ function RootShell() {
 
   return (
     <>
+      <BrandLoadingScreen routeKey={pathname} />
       <StudioCursor />
       <ScrollRestoration />
       <Outlet />
