@@ -13,11 +13,12 @@ import {
 } from 'lucide-react';
 import { Reveal } from '@/components/shared/Motion';
 import { SplitHero } from '@/components/shared/SplitHero';
-import { Button, Select, TextArea, TextInput, useToast } from '@/components/ui';
+import { Button, Select, TextArea, TextInput, useModal, useToast } from '@/components/ui';
 import { FaqSection } from '@/features/public/components/home/FaqSection';
 import { Merp500BandSection } from '@/features/public/components/home/Merp500BandSection';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { supportApi } from '@/lib/api';
+import { getLmsUrl } from '@/lib/lmsUrl';
 
 const PROGRAM_METRICS = [
   { icon: Users, value: '500', label: 'Builders Target', detail: 'Rolling cohorts across design & engineering' },
@@ -80,6 +81,7 @@ const EXPERIENCE_LEVELS = [
 
 export default function Merp500Page() {
   const toast = useToast();
+  const modal = useModal();
   const { data: siteConfig } = useSiteConfig();
   const cms = siteConfig?.merp500;
 
@@ -130,6 +132,21 @@ export default function Merp500Page() {
       });
       setTicketNumber(created.ticketNumber);
       toast(`Application received (${created.ticketNumber}).`, 'success');
+      void modal.communicate({
+        eyebrow: 'MERP 500 Cohort',
+        title: 'Application Logged',
+        badge: 'In Queue',
+        tone: 'success',
+        message: `Thank you, ${trimmedName}. Your MERP 500 cohort seat reservation has been recorded.`,
+        details: [
+          { label: 'Application Ref', value: created.ticketNumber, mono: true },
+          { label: 'Selected Track', value: track },
+          { label: 'Experience Level', value: level },
+          { label: 'Email', value: trimmedEmail },
+        ],
+        note: 'Our admissions desk reviews cohort applications on a rolling basis and sends onboarding dates directly to your inbox.',
+        secondaryLabel: 'Done',
+      });
       setName('');
       setEmail('');
       setPhone('');
@@ -142,7 +159,7 @@ export default function Merp500Page() {
   };
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* 1. Reusable Full-Bleed Hero */}
       <SplitHero
         eyebrow={cms?.eyebrow ?? 'MERP 500 Initiative'}
@@ -153,8 +170,8 @@ export default function Merp500Page() {
           cms?.description ??
           'An accelerated cohort built to take committed learners from fundamentals to portfolio-ready execution alongside practicing mentors.'
         }
-        imageSrc="/images/studio-outcome.jpg"
-        imageAlt="MERP 500 graduate presenting a portfolio project in the studio"
+        imageSrc="/images/studio-curriculum.jpg"
+        imageAlt="MERP 500 builders collaborating in the design and engineering studio"
         captionEyebrow="Rolling 4-Week Cohorts"
         captionTitle="Hands-on studio execution with mentor critiques."
         actions={
@@ -184,7 +201,7 @@ export default function Merp500Page() {
 
       {/* 2. Program Highlights Strip */}
       <section className="bg-surface border-b border-line py-10 sm:py-14">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {PROGRAM_METRICS.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -211,7 +228,7 @@ export default function Merp500Page() {
       {/* 4. How Admission Works & Eligible Tracks */}
       <section className="bg-canvas border-b border-line py-14 sm:py-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <Reveal className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 min-w-0 space-y-6">
             <div className="space-y-3">
               <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
                 Cohort Journey
@@ -245,7 +262,7 @@ export default function Merp500Page() {
             </div>
           </Reveal>
 
-          <Reveal delay={100} className="lg:col-span-7 space-y-6">
+          <Reveal delay={100} className="lg:col-span-7 min-w-0 space-y-6">
             <div className="flex items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
@@ -292,7 +309,7 @@ export default function Merp500Page() {
       {/* 5. Cohort Application & Seat Reservation */}
       <section id="merp500-apply" className="bg-surface border-b border-line py-14 sm:py-24 scroll-mt-20">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <Reveal className="lg:col-span-5 space-y-5">
+          <Reveal className="lg:col-span-5 min-w-0 space-y-5">
             <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
               Cohort Admissions
             </p>
@@ -319,8 +336,8 @@ export default function Merp500Page() {
             </ul>
           </Reveal>
 
-          <Reveal delay={100} className="lg:col-span-7">
-            <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8 lg:p-10 shadow-overlay">
+          <Reveal delay={100} className="lg:col-span-7 min-w-0">
+            <div className="rounded-2xl border border-line bg-canvas p-5 sm:p-8 lg:p-10 shadow-sm">
               {ticketNumber ? (
                 <div className="py-6 space-y-6">
                   <div className="w-12 h-12 rounded-2xl bg-brand-subtle text-fg-brand flex items-center justify-center">
@@ -413,10 +430,10 @@ export default function Merp500Page() {
 
                   <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <p className="text-caption text-fg-tertiary">
-                      Already have an account?{' '}
-                      <Link to="/login" className="text-fg-secondary underline hover:text-fg">
-                        Sign in to Learner Portal
-                      </Link>
+                      Already enrolled in a cohort?{' '}
+                      <a href={getLmsUrl()} className="text-fg-secondary underline hover:text-fg">
+                        Open Learner Portal
+                      </a>
                     </p>
                     <Button
                       type="submit"

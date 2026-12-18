@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from '@/components/shared/Motion';
 import { SplitHero } from '@/components/shared/SplitHero';
-import { Button, TextArea, TextInput, useToast } from '@/components/ui';
+import { Button, TextArea, TextInput, useModal, useToast } from '@/components/ui';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
 import { supportApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -79,6 +79,7 @@ type SubmittedTicket = {
 
 export default function ContactPage() {
   const toast = useToast();
+  const modal = useModal();
   const { data: siteConfig } = useSiteConfig();
   const contactCms = siteConfig?.contact;
   const inquiryTopics = contactCms?.topics?.length ? contactCms.topics : INQUIRY_TOPICS;
@@ -167,6 +168,21 @@ export default function ContactPage() {
         name: trimmedName,
       });
       toast(`Inquiry received (${created.ticketNumber}).`, 'success');
+      void modal.communicate({
+        eyebrow: 'Admissions & Support',
+        title: 'Inquiry Received',
+        badge: 'Confirmed',
+        tone: 'success',
+        message: `Thank you, ${trimmedName}. Your inquiry has been routed to our admissions and studio team.`,
+        details: [
+          { label: 'Ticket Reference', value: created.ticketNumber, mono: true },
+          { label: 'Topic', value: topic },
+          { label: 'Reply Email', value: trimmedEmail },
+          { label: 'Studio Hours', value: studioHours },
+        ],
+        note: slaNote,
+        secondaryLabel: 'Done',
+      });
       setName('');
       setEmail('');
       setPhone('');
@@ -180,7 +196,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Hero — Reusable SplitHero matching Landing & About Us full-bleed hero architecture */}
       <SplitHero
         eyebrow={contactCms?.eyebrow ?? 'Contact & Admissions'}
@@ -305,7 +321,7 @@ export default function ContactPage() {
 
           {/* Right Column: Interactive Inquiry Composer */}
           <Reveal delay={100} className="lg:col-span-7">
-            <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8 lg:p-10 shadow-overlay">
+            <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-8 lg:p-10 shadow-sm">
               {submitted ? (
                 <div className="py-6 sm:py-10 space-y-6">
                   <div className="w-12 h-12 rounded-2xl bg-brand-subtle text-fg-brand flex items-center justify-center">

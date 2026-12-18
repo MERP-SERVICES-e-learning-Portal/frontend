@@ -99,7 +99,7 @@ export function CourseCard({
       <button
         type="button"
         onClick={() => onNotify?.(course)}
-        className="group text-left w-full flex flex-col rounded-xl border border-line bg-canvas overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-strong hover:shadow-float"
+        className="group text-left w-full flex flex-col rounded-xl border border-line bg-canvas overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-md"
       >
         {cardBody}
       </button>
@@ -111,7 +111,7 @@ export function CourseCard({
       to={href}
       data-cursor="view"
       onClick={() => trackEvent('course_card_click', { courseId: course.id, title: course.title })}
-      className="group flex flex-col rounded-xl border border-line bg-canvas overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-strong hover:shadow-float"
+      className="group flex flex-col rounded-xl border border-line bg-canvas overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-md"
     >
       {cardBody}
     </Link>

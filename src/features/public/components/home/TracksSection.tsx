@@ -4,6 +4,7 @@ import { Button, EmptyState } from '@/components/ui';
 import { CategoryTabs } from '@/components/shared/CategoryTabs';
 import { Parallax, Reveal } from '@/components/shared/Motion';
 import type { Course } from '@/lib/api';
+import { getLmsUrl } from '@/lib/lmsUrl';
 import { CourseCard } from '@/features/public/components/CourseCard';
 import {
   CourseWaitlistModal,
@@ -69,7 +70,7 @@ export function TracksSection({
               <div className="grid grid-cols-12 gap-5 items-center">
                 <div className="col-span-6">
                   <Parallax speed={0.05}>
-                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
                       <img
                         src="/images/course-section1-uiux.png"
                         alt="Design critique in the MERP studio"
@@ -115,7 +116,7 @@ export function TracksSection({
               Learn step by step with hands-on projects, friendly feedback from working designers and engineers, and a portfolio you’ll be proud to share.
             </p>
             {/* Mobile: Feature image sits before the CTA buttons */}
-            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
               <img
                 src="/images/course-section1-uiux.png"
                 alt="Design critique in the MERP studio"
@@ -123,9 +124,9 @@ export function TracksSection({
                 loading="lazy"
               />
             </div>
-            <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
-              <Button to="/register" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-                Start for Free
+            <div className="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Button href={getLmsUrl()} variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+                Start Learning
               </Button>
               <Button to="/courses" variant="ghost" size="large" className="w-full sm:w-auto">
                 Explore Tracks

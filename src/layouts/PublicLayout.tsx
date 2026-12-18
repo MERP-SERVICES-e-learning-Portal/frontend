@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react';
-import { Avatar, Button, Logo, SkipLink, ThemeToggle, useToast } from '@/components/ui';
+import { Button, Logo, SkipLink, ThemeToggle, useToast } from '@/components/ui';
 import { PromoBanner } from '@/components/shared/PromoBanner';
 import { SupportChatWidget } from '@/components/shared/SupportChatWidget';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
-import { useAuth } from '@/store/AuthContext';
 import { usePublishedCourses } from '@/features/public/hooks/usePublishedCourses';
-import { isPortalRole } from '@/lib/rbac';
 import { siteCmsApi } from '@/lib/api';
+import { getLmsUrl } from '@/lib/lmsUrl';
 import { cn } from '@/lib/utils';
 
 const MOBILE_LINKS = [
@@ -19,7 +18,6 @@ const MOBILE_LINKS = [
 ];
 
 export default function PublicLayout() {
-  const { user } = useAuth();
   const toast = useToast();
   const { pathname } = useLocation();
   const { data: courses = [] } = usePublishedCourses();
@@ -217,27 +215,12 @@ export default function PublicLayout() {
     </nav>
   );
 
-  const portalPath = user && isPortalRole(user.role) ? '/admin' : '/app';
-  const portalLabel = user && isPortalRole(user.role) ? 'Admin Portal' : 'Learner Portal';
-
   const rightActions = (
     <div className="hidden lg:flex items-center justify-end gap-3 shrink-0">
       <ThemeToggle variant="icon" />
-      {user ? (
-        <Button to={portalPath} variant="primary" size="small" iconRight={ArrowUpRight}>
-          <Avatar name={user.fullName} size={18} accent="yellow" />
-          <span>{portalLabel}</span>
-        </Button>
-      ) : (
-        <div className="flex items-center gap-2">
-          <Button to="/login" variant="ghost" size="small">
-            Sign in
-          </Button>
-          <Button to="/register" variant="primary" size="small" iconRight={ArrowUpRight}>
-            Enroll now
-          </Button>
-        </div>
-      )}
+      <Button href={getLmsUrl()} variant="primary" size="small" iconRight={ArrowUpRight}>
+        Learner Portal
+      </Button>
     </div>
   );
 
@@ -319,21 +302,10 @@ export default function PublicLayout() {
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-3 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {user ? (
-                <Button to="/app" variant="primary" className="sm:col-span-2" onClick={() => setMobileOpen(false)}>
-                  Open Learner Portal
-                </Button>
-              ) : (
-                <>
-                  <Button to="/login" variant="secondary" onClick={() => setMobileOpen(false)}>
-                    Sign in
-                  </Button>
-                  <Button to="/register" variant="primary" onClick={() => setMobileOpen(false)}>
-                    Enroll now
-                  </Button>
-                </>
-              )}
+            <div className="pt-3 border-t border-line grid grid-cols-1 gap-2">
+              <Button href={getLmsUrl()} variant="primary" iconRight={ArrowUpRight} onClick={() => setMobileOpen(false)}>
+                Open Learner Portal
+              </Button>
             </div>
           </div>
         )}
@@ -360,8 +332,8 @@ export default function PublicLayout() {
             </div>
 
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto shrink-0">
-              <Button to="/register" variant="highlight" size="medium" iconRight={ArrowUpRight} className="w-full sm:w-auto">
-                Start for Free
+              <Button href={getLmsUrl()} variant="highlight" size="medium" iconRight={ArrowUpRight} className="w-full sm:w-auto">
+                Open Learner Portal
               </Button>
               <Button
                 to="/courses"
@@ -415,7 +387,7 @@ export default function PublicLayout() {
               <ul className="space-y-2.5 text-body-md text-white/75">
                 <li><Link to="/about" className="hover:text-white transition-colors">About MERP</Link></li>
                 <li><Link to="/contact" className="hover:text-white transition-colors">Admissions</Link></li>
-                <li><Link to="/app" className="hover:text-white transition-colors">Student Portal</Link></li>
+                <li><a href={getLmsUrl()} className="hover:text-white transition-colors">Learner Portal</a></li>
                 <li><Link to="/honor-code" className="hover:text-white transition-colors">Honor Code</Link></li>
               </ul>
             </div>

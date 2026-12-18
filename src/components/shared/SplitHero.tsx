@@ -14,6 +14,7 @@ interface SplitHeroProps {
   captionTitle?: string;
   actions: ReactNode;
   minHeightClass?: string;
+  imageClassName?: string;
 }
 
 /**
@@ -33,6 +34,7 @@ export function SplitHero({
   captionTitle,
   actions,
   minHeightClass = 'lg:min-h-[85vh]',
+  imageClassName = 'object-center',
 }: SplitHeroProps) {
   return (
     <section
@@ -41,17 +43,12 @@ export function SplitHero({
         minHeightClass,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] rounded-full bg-brand-subtle opacity-60 blur-3xl"
-      />
-
-      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
-        <Reveal className="lg:col-span-6 space-y-5 sm:space-y-7">
+      <div className="relative w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-28 pb-12 sm:pt-36 sm:pb-20 lg:pt-44 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+        <Reveal className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-7">
           <p className="text-caption uppercase tracking-[0.2em] text-fg-brand font-semibold">
             {eyebrow}
           </p>
-          <h1 className="font-display font-bold text-[32px] leading-[1.1] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
+          <h1 className="font-display font-bold text-[30px] leading-[1.12] sm:text-[46px] md:text-[52px] xl:text-[58px] tracking-[-0.03em] text-fg">
             {titlePrefix}{' '}
             <span className="font-serif italic font-normal text-fg-brand">{titleAccent}</span>
             {titleSuffix ? ` ${titleSuffix}` : '.'}
@@ -61,27 +58,27 @@ export function SplitHero({
           </p>
 
           {/* Mobile inline visual before CTA buttons */}
-          <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay">
-            <img src={imageSrc} alt={imageAlt} className="w-full h-full object-cover" />
+          <div className="lg:hidden aspect-[16/10] w-full rounded-2xl overflow-hidden border border-line bg-subtle shadow-sm">
+            <img src={imageSrc} alt={imageAlt} className={cn('w-full h-full object-cover', imageClassName)} />
           </div>
 
-          <div className="pt-1 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="pt-1 grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3">
             {actions}
           </div>
         </Reveal>
 
-        <Parallax speed={-0.08} className="hidden lg:block lg:col-span-6">
+        <Parallax speed={-0.08} className="hidden lg:block lg:col-span-6 min-w-0">
           <Reveal delay={120}>
-            <div className="relative">
+            <div className="relative pr-2.5 pb-3">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-2.5 translate-y-3 rounded-2xl bg-brand-subtle border border-line"
               />
-              <div className="relative aspect-[16/11] rounded-2xl overflow-hidden border border-line bg-subtle shadow-overlay">
-                <img src={imageSrc} alt={imageAlt} className="w-full h-full object-cover" />
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-line bg-subtle shadow-sm">
+                <img src={imageSrc} alt={imageAlt} className={cn('w-full h-full object-cover', imageClassName)} />
                 {(captionEyebrow || captionTitle) && (
                   <>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
                       {captionEyebrow && (
                         <p className="text-caption uppercase tracking-widest text-white/75">

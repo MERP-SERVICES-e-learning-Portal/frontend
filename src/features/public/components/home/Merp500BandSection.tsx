@@ -56,7 +56,7 @@ export function Merp500BandSection({ onCtaClick }: { onCtaClick?: () => void } =
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 backdrop-blur-sm overflow-hidden shadow-overlay"
+        className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 overflow-hidden"
       >
         <div className="px-5 sm:px-7 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 bg-white/[0.02]">
           <span className="text-caption uppercase tracking-widest text-white/60 font-medium">

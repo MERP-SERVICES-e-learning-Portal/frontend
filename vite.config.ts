@@ -9,6 +9,17 @@ const proxyTarget = process.env.VITE_PROXY_TARGET || 'http://localhost:14000';
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'query-vendor': ['@tanstack/react-query'],
+          'icons-vendor': ['lucide-react'],
+        },
+      },
+    },
+  },
   cacheDir: isDocker ? '/tmp/.vite' : 'node_modules/.vite',
   server: {
     host: isDocker ? '0.0.0.0' : 'localhost',

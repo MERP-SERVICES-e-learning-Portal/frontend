@@ -3,13 +3,14 @@ import { Parallax, Reveal } from '@/components/shared/Motion';
 import { SplitHero } from '@/components/shared/SplitHero';
 import { Button } from '@/components/ui';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
+import { getLmsUrl } from '@/lib/lmsUrl';
 
 export default function AboutPage() {
   const { data: siteConfig } = useSiteConfig();
   const about = siteConfig?.about;
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Hero — Reusable SplitHero matching Landing HeroSection architecture */}
       <SplitHero
         eyebrow={about?.eyebrow ?? 'MERP Design & Engineering Academy'}
@@ -26,8 +27,8 @@ export default function AboutPage() {
         minHeightClass="lg:min-h-[90vh]"
         actions={
           <>
-            <Button to="/register" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
-              Start for Free
+            <Button href={getLmsUrl()} variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
+              Start Learning
             </Button>
             <Button to="/courses" variant="secondary" size="large" icon={Compass} className="w-full sm:w-auto">
               Explore Courses
@@ -44,11 +45,11 @@ export default function AboutPage() {
               <div className="grid grid-cols-12 gap-5 items-center">
                 <div className="col-span-6">
                   <Parallax speed={0.05}>
-                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle shadow-float">
+                    <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
                       <img
-                        src="/images/studio-mentorship.jpg"
-                        alt="Mentor guiding a learner in the MERP studio"
-                        className="w-full h-full object-cover"
+                        src="/images/studio-outcome.jpg"
+                        alt="Graduate presenting a portfolio in the studio"
+                        className="w-full h-full object-cover object-top"
                         loading="lazy"
                       />
                     </div>
@@ -56,7 +57,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="col-span-6 space-y-5">
-                  <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
+                  <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle border border-line">
                     <img
                       src="/images/course-section1-uiux.png"
                       alt="Design studio critique session"
@@ -64,10 +65,10 @@ export default function AboutPage() {
                       loading="lazy"
                     />
                   </div>
-                  <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle shadow-md">
+                  <div className="aspect-[16/11] rounded-2xl overflow-hidden bg-subtle border border-line">
                     <img
-                      src="/images/studio-outcome.jpg"
-                      alt="Graduate presenting a portfolio in the studio"
+                      src="/images/studio-mentorship.jpg"
+                      alt="Mentor guiding a learner in the MERP studio"
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
@@ -93,7 +94,7 @@ export default function AboutPage() {
             </p>
 
             {/* Mobile inline visual before CTA buttons */}
-            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle shadow-float">
+            <div className="lg:hidden aspect-[16/10] rounded-2xl overflow-hidden bg-subtle border border-line shadow-sm">
               <img
                 src="/images/studio-mentorship.jpg"
                 alt="Mentor guiding a learner in the MERP studio"
@@ -102,7 +103,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3">
               <Button to="/courses" variant="primary" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
                 Explore Tracks
               </Button>
@@ -130,7 +131,7 @@ export default function AboutPage() {
             <p className="text-body-lg text-white/80 leading-[1.75]">
               We are on a mission to establish the largest hub of technical expertise in Africa. Our goal is to empower and guide young minds in acquiring the essential skills needed to thrive in the ever-evolving landscape of the tech industry and to pave their way towards promising careers.
             </p>
-            <div className="pt-2 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-3">
               <Button to="/merp500" variant="highlight" size="large" iconRight={ArrowRight} className="w-full sm:w-auto">
                 Join MERP 500
               </Button>
@@ -146,7 +147,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={100} className="lg:col-span-6">
-            <div className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 backdrop-blur-sm p-6 sm:p-8 space-y-5 shadow-overlay">
+            <div className="rounded-2xl border border-white/15 bg-[#1B0C17]/95 p-6 sm:p-8 space-y-5">
               <p className="text-caption uppercase tracking-widest text-white/60 font-medium">
                 Ready To Take That First Step?
               </p>

@@ -310,6 +310,16 @@ export const coursesApi = {
       `/courses/lessons/${encodeURIComponent(lessonId)}/playback`,
     );
   },
+
+  askTutor(
+    courseId: string,
+    question: string,
+  ): Promise<{ answer: string; citations?: Array<{ lessonId?: string; content?: string }> }> {
+    return apiRequest(`/courses/${encodeURIComponent(courseId)}/tutor/ask`, {
+      method: 'POST',
+      body: JSON.stringify({ question }),
+    });
+  },
 };
 
 export const siteCmsApi = {
@@ -447,6 +457,70 @@ export const commerceApi = {
     courseId: string;
   }> {
     return apiRequest(`/commerce/orders/${encodeURIComponent(orderId)}/verify`);
+  },
+
+  getPlans(): Promise<{
+    plans: Array<{
+      planType: string;
+      label: string;
+      ngnKobo: number;
+      usdCents: number;
+      durationDays: number;
+    }>;
+    b2bSeatPricing: { ngnKobo: number; usdCents: number; minSeats: number; maxSeats: number };
+  }> {
+    return apiRequest('/commerce/plans', { skipAuth: true });
+  },
+
+  checkoutSubscription(payload: {
+    planType: 'MONTHLY_ALL_ACCESS' | 'ANNUAL_ALL_ACCESS' | 'MERP_500_COHORT';
+    currency?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{ id: string; authorizationUrl?: string | null; reference?: string }> {
+    return apiRequest('/commerce/subscriptions/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  checkoutTeamLicense(payload: {
+    companyName: string;
+    totalSeats: number;
+    courseId?: string;
+    currency?: string;
+    provider?: 'PAYSTACK' | 'STRIPE';
+    callbackUrl?: string;
+  }): Promise<{ id: string; authorizationUrl?: string | null; reference?: string }> {
+    return apiRequest('/commerce/team-licenses/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  listMyTeamLicenses(): Promise<
+    Array<{
+      id: string;
+      companyName: string;
+      totalSeats: number;
+      usedSeats: number;
+      status: string;
+      course?: { id: string; title: string } | null;
+      invites: Array<{ id: string; email: string; token: string; status: string }>;
+    }>
+  > {
+    return apiRequest('/commerce/team-licenses/my');
+  },
+
+  inviteTeamSeat(licenseId: string, email: string) {
+    return apiRequest(`/commerce/team-licenses/${encodeURIComponent(licenseId)}/invite`, {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  getMyReferral(): Promise<{ code: string; creditCents: number; totalReferrals: number }> {
+    return apiRequest('/commerce/referral/my');
   },
 
   async orders(): Promise<CommerceOrder[]> {
