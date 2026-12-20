@@ -3,6 +3,7 @@ import { AlertTriangle, CheckCircle2, Copy, ExternalLink, Info, ShieldAlert, XCi
 import { Button } from './Button';
 import { Dialog } from './Feedback';
 import { Badge } from './Display';
+import { sanitizeSafeHref } from '@/lib/security';
 import { cn } from '@/lib/utils';
 
 export type ModalTone = 'info' | 'success' | 'warning' | 'danger';
@@ -260,7 +261,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
                         variant="ghost"
                         size="small"
                         icon={ExternalLink}
-                        onClick={() => window.open(active.options.copyLink!.url, '_blank', 'noopener,noreferrer')}
+                        onClick={() => window.open(sanitizeSafeHref(active.options.copyLink!.url), '_blank', 'noopener,noreferrer')}
                       >
                         Open
                       </Button>

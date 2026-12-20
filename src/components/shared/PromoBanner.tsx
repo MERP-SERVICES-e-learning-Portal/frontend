@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, X } from 'lucide-react';
 import { useSiteConfig } from '@/features/public/hooks/useSiteConfig';
+import { safeNextPath } from '@/lib/security';
 
 export function PromoBanner({
   visible,
@@ -15,6 +16,8 @@ export function PromoBanner({
 
   if (!showSection || !promo?.enabled || !visible) return null;
 
+  const ctaPath = safeNextPath(promo.ctaHref, '/merp500');
+
   return (
     <div className="bg-[#24101F] text-white border-b border-white/10">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 min-h-10 py-2 flex items-center justify-between gap-3 text-caption sm:text-label-sm">
@@ -25,7 +28,7 @@ export function PromoBanner({
           </span>
           <p className="truncate text-white/90">{promo.message}</p>
           <Link
-            to={promo.ctaHref || '/merp500'}
+            to={ctaPath}
             className="hidden sm:inline-flex items-center gap-1 text-[#FFCCF4] font-semibold hover:underline shrink-0"
           >
             <span>{promo.ctaLabel}</span>
@@ -35,7 +38,7 @@ export function PromoBanner({
 
         <div className="flex items-center gap-2 shrink-0">
           <Link
-            to={promo.ctaHref || '/merp500'}
+            to={ctaPath}
             className="sm:hidden inline-flex items-center gap-1 text-[#FFCCF4] font-semibold hover:underline"
           >
             <span>{promo.ctaLabel}</span>

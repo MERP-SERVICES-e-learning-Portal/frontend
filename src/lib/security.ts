@@ -38,6 +38,49 @@ export function safeNextPath(raw: string | null | undefined, fallback = '/'): st
   return trimmed;
 }
 
+/**
+ * Validates external or internal navigation hrefs against XSS schemes (`javascript:`, `vbscript:`, `data:`).
+ * Allows only relative `/...` or `#...` paths, `https:`, `http:`, `mailto:`, and `tel:`.
+ */
+export function sanitizeSafeHref(raw: string | null | undefined, fallback = '#'): string {
+  if (!raw) return fallback;
+  const trimmed = raw.replace(CONTROL_CHARS, '').trim();
+  if (!trimmed) return fallback;
+  if (trimmed.startsWith('#') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (['https:', 'http:', 'mailto:', 'tel:'].includes(parsed.protocol)) {
+      return parsed.href;
+    }
+  } catch {
+    // Reject malformed URLs
+  }
+  return fallback;
+}
+
+/**
+ * Validates image URLs (`https:`, `http:`, or relative `/...`), blocking `javascript:` and `data:` SVG/HTML payloads.
+ */
+export function sanitizeImageUrl(raw: string | null | undefined): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.replace(CONTROL_CHARS, '').trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    // Reject malformed URLs
+  }
+  return undefined;
+}
+
 export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 }

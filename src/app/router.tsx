@@ -5,6 +5,7 @@ import { BrandLoadingScreen, RouteLoadingScreen } from '@/components/shared/Bran
 import { ErrorBoundary } from '@/components/ui';
 import { trackPageView } from '@/lib/analytics';
 import { getLmsUrl } from '@/lib/lmsUrl';
+import { sanitizeSafeHref } from '@/lib/security';
 import PublicLayout from '@/layouts/PublicLayout';
 import HomePage from '@/features/public/pages/HomePage';
 import CataloguePage from '@/features/public/pages/CataloguePage';
@@ -28,7 +29,7 @@ const PublicFormPage = lazy(() => import('@/features/public/pages/PublicFormPage
 
 function AdminPortalRedirect() {
   useEffect(() => {
-    const target = import.meta.env.VITE_ADMIN_PORTAL_URL || 'http://localhost:5174';
+    const target = sanitizeSafeHref(import.meta.env.VITE_ADMIN_PORTAL_URL, 'http://localhost:5174');
     window.location.replace(target);
   }, []);
   return <RouteLoadingScreen label="Redirecting to Admin Portal…" />;

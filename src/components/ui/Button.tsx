@@ -1,6 +1,7 @@
 import { forwardRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Loader2, type LucideIcon } from 'lucide-react';
+import { sanitizeSafeHref } from '@/lib/security';
 import { cn } from '@/lib/utils';
 
 export type ButtonStyle = 'primary' | 'secondary' | 'subtle' | 'highlight' | 'danger' | 'ghost';
@@ -98,11 +99,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps | LinkButtonProp
   );
   if ('href' in props && props.href) {
     const { href, target, rel, onClick } = props as AnchorButtonProps;
+    const safeHref = sanitizeSafeHref(href);
+    const safeRel = target === '_blank' ? (rel || 'noopener noreferrer') : rel;
     return (
       <a
-        href={href}
+        href={safeHref}
         target={target}
-        rel={rel}
+        rel={safeRel}
         onClick={() => {
           triggerSweep();
           onClick?.();

@@ -191,18 +191,23 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('[MERP Admin ErrorBoundary]', error, info);
+    if (import.meta.env.DEV) {
+      console.error('[MERP ErrorBoundary]', error, info);
+    }
   }
 
   render() {
     if (!this.state.hasError) return this.props.children;
+    const displayMessage = import.meta.env.PROD
+      ? 'We encountered an unexpected issue loading this view. Please try again.'
+      : this.state.message;
     return (
       <div className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center px-4 text-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-tint-danger text-fg-danger">
           <AlertTriangle size={22} aria-hidden />
         </span>
         <h2 className="mt-4 text-h3 text-fg">{this.props.fallbackTitle || 'Something went wrong'}</h2>
-        <p className="mt-1.5 text-body-md text-fg-secondary">{this.state.message}</p>
+        <p className="mt-1.5 text-body-md text-fg-secondary">{displayMessage}</p>
         <div className="mt-5 flex items-center gap-2">
           <Button variant="secondary" icon={RotateCcw} onClick={() => this.setState({ hasError: false, message: '' })}>
             Try again
