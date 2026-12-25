@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # Multi-stage, non-root production Dockerfile for MERP Academy Web Portal
 
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 
 ARG VITE_API_BASE_URL=/api/v1
